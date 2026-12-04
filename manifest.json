@@ -1,0 +1,26 @@
+{
+  "name": "Mevzuat Robotları — Çevrim Dışı Çalışma Kokpiti",
+  "short_name": "Mevzuat Robotları",
+  "description": "Tapu ve Kadastro Mevzuat Arşivi, Püf Noktası Avcısı, Sınavcı, Deneme Merkezi ve Hafıza Koçu",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090e1a",
+  "theme_color": "#090e1a",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
