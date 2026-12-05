@@ -1,7 +1,7 @@
 {
-  "name": "Mevzuat Robotları — Çevrim Dışı Çalışma Kokpiti",
-  "short_name": "Mevzuat Robotları",
-  "description": "Tapu ve Kadastro Mevzuat Arşivi, Püf Noktası Avcısı, Sınavcı, Deneme Merkezi ve Hafıza Koçu",
+  "name": "Mevzuat Robotları — Çalışma Kokpiti",
+  "short_name": "Mevzuat Robotu",
+  "description": "Tapu ve Kadastro Mevzuat Çevrim Dışı Çalışma Kokpiti",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
