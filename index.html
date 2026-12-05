@@ -2217,701 +2217,1104 @@
   </style>
 </head>
 <body cl
-<!-- MR-V5-START:PWA -->
-<meta name="theme-color" content="#090e1a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mevzuat Robotları">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
-<script id="mr-v5-pwa-reg">
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  var proto = window.location.protocol;
-  var host = window.location.hostname;
-  if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
-
-  var refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function () {
-    if (refreshing) return;
-    refreshing = true;
-    window.location.reload();
-  });
-
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js?v=v5.1', { scope: './' }).then(function (reg) {
-      if (reg && typeof reg.update === 'function') {
-        try { reg.update(); } catch (e) {}
-      }
-      reg.addEventListener('updatefound', function () {
-        var newWorker = reg.installing;
-        if (!newWorker) return;
-        newWorker.addEventListener('statechange', function () {
-          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-            try { newWorker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
-          }
-        });
-      });
-    }).catch(function () {});
-  });
-})();
-</script>
-<!-- MR-V5-END:PWA -->
 <!-- MR-V5-START:PREBOOT -->
-<script id="mr-v5-preboot">
-(function () {
-  try {
-    var REMEMBER_KEY = 'mr_auth_remember_v5';
-    var SESSION_KEY = 'mr_auth_session_v3';
-    var DEVICE_KEY = 'mr_device_id_v1';
-    var THEME_KEY = 'mr_theme_v5';
-
-    /* Temayı ilk boyamada uygula (parlama olmasın) */
-    var savedTheme = localStorage.getItem(THEME_KEY) || 'midnight';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-
-    /* Oturumu açık tut: sessionStorage boşsa localStorage'dan cihaz doğrulamalı geri yükle */
-    if (!sessionStorage.getItem(SESSION_KEY)) {
-      var raw = localStorage.getItem(REMEMBER_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        var curDev = (localStorage.getItem(DEVICE_KEY) || '').trim().toUpperCase();
-        var recDev = String(parsed.deviceId || '').trim().toUpperCase();
-        if (parsed && parsed.session && parsed.session.user && parsed.session.role) {
-          if (!recDev || !curDev || recDev === curDev) {
-            sessionStorage.setItem(SESSION_KEY, JSON.stringify(parsed.session));
+  <script id="mr-v5-preboot">
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('mr_theme_v5');
+        if (savedTheme) document.documentElement.setAttribute('data-mr-theme', savedTheme);
+      } catch (e) {}
+      try {
+        var keep = localStorage.getItem('mr_auth_keep_v5') === '1';
+        var persisted = localStorage.getItem('mr_auth_persist_v5');
+        if (keep && persisted && !sessionStorage.getItem('mr_auth_session_v3')) {
+          var parsed = JSON.parse(persisted);
+          var curDev = localStorage.getItem('mr_device_id_v1');
+          if (parsed && parsed.user && parsed.role && (!curDev || !parsed.device || parsed.device === curDev)) {
+            sessionStorage.setItem('mr_auth_session_v3', persisted);
           }
         }
-      }
-    }
-  } catch (e) {}
-})();
-</script>
+      } catch (e) {}
+    })();
+  </script>
 <!-- MR-V5-END:PREBOOT -->
 <!-- MR-V5-START:CSS -->
-<style id="mr-v5-styles">
-  /* =========================================================================
-     1. GENİŞ, AKTİF VE RAHAT SÜRÜKLENEBİLİR KAYDIRMA ÇUBUKLARI (OKSUZ)
-  ========================================================================= */
-  :root {
-    --scroll-track: #0d1526;
-    --scroll-thumb: #64748b;
-    --scroll-thumb-hover: #06b6d4;
-  }
-
-  /* Sadece Firefox için standart scrollbar (Chrome/Edge/Safari'de webkit'i bozmaz) */
-  @supports (-moz-appearance: none) {
-    * {
-      scrollbar-width: auto;
-      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  <style id="mr-v5-styles">
+    /* ---------------- 1. AKTİF & BELİRGİN KAYDIRMA ÇUBUĞU (SCROLLBAR) ---------------- */
+    html {
+      overflow-y: scroll !important;
+      overflow-x: hidden;
+      height: auto !important;
     }
-  }
-
-  /* overflow-x: clip ikinci bir scroll konteyneri oluşturmaz, sağ çubuk hep aktiftir */
-  html {
-    height: auto !important;
-    min-height: 100% !important;
-    overflow-y: scroll !important;
-    overflow-x: clip !important;
-  }
-
-  html.mr-dm-open-html,
-  html.mr-auth-locked-html {
-    overflow: hidden !important;
-  }
-
-  body {
-    height: auto !important;
-    min-height: 100vh !important;
-    overflow: visible !important;
-  }
-
-  body.auth-locked,
-  body.mr-dm-open {
-    overflow: hidden !important;
-  }
-
-  #auth-gate {
-    overflow-y: auto !important;
-  }
-
-  .dm-overlay.open {
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-  }
-
-  .dm-body {
-    flex: 1 1 auto !important;
-    height: 0 !important;
-    min-height: 0 !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .modal-box,
-  .leg-sidebar-list,
-  .log-drawer,
-  .hl-selectable,
-  .mr-v5-source-text {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  ::-webkit-scrollbar {
-    width: 15px !important;
-    height: 15px !important;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--scroll-track) !important;
-    border-left: 1px solid var(--border) !important;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb) !important;
-    border-radius: 8px !important;
-    border: 3px solid var(--scroll-track) !important;
-    min-height: 52px !important;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--scroll-thumb-hover) !important;
-  }
-
-  ::-webkit-scrollbar-thumb:active {
-    background: var(--cyan) !important;
-  }
-
-  .toast-container {
-    right: 26px !important;
-  }
-
-  #mr-watermark-layer {
-    right: 18px !important;
-  }
-
-  /* =========================================================================
-     2. FİLİGRAN KONTROLÜ (YÖNETİCİDE SIFIR · KULLANICIDA ÇOK HAFİF)
-  ========================================================================= */
-  body.mr-role-admin #mr-watermark-layer,
-  body.mr-role-admin #mr-watermark-corner {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
-
-  body:not(.mr-role-admin) #mr-watermark-layer {
-    opacity: 0.024 !important;
-  }
-
-  body:not(.mr-role-admin) #mr-watermark-corner {
-    opacity: 0.30 !important;
-  }
-
-  html[data-theme="light"] body:not(.mr-role-admin) #mr-watermark-layer,
-  html[data-theme="sepia"] body:not(.mr-role-admin) #mr-watermark-layer {
-    filter: invert(1) !important;
-    opacity: 0.028 !important;
-  }
-
-  html[data-theme="light"] body:not(.mr-role-admin) #mr-watermark-corner,
-  html[data-theme="sepia"] body:not(.mr-role-admin) #mr-watermark-corner {
-    color: rgba(15, 23, 42, 0.5) !important;
-    background: rgba(255, 255, 255, 0.72) !important;
-    border-color: rgba(15, 23, 42, 0.16) !important;
-  }
-
-  /* =========================================================================
-     3. OTURUMU AÇIK TUT SATIRI
-  ========================================================================= */
-  .mr-remember-row {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    background: rgba(16, 185, 129, 0.09);
-    border: 1px solid rgba(16, 185, 129, 0.36);
-    margin-bottom: 13px;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .mr-remember-row:hover {
-    background: rgba(16, 185, 129, 0.15);
-    border-color: rgba(16, 185, 129, 0.6);
-  }
-
-  .mr-remember-row input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    accent-color: #10b981;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .mr-remember-row span {
-    font-size: 0.83rem;
-    font-weight: 700;
-    color: #d1fae5;
-  }
-
-  /* =========================================================================
-     4. ÖZEL UYGULAMA İÇİ ONAY PENCERESİ (window.confirm YERİNE)
-  ========================================================================= */
-  #mr-v5-confirm-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 9600;
-    background: rgba(4, 7, 15, 0.78);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-
-  #mr-v5-confirm-backdrop.open {
-    display: flex;
-  }
-
-  .mr-v5-confirm-box {
-    width: 100%;
-    max-width: 460px;
-    background: var(--bg-panel);
-    color: var(--text-main);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    animation: fadeSlide 0.15s ease;
-  }
-
-  .mr-v5-confirm-title {
-    font-size: 1.05rem;
-    font-weight: 800;
-    margin-bottom: 8px;
-    color: var(--text-main);
-  }
-
-  .mr-v5-confirm-msg {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--text-muted);
-    margin-bottom: 18px;
-  }
-
-  .mr-v5-confirm-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  /* =========================================================================
-     5. TEMA SEÇİCİ & 6 RENK TEMASI
-  ========================================================================= */
-  .mr-theme-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-light);
-    min-height: 32px;
-  }
-
-  .mr-theme-select {
-    background: transparent;
-    color: var(--text-main);
-    border: none;
-    outline: none;
-    font-family: var(--font-sans);
-    font-size: 0.77rem;
-    font-weight: 700;
-    cursor: pointer;
-    padding-right: 4px;
-  }
-
-  .mr-theme-select option {
-    background: var(--bg-panel);
-    color: var(--text-main);
-  }
-
-  /* TEMA 2: AYDINLIK (AÇIK TEMA) */
-  html[data-theme="light"] {
-    --bg-base: #f1f5f9;
-    --bg-panel: #ffffff;
-    --bg-panel-alt: #f8fafc;
-    --bg-elevated: #e2e8f0;
-    --border: #cbd5e1;
-    --border-light: #94a3b8;
-    --text-main: #0f172a;
-    --text-muted: #475569;
-    --text-dim: #64748b;
-    --cyan: #0284c7;
-    --cyan-soft: rgba(2, 132, 199, 0.12);
-    --cyan-glow: rgba(2, 132, 199, 0.25);
-    --amber: #b45309;
-    --amber-soft: rgba(217, 119, 6, 0.13);
-    --emerald: #059669;
-    --emerald-soft: rgba(5, 150, 105, 0.12);
-    --violet: #6d28d9;
-    --violet-soft: rgba(109, 40, 217, 0.12);
-    --danger: #dc2626;
-    --danger-soft: rgba(220, 38, 38, 0.12);
-    --scroll-track: #e2e8f0;
-    --scroll-thumb: #94a3b8;
-    --scroll-thumb-hover: #0284c7;
-  }
-
-  /* TEMA 3: KAĞIT / SEPYA */
-  html[data-theme="sepia"] {
-    --bg-base: #f5efe2;
-    --bg-panel: #fbf8f1;
-    --bg-panel-alt: #f2eadb;
-    --bg-elevated: #e7dcc6;
-    --border: #d6c7ab;
-    --border-light: #b8a37e;
-    --text-main: #292117;
-    --text-muted: #5c4e3c;
-    --text-dim: #7c6b54;
-    --cyan: #0f766e;
-    --cyan-soft: rgba(15, 118, 110, 0.12);
-    --cyan-glow: rgba(15, 118, 110, 0.24);
-    --amber: #b45309;
-    --amber-soft: rgba(180, 83, 9, 0.14);
-    --emerald: #15803d;
-    --emerald-soft: rgba(21, 128, 61, 0.12);
-    --violet: #6d28d9;
-    --violet-soft: rgba(109, 40, 217, 0.12);
-    --danger: #b91c1c;
-    --danger-soft: rgba(185, 28, 28, 0.12);
-    --scroll-track: #e7dcc6;
-    --scroll-thumb: #a68f68;
-    --scroll-thumb-hover: #0f766e;
-  }
-
-  /* TEMA 4: ZÜMRÜT ORMAN */
-  html[data-theme="forest"] {
-    --bg-base: #061310;
-    --bg-panel: #0c1f1a;
-    --bg-panel-alt: #112a23;
-    --bg-elevated: #17372e;
-    --border: #1f483d;
-    --border-light: #2d6253;
-    --text-main: #ecfdf5;
-    --text-muted: #99c2b5;
-    --text-dim: #649284;
-    --cyan: #14b8a6;
-    --cyan-soft: rgba(20, 184, 166, 0.16);
-    --scroll-track: #091a15;
-    --scroll-thumb: #2d6253;
-    --scroll-thumb-hover: #14b8a6;
-  }
-
-  /* TEMA 5: AMETİST GECE */
-  html[data-theme="amethyst"] {
-    --bg-base: #0d0919;
-    --bg-panel: #161029;
-    --bg-panel-alt: #1e1636;
-    --bg-elevated: #281e47;
-    --border: #372a5e;
-    --border-light: #4d3c7d;
-    --text-main: #f5f3ff;
-    --text-muted: #b6a8d9;
-    --text-dim: #8373ad;
-    --cyan: #a855f7;
-    --cyan-soft: rgba(168, 85, 247, 0.18);
-    --scroll-track: #120c24;
-    --scroll-thumb: #5b4594;
-    --scroll-thumb-hover: #a855f7;
-  }
-
-  /* TEMA 6: ANTRASİT ÇELİK */
-  html[data-theme="slate"] {
-    --bg-base: #121519;
-    --bg-panel: #1a1f26;
-    --bg-panel-alt: #212730;
-    --bg-elevated: #2b3340;
-    --border: #384252;
-    --border-light: #4b586e;
-    --text-main: #f3f4f6;
-    --text-muted: #9ca3af;
-    --text-dim: #6b7280;
-    --cyan: #38bdf8;
-    --scroll-track: #171b21;
-    --scroll-thumb: #57657a;
-    --scroll-thumb-hover: #38bdf8;
-  }
-
-  /* Aydınlık & Sepya temalarında sabit koyu arka plan/metin uyumlamaları */
-  html[data-theme="light"] body,
-  html[data-theme="sepia"] body {
-    background-image:
-      linear-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px) !important;
-    background-size: 36px 36px !important;
-  }
-
-  html[data-theme="light"] .cockpit-header,
-  html[data-theme="sepia"] .cockpit-header {
-    background: var(--bg-panel) !important;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
-  }
-
-  html[data-theme="light"] .article-body,
-  html[data-theme="sepia"] .article-body,
-  html[data-theme="light"] .ft-sec-body,
-  html[data-theme="sepia"] .ft-sec-body,
-  html[data-theme="light"] .ref-table td,
-  html[data-theme="sepia"] .ref-table td,
-  html[data-theme="light"] .art-bent,
-  html[data-theme="sepia"] .art-bent {
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .article-body,
-  html[data-theme="sepia"] .article-body,
-  html[data-theme="light"] .leg-sidebar,
-  html[data-theme="sepia"] .leg-sidebar,
-  html[data-theme="light"] .pagination-bar,
-  html[data-theme="sepia"] .pagination-bar,
-  html[data-theme="light"] .sub-tabs,
-  html[data-theme="sepia"] .sub-tabs,
-  html[data-theme="light"] .robot-metric,
-  html[data-theme="sepia"] .robot-metric,
-  html[data-theme="light"] .ref-table-wrap,
-  html[data-theme="sepia"] .ref-table-wrap,
-  html[data-theme="light"] .diff-box,
-  html[data-theme="sepia"] .diff-box,
-  html[data-theme="light"] .hl-selectable,
-  html[data-theme="sepia"] .hl-selectable,
-  html[data-theme="light"] .input,
-  html[data-theme="sepia"] .input,
-  html[data-theme="light"] .select,
-  html[data-theme="sepia"] .select,
-  html[data-theme="light"] .textarea,
-  html[data-theme="sepia"] .textarea,
-  html[data-theme="light"] .q-nav-strip,
-  html[data-theme="sepia"] .q-nav-strip,
-  html[data-theme="light"] .quiz-opt-btn,
-  html[data-theme="sepia"] .quiz-opt-btn,
-  html[data-theme="light"] .quiz-feedback,
-  html[data-theme="sepia"] .quiz-feedback,
-  html[data-theme="light"] .sm2-btn,
-  html[data-theme="sepia"] .sm2-btn,
-  html[data-theme="light"] .weak-item,
-  html[data-theme="sepia"] .weak-item,
-  html[data-theme="light"] .arsiv-mode-tabs,
-  html[data-theme="sepia"] .arsiv-mode-tabs,
-  html[data-theme="light"] .ft-jump-box,
-  html[data-theme="sepia"] .ft-jump-box,
-  html[data-theme="light"] .concept-scope-btn,
-  html[data-theme="sepia"] .concept-scope-btn,
-  html[data-theme="light"] .ft-cat-chip,
-  html[data-theme="sepia"] .ft-cat-chip,
-  html[data-theme="light"] .q-inspect-opt,
-  html[data-theme="sepia"] .q-inspect-opt {
-    background: var(--bg-base) !important;
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .ft-sec-title,
-  html[data-theme="sepia"] .ft-sec-title,
-  html[data-theme="light"] .leg-item.active,
-  html[data-theme="sepia"] .leg-item.active,
-  html[data-theme="light"] .arsiv-mode-tab.active,
-  html[data-theme="sepia"] .arsiv-mode-tab.active {
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .leg-item,
-  html[data-theme="sepia"] .leg-item {
-    background: var(--bg-panel) !important;
-    color: var(--text-muted) !important;
-  }
-
-  html[data-theme="light"] .flashcard,
-  html[data-theme="sepia"] .flashcard {
-    background: var(--bg-panel) !important;
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .log-bar,
-  html[data-theme="sepia"] .log-bar {
-    background: var(--bg-panel) !important;
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .keynote-box,
-  html[data-theme="sepia"] .keynote-box {
-    background: rgba(217, 119, 6, 0.1) !important;
-    color: #78350f !important;
-  }
-
-  html[data-theme="light"] .personal-note-box,
-  html[data-theme="sepia"] .personal-note-box {
-    background: rgba(219, 39, 119, 0.08) !important;
-    color: #831843 !important;
-  }
-
-  html[data-theme="light"] .btn,
-  html[data-theme="sepia"] .btn {
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    border-color: var(--border);
-  }
-
-  html[data-theme="light"] .btn:hover,
-  html[data-theme="sepia"] .btn:hover {
-    background: var(--border);
-    color: var(--text-main);
-  }
-
-  html[data-theme="light"] .btn-cyan,
-  html[data-theme="sepia"] .btn-cyan { color: var(--cyan) !important; }
-  html[data-theme="light"] .btn-amber,
-  html[data-theme="sepia"] .btn-amber { color: var(--amber) !important; }
-  html[data-theme="light"] .btn-emerald,
-  html[data-theme="sepia"] .btn-emerald { color: var(--emerald) !important; }
-  html[data-theme="light"] .btn-violet,
-  html[data-theme="sepia"] .btn-violet { color: var(--violet) !important; }
-  html[data-theme="light"] .btn-danger,
-  html[data-theme="sepia"] .btn-danger { color: var(--danger) !important; }
-
-  html[data-theme="light"] .hl-sure,
-  html[data-theme="sepia"] .hl-sure { color: #0369a1 !important; background: rgba(2, 132, 199, 0.16) !important; }
-  html[data-theme="light"] .hl-oran,
-  html[data-theme="sepia"] .hl-oran { color: #047857 !important; background: rgba(5, 150, 105, 0.16) !important; }
-  html[data-theme="light"] .hl-tuzak,
-  html[data-theme="sepia"] .hl-tuzak { color: #92400e !important; background: rgba(217, 119, 6, 0.2) !important; }
-  html[data-theme="light"] .hl-makam,
-  html[data-theme="sepia"] .hl-makam { color: #5b21b6 !important; background: rgba(109, 40, 217, 0.16) !important; }
-  html[data-theme="light"] .hl-user,
-  html[data-theme="sepia"] .hl-user { color: #9d174d !important; background: rgba(219, 39, 119, 0.18) !important; }
-
-  /* Deneme Merkezi tema uyumu */
-  html[data-theme="light"] .dm-overlay,
-  html[data-theme="sepia"] .dm-overlay {
-    background: var(--bg-base) !important;
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .dm-topbar,
-  html[data-theme="sepia"] .dm-topbar,
-  html[data-theme="light"] .dm-exam-card,
-  html[data-theme="sepia"] .dm-exam-card,
-  html[data-theme="light"] .dm-import-box,
-  html[data-theme="sepia"] .dm-import-box {
-    background: var(--bg-panel) !important;
-    border-color: var(--border) !important;
-    color: var(--text-main) !important;
-  }
-
-  html[data-theme="light"] .dm-nav-grid,
-  html[data-theme="sepia"] .dm-nav-grid,
-  html[data-theme="light"] .dm-sec-table th,
-  html[data-theme="sepia"] .dm-sec-table th {
-    background: var(--bg-panel-alt) !important;
-    border-color: var(--border) !important;
-    color: var(--text-muted) !important;
-  }
-
-  html[data-theme="light"] .dm-nav-btn,
-  html[data-theme="sepia"] .dm-nav-btn {
-    background: var(--bg-panel) !important;
-    border-color: var(--border) !important;
-    color: var(--text-muted) !important;
-  }
-
-  html[data-theme="light"] .dm-nav-btn.current,
-  html[data-theme="sepia"] .dm-nav-btn.current {
-    color: var(--cyan) !important;
-    border-color: var(--cyan) !important;
-  }
-
-  html[data-theme="light"] .dm-overlay .quiz-feedback p,
-  html[data-theme="sepia"] .dm-overlay .quiz-feedback p,
-  html[data-theme="light"] .dm-overlay .review-card div,
-  html[data-theme="sepia"] .dm-overlay .review-card div {
-    color: var(--text-main) !important;
-  }
-
-  /* =========================================================================
-     6. DENEME DAYANAK & PÜF NOKTASI KUTUSU (BAŞLANGIÇTA KAPALI — TIKLAYINCA AÇILIR)
-  ========================================================================= */
-  .mr-v5-grounding {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .mr-v5-ground-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .mr-v5-source-drawer {
-    padding: 13px 15px;
-    border-radius: 10px;
-    background: var(--cyan-soft);
-    border: 1px solid rgba(6, 182, 212, 0.42);
-    font-size: 0.85rem;
-    line-height: 1.66;
-    color: var(--text-main);
-    display: none;
-  }
-
-  .mr-v5-source-drawer.open {
-    display: block;
-    animation: fadeSlide 0.16s ease;
-  }
-
-  .mr-v5-puf-box {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 10px 13px;
-    border-radius: 8px;
-    background: var(--amber-soft);
-    border: 1px solid rgba(245, 158, 11, 0.42);
-    border-left: 3px solid var(--amber);
-    font-size: 0.84rem;
-    line-height: 1.56;
-    color: var(--text-main);
-    margin-bottom: 10px;
-  }
-
-  .mr-v5-source-text {
-    margin-top: 8px;
-    padding: 11px 13px;
-    border-radius: 8px;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    white-space: pre-wrap;
-    max-height: 280px;
-    overflow-y: auto;
-    color: var(--text-main);
-  }
-
-  /* =========================================================================
-     7. HAFIZA KOÇU — DENEME BÖLÜM RADARI KARTI
-  ========================================================================= */
-  .mr-v5-dm-radar-card {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border-light);
-  }
-</style>
+    body {
+      overflow-y: visible !important;
+      overflow-x: hidden;
+      height: auto !important;
+    }
+    body.auth-locked {
+      overflow: hidden !important;
+      height: 100vh !important;
+    }
+    body.mr-dm-open {
+      overflow: hidden !important;
+    }
+    ::-webkit-scrollbar {
+      width: 15px !important;
+      height: 15px !important;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.38) !important;
+      border-left: 1px solid var(--border);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #476287 !important;
+      border-radius: 999px !important;
+      border: 3px solid transparent !important;
+      background-clip: content-box !important;
+      min-height: 48px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cyan) !important;
+      border: 2px solid transparent !important;
+      background-clip: content-box !important;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: var(--emerald) !important;
+    }
+    .dm-body, .modal-box, .leg-sidebar-list, .log-drawer, .hl-selectable, .dm-nav-grid {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ---------------- 2. YÖNETİCİDE FİLİGRAN YOK, KULLANICIDA HAFİF FİLİGRAN ---------------- */
+    body.mr-is-admin #mr-watermark-layer,
+    body.mr-is-admin #mr-watermark-corner {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+    body:not(.mr-is-admin) #mr-watermark-layer {
+      opacity: 0.026 !important;
+    }
+    body:not(.mr-is-admin) #mr-watermark-corner {
+      opacity: 0.42 !important;
+      font-size: 0.65rem !important;
+    }
+    html[data-mr-theme="light"] body:not(.mr-is-admin) #mr-watermark-layer,
+    html[data-mr-theme="sepia"] body:not(.mr-is-admin) #mr-watermark-layer {
+      filter: invert(1) contrast(1.4);
+      opacity: 0.032 !important;
+    }
+
+    /* ---------------- 3. OTURUMU AÇIK TUT KUTUCUĞU ---------------- */
+    .mr-keep-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 2px 0 12px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      cursor: pointer;
+      user-select: none;
+    }
+    .mr-keep-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mr-keep-row span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #d1fae5;
+    }
+
+    /* ---------------- 4. TEMA SEÇİCİ VE 6 RENK TEMASI ---------------- */
+    .v5-theme-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 32px;
+      outline: none;
+    }
+    .v5-theme-select:focus { border-color: var(--cyan); }
+
+    /* TEMA 2: AYDINLIK (AÇIK) */
+    html[data-mr-theme="light"] {
+      --bg-base: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-panel-alt: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --border: #cbd5e1;
+      --border-light: #94a3b8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.12);
+      --cyan-glow: rgba(2, 132, 199, 0.25);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --amber-glow: rgba(217, 119, 6, 0.24);
+      --emerald: #047857;
+      --emerald-soft: rgba(5, 150, 105, 0.13);
+      --emerald-glow: rgba(5, 150, 105, 0.24);
+      --violet: #6d28d9;
+      --violet-soft: rgba(124, 58, 237, 0.13);
+      --violet-glow: rgba(124, 58, 237, 0.24);
+      --danger: #b91c1c;
+      --danger-soft: rgba(220, 38, 38, 0.13);
+    }
+
+    /* TEMA 3: KAĞIT / SEPYA (GÖZ YORMAYAN) */
+    html[data-mr-theme="sepia"] {
+      --bg-base: #efe6d5;
+      --bg-panel: #faf5ea;
+      --bg-panel-alt: #f3ebda;
+      --bg-elevated: #e5d8bf;
+      --border: #d5c5a6;
+      --border-light: #b8a37e;
+      --text-main: #241c13;
+      --text-muted: #5c4b37;
+      --text-dim: #7c6950;
+      --cyan: #0e7490;
+      --cyan-soft: rgba(14, 116, 144, 0.13);
+      --cyan-glow: rgba(14, 116, 144, 0.24);
+      --amber: #9a3412;
+      --amber-soft: rgba(180, 83, 9, 0.14);
+      --amber-glow: rgba(180, 83, 9, 0.24);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.13);
+      --emerald-glow: rgba(4, 120, 87, 0.24);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.13);
+      --violet-glow: rgba(109, 40, 217, 0.24);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.13);
+    }
+
+    /* TEMA 4: ZÜMRÜT ORMAN */
+    html[data-mr-theme="forest"] {
+      --bg-base: #061412;
+      --bg-panel: #0c211d;
+      --bg-panel-alt: #112b26;
+      --bg-elevated: #183a33;
+      --border: #204a42;
+      --border-light: #2d665b;
+      --cyan: #14b8a6;
+      --emerald: #22c55e;
+      --violet: #a78bfa;
+    }
+
+    /* TEMA 5: AMETİST GECE */
+    html[data-mr-theme="amethyst"] {
+      --bg-base: #0e0a1a;
+      --bg-panel: #17112b;
+      --bg-panel-alt: #1f1738;
+      --bg-elevated: #2a204a;
+      --border: #3a2d63;
+      --border-light: #503e85;
+      --cyan: #38bdf8;
+      --violet: #c084fc;
+    }
+
+    /* TEMA 6: ANTRASİT ÇELİK */
+    html[data-mr-theme="slate"] {
+      --bg-base: #12151c;
+      --bg-panel: #1a1e28;
+      --bg-panel-alt: #222836;
+      --bg-elevated: #2c3445;
+      --border: #384257;
+      --border-light: #4e5c78;
+    }
+
+    /* =========================================================================
+       AÇIK VE SEPYA TEMALAR İÇİN KAPSAMLI OKUNABİLİRLİK / KONTRAST DÜZELTMESİ
+       (Giriş ekranı .auth-gate hariç tüm kokpit, modal ve deneme arayüzleri)
+    ========================================================================= */
+    html[data-mr-theme="light"] body,
+    html[data-mr-theme="sepia"] body {
+      background-image: none !important;
+      background-color: var(--bg-base) !important;
+      color: var(--text-main) !important;
+    }
+
+    html[data-mr-theme="light"] ::-webkit-scrollbar-track,
+    html[data-mr-theme="sepia"] ::-webkit-scrollbar-track {
+      background: var(--bg-elevated) !important;
+    }
+    html[data-mr-theme="light"] ::-webkit-scrollbar-thumb,
+    html[data-mr-theme="sepia"] ::-webkit-scrollbar-thumb {
+      background: #94a3b8 !important;
+    }
+    html[data-mr-theme="sepia"] ::-webkit-scrollbar-thumb {
+      background: #a7906c !important;
+    }
+
+    /* Üst başlık, kartlar, paneller, giriş kutuları */
+    html[data-mr-theme="light"] .cockpit-header,
+    html[data-mr-theme="sepia"] .cockpit-header,
+    html[data-mr-theme="light"] .dm-topbar,
+    html[data-mr-theme="sepia"] .dm-topbar {
+      background: var(--bg-panel) !important;
+      border-color: var(--border) !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-mr-theme="light"] .robot-card,
+    html[data-mr-theme="sepia"] .robot-card,
+    html[data-mr-theme="light"] .workspace-panel,
+    html[data-mr-theme="sepia"] .workspace-panel,
+    html[data-mr-theme="light"] .modal-box,
+    html[data-mr-theme="sepia"] .modal-box,
+    html[data-mr-theme="light"] .dm-exam-card,
+    html[data-mr-theme="sepia"] .dm-exam-card,
+    html[data-mr-theme="light"] .dm-import-box,
+    html[data-mr-theme="sepia"] .dm-import-box,
+    html[data-mr-theme="light"] .radar-panel,
+    html[data-mr-theme="sepia"] .radar-panel {
+      background: var(--bg-panel) !important;
+      border-color: var(--border) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .robot-card.active,
+    html[data-mr-theme="sepia"] .robot-card.active {
+      background: var(--bg-panel) !important;
+    }
+    html[data-mr-theme="light"] .robot-metric,
+    html[data-mr-theme="sepia"] .robot-metric,
+    html[data-mr-theme="light"] .article-body,
+    html[data-mr-theme="sepia"] .article-body,
+    html[data-mr-theme="light"] .leg-sidebar,
+    html[data-mr-theme="sepia"] .leg-sidebar,
+    html[data-mr-theme="light"] .pagination-bar,
+    html[data-mr-theme="sepia"] .pagination-bar,
+    html[data-mr-theme="light"] .sub-tabs,
+    html[data-mr-theme="sepia"] .sub-tabs,
+    html[data-mr-theme="light"] .arsiv-mode-tabs,
+    html[data-mr-theme="sepia"] .arsiv-mode-tabs,
+    html[data-mr-theme="light"] .q-nav-strip,
+    html[data-mr-theme="sepia"] .q-nav-strip,
+    html[data-mr-theme="light"] .dm-nav-grid,
+    html[data-mr-theme="sepia"] .dm-nav-grid,
+    html[data-mr-theme="light"] .ref-table-wrap,
+    html[data-mr-theme="sepia"] .ref-table-wrap,
+    html[data-mr-theme="light"] .diff-box,
+    html[data-mr-theme="sepia"] .diff-box,
+    html[data-mr-theme="light"] .hl-selectable,
+    html[data-mr-theme="sepia"] .hl-selectable,
+    html[data-mr-theme="light"] .weak-item,
+    html[data-mr-theme="sepia"] .weak-item,
+    html[data-mr-theme="light"] .ft-jump-box,
+    html[data-mr-theme="sepia"] .ft-jump-box {
+      background: var(--bg-panel-alt) !important;
+      border-color: var(--border) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .input,
+    html[data-mr-theme="sepia"] .input,
+    html[data-mr-theme="light"] .select,
+    html[data-mr-theme="sepia"] .select,
+    html[data-mr-theme="light"] .textarea,
+    html[data-mr-theme="sepia"] .textarea {
+      background: var(--bg-panel) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .ft-jump-box input,
+    html[data-mr-theme="sepia"] .ft-jump-box input {
+      color: var(--text-main) !important;
+    }
+
+    /* Inline koyu tema renklerini açık/sepya temada otomatik yüksek kontrasta çevir */
+    html[data-mr-theme="light"] .cockpit-shell [style*="#dbe6f5"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#dbe6f5"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#dbe6f5"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#e2e8f0"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#e2e8f0"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#e2e8f0"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#cbd5e1"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#cbd5e1"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#cbd5e1"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#f8fafc"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#f8fafc"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#f8fafc"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#f1f5f9"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#f1f5f9"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#f1f5f9"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#dbe6f5"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#dbe6f5"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#dbe6f5"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#e2e8f0"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#e2e8f0"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#e2e8f0"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#cbd5e1"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#cbd5e1"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#cbd5e1"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#f8fafc"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#f8fafc"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#f8fafc"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#f1f5f9"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#f1f5f9"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#f1f5f9"] {
+      color: var(--text-main) !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#67e8f9"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#67e8f9"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#67e8f9"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#67e8f9"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#67e8f9"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#67e8f9"] {
+      color: #0e7490 !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#6ee7b7"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#6ee7b7"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#6ee7b7"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#a7f3d0"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#a7f3d0"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#a7f3d0"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#6ee7b7"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#6ee7b7"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#6ee7b7"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#a7f3d0"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#a7f3d0"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#a7f3d0"] {
+      color: #047857 !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#fde68a"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#fde68a"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#fde68a"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#fcd34d"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#fcd34d"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#fcd34d"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#fde68a"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#fde68a"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#fde68a"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#fcd34d"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#fcd34d"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#fcd34d"] {
+      color: #92400e !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#fca5a5"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#fca5a5"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#fca5a5"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#fecaca"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#fecaca"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#fecaca"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#fca5a5"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#fca5a5"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#fca5a5"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#fecaca"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#fecaca"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#fecaca"] {
+      color: #b91c1c !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#d8b4fe"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#d8b4fe"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#d8b4fe"],
+    html[data-mr-theme="light"] .cockpit-shell [style*="#c4b5fd"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#c4b5fd"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#c4b5fd"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#d8b4fe"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#d8b4fe"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#d8b4fe"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#c4b5fd"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#c4b5fd"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#c4b5fd"] {
+      color: #6d28d9 !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#fbcfe8"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#fbcfe8"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#fbcfe8"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#fbcfe8"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#fbcfe8"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#fbcfe8"] {
+      color: #9d174d !important;
+    }
+
+    html[data-mr-theme="light"] .cockpit-shell [style*="#0b1120"],
+    html[data-mr-theme="light"] .modal-backdrop [style*="#0b1120"],
+    html[data-mr-theme="light"] .dm-overlay [style*="#0b1120"],
+    html[data-mr-theme="sepia"] .cockpit-shell [style*="#0b1120"],
+    html[data-mr-theme="sepia"] .modal-backdrop [style*="#0b1120"],
+    html[data-mr-theme="sepia"] .dm-overlay [style*="#0b1120"] {
+      background: var(--bg-panel-alt) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* Madde metinleri, fıkralar, bentler */
+    html[data-mr-theme="light"] .ft-sec-title,
+    html[data-mr-theme="sepia"] .ft-sec-title,
+    html[data-mr-theme="light"] .ft-sec-body,
+    html[data-mr-theme="sepia"] .ft-sec-body,
+    html[data-mr-theme="light"] .art-p,
+    html[data-mr-theme="sepia"] .art-p,
+    html[data-mr-theme="light"] .art-bent,
+    html[data-mr-theme="sepia"] .art-bent,
+    html[data-mr-theme="light"] .ref-table td,
+    html[data-mr-theme="sepia"] .ref-table td,
+    html[data-mr-theme="light"] .dm-sec-table td,
+    html[data-mr-theme="sepia"] .dm-sec-table td {
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .art-section-banner,
+    html[data-mr-theme="sepia"] .art-section-banner {
+      background: rgba(2, 132, 199, 0.12) !important;
+      color: #075985 !important;
+      border-left-color: #0284c7 !important;
+    }
+
+    /* Püf noktası, kişisel not, sınav geri bildirimi, dayanak kutuları */
+    html[data-mr-theme="light"] .keynote-box,
+    html[data-mr-theme="sepia"] .keynote-box,
+    html[data-mr-theme="light"] .mr-v5-puf-box,
+    html[data-mr-theme="sepia"] .mr-v5-puf-box {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      border-left-color: #b45309 !important;
+      color: #78350f !important;
+    }
+    html[data-mr-theme="light"] .keynote-box strong,
+    html[data-mr-theme="sepia"] .keynote-box strong,
+    html[data-mr-theme="light"] .mr-v5-puf-title,
+    html[data-mr-theme="sepia"] .mr-v5-puf-title {
+      color: #78350f !important;
+    }
+    html[data-mr-theme="light"] .personal-note-box,
+    html[data-mr-theme="sepia"] .personal-note-box {
+      background: #fdf2f8 !important;
+      border-color: #db2777 !important;
+      color: #831843 !important;
+    }
+    html[data-mr-theme="light"] .quiz-feedback,
+    html[data-mr-theme="sepia"] .quiz-feedback {
+      background: var(--bg-panel) !important;
+      border-color: var(--border-light) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .quiz-feedback p,
+    html[data-mr-theme="sepia"] .quiz-feedback p {
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .source-drawer,
+    html[data-mr-theme="sepia"] .source-drawer,
+    html[data-mr-theme="light"] .mr-v5-dayanak-panel,
+    html[data-mr-theme="sepia"] .mr-v5-dayanak-panel {
+      background: #ecfeff !important;
+      border-color: #0891b2 !important;
+      color: #0f172a !important;
+    }
+    html[data-mr-theme="sepia"] .source-drawer,
+    html[data-mr-theme="sepia"] .mr-v5-dayanak-panel {
+      background: #e9f2ee !important;
+      border-color: #0e7490 !important;
+      color: #1f1911 !important;
+    }
+    html[data-mr-theme="light"] .mr-v5-dayanak-head,
+    html[data-mr-theme="sepia"] .mr-v5-dayanak-head {
+      color: #0e7490 !important;
+    }
+    html[data-mr-theme="light"] .mr-v5-dayanak-body,
+    html[data-mr-theme="sepia"] .mr-v5-dayanak-body {
+      color: var(--text-main) !important;
+    }
+
+    /* Sınav şıkları ve soru gezgini */
+    html[data-mr-theme="light"] .quiz-opt-btn,
+    html[data-mr-theme="sepia"] .quiz-opt-btn,
+    html[data-mr-theme="light"] .q-inspect-opt,
+    html[data-mr-theme="sepia"] .q-inspect-opt {
+      background: var(--bg-panel) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .quiz-opt-btn.correct,
+    html[data-mr-theme="sepia"] .quiz-opt-btn.correct,
+    html[data-mr-theme="light"] .q-inspect-opt.opt-correct,
+    html[data-mr-theme="sepia"] .q-inspect-opt.opt-correct {
+      background: #d1fae5 !important;
+      border-color: #059669 !important;
+      color: #064e3b !important;
+    }
+    html[data-mr-theme="light"] .quiz-opt-btn.wrong,
+    html[data-mr-theme="sepia"] .quiz-opt-btn.wrong,
+    html[data-mr-theme="light"] .q-inspect-opt.opt-wrong,
+    html[data-mr-theme="sepia"] .q-inspect-opt.opt-wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    html[data-mr-theme="light"] .q-nav-btn,
+    html[data-mr-theme="sepia"] .q-nav-btn,
+    html[data-mr-theme="light"] .dm-nav-btn,
+    html[data-mr-theme="sepia"] .dm-nav-btn {
+      background: var(--bg-panel) !important;
+      color: var(--text-muted) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .q-nav-btn.current,
+    html[data-mr-theme="sepia"] .q-nav-btn.current,
+    html[data-mr-theme="light"] .dm-nav-btn.current,
+    html[data-mr-theme="sepia"] .dm-nav-btn.current {
+      color: #0f172a !important;
+      border-color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .q-nav-btn.answered,
+    html[data-mr-theme="sepia"] .q-nav-btn.answered,
+    html[data-mr-theme="light"] .dm-nav-btn.answered,
+    html[data-mr-theme="sepia"] .dm-nav-btn.answered {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #075985 !important;
+    }
+    html[data-mr-theme="light"] .q-nav-btn.correct,
+    html[data-mr-theme="sepia"] .q-nav-btn.correct,
+    html[data-mr-theme="light"] .dm-nav-btn.correct,
+    html[data-mr-theme="sepia"] .dm-nav-btn.correct {
+      background: #d1fae5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
+    }
+    html[data-mr-theme="light"] .q-nav-btn.wrong,
+    html[data-mr-theme="sepia"] .q-nav-btn.wrong,
+    html[data-mr-theme="light"] .dm-nav-btn.wrong,
+    html[data-mr-theme="sepia"] .dm-nav-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
+
+    /* Kavram Arama Motoru (Modal + Sonuç Kartları + Kaynak Hapları + Vurgular) */
+    html[data-mr-theme="light"] .concept-result-card,
+    html[data-mr-theme="sepia"] .concept-result-card {
+      background: var(--bg-panel-alt) !important;
+      border-color: var(--border) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .concept-result-card div,
+    html[data-mr-theme="sepia"] .concept-result-card div,
+    html[data-mr-theme="light"] .concept-result-card p,
+    html[data-mr-theme="sepia"] .concept-result-card p {
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .concept-hit,
+    html[data-mr-theme="sepia"] .concept-hit,
+    html[data-mr-theme="light"] mark.concept-hit-inline,
+    html[data-mr-theme="sepia"] mark.concept-hit-inline {
+      background: #fde047 !important;
+      color: #422006 !important;
+      border-bottom: 2px solid #b45309 !important;
+      font-weight: 800 !important;
+    }
+    html[data-mr-theme="light"] .concept-pill,
+    html[data-mr-theme="sepia"] .concept-pill {
+      background: var(--bg-elevated) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .concept-pill:hover,
+    html[data-mr-theme="sepia"] .concept-pill:hover {
+      border-color: var(--cyan) !important;
+      color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .concept-pill.active,
+    html[data-mr-theme="sepia"] .concept-pill.active {
+      background: var(--cyan) !important;
+      color: #ffffff !important;
+      border-color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .concept-scope-btn,
+    html[data-mr-theme="sepia"] .concept-scope-btn {
+      background: var(--bg-panel-alt) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .concept-scope-btn.active,
+    html[data-mr-theme="sepia"] .concept-scope-btn.active {
+      background: var(--cyan) !important;
+      color: #ffffff !important;
+      border-color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .concept-scope-btn .cnt,
+    html[data-mr-theme="sepia"] .concept-scope-btn .cnt {
+      background: rgba(15, 23, 42, 0.1) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .concept-scope-btn.active .cnt,
+    html[data-mr-theme="sepia"] .concept-scope-btn.active .cnt {
+      background: rgba(255, 255, 255, 0.24) !important;
+      color: #ffffff !important;
+    }
+    html[data-mr-theme="light"] .concept-clear-btn,
+    html[data-mr-theme="sepia"] .concept-clear-btn {
+      background: var(--bg-elevated) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .concept-badge-ft,
+    html[data-mr-theme="sepia"] .concept-badge-ft {
+      background: #cffafe !important;
+      color: #155e75 !important;
+      border-color: #67e8f9 !important;
+    }
+    html[data-mr-theme="light"] .concept-badge-card,
+    html[data-mr-theme="sepia"] .concept-badge-card {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #fbbf24 !important;
+    }
+    html[data-mr-theme="light"] .concept-badge-q,
+    html[data-mr-theme="sepia"] .concept-badge-q {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+      border-color: #34d399 !important;
+    }
+    html[data-mr-theme="light"] .concept-badge-dm,
+    html[data-mr-theme="sepia"] .concept-badge-dm {
+      background: #ede9fe !important;
+      color: #5b21b6 !important;
+      border-color: #a78bfa !important;
+    }
+
+    /* Kritik ifade vurguları (.hl-*) & Boşluk Doldurma (.cloze-pill) */
+    html[data-mr-theme="light"] .hl-sure,
+    html[data-mr-theme="sepia"] .hl-sure {
+      background: #cffafe !important;
+      color: #0e7490 !important;
+      border-bottom-color: #0891b2 !important;
+    }
+    html[data-mr-theme="light"] .hl-oran,
+    html[data-mr-theme="sepia"] .hl-oran {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+      border-bottom-color: #059669 !important;
+    }
+    html[data-mr-theme="light"] .hl-tuzak,
+    html[data-mr-theme="sepia"] .hl-tuzak {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-bottom-color: #d97706 !important;
+    }
+    html[data-mr-theme="light"] .hl-makam,
+    html[data-mr-theme="sepia"] .hl-makam {
+      background: #ede9fe !important;
+      color: #5b21b6 !important;
+      border-bottom-color: #7c3aed !important;
+    }
+    html[data-mr-theme="light"] .hl-user,
+    html[data-mr-theme="sepia"] .hl-user {
+      background: #fce7f3 !important;
+      color: #9d174d !important;
+      border-bottom-color: #db2777 !important;
+    }
+    html[data-mr-theme="light"] .cloze-pill,
+    html[data-mr-theme="sepia"] .cloze-pill {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #d97706 !important;
+    }
+    html[data-mr-theme="light"] .cloze-pill.revealed,
+    html[data-mr-theme="sepia"] .cloze-pill.revealed {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+      border-color: #059669 !important;
+    }
+
+    /* Rozetler ve butonlar */
+    html[data-mr-theme="light"] .status-pill.offline,
+    html[data-mr-theme="sepia"] .status-pill.offline {
+      background: #d1fae5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+    html[data-mr-theme="light"] .badge-cat,
+    html[data-mr-theme="sepia"] .badge-cat {
+      background: #e0f2fe !important;
+      color: #075985 !important;
+      border-color: #7dd3fc !important;
+    }
+    html[data-mr-theme="light"] .badge-demo,
+    html[data-mr-theme="sepia"] .badge-demo {
+      background: var(--bg-elevated) !important;
+      color: var(--text-muted) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .badge-updated,
+    html[data-mr-theme="sepia"] .badge-updated {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+      border-color: #6ee7b7 !important;
+    }
+    html[data-mr-theme="light"] .badge-amber,
+    html[data-mr-theme="sepia"] .badge-amber {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #fbbf24 !important;
+    }
+    html[data-mr-theme="light"] .badge-violet,
+    html[data-mr-theme="sepia"] .badge-violet {
+      background: #ede9fe !important;
+      color: #5b21b6 !important;
+      border-color: #c4b5fd !important;
+    }
+    html[data-mr-theme="light"] .badge-danger,
+    html[data-mr-theme="sepia"] .badge-danger {
+      background: #fee2e2 !important;
+      color: #991b1b !important;
+      border-color: #fca5a5 !important;
+    }
+    html[data-mr-theme="light"] .badge-mono,
+    html[data-mr-theme="sepia"] .badge-mono {
+      background: var(--bg-elevated) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border) !important;
+    }
+
+    html[data-mr-theme="light"] .btn,
+    html[data-mr-theme="sepia"] .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+    html[data-mr-theme="light"] .btn-cyan,
+    html[data-mr-theme="sepia"] .btn-cyan {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #075985 !important;
+    }
+    html[data-mr-theme="light"] .btn-amber,
+    html[data-mr-theme="sepia"] .btn-amber {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      color: #92400e !important;
+    }
+    html[data-mr-theme="light"] .btn-emerald,
+    html[data-mr-theme="sepia"] .btn-emerald {
+      background: #d1fae5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
+    }
+    html[data-mr-theme="light"] .btn-violet,
+    html[data-mr-theme="sepia"] .btn-violet {
+      background: #ede9fe !important;
+      border-color: #7c3aed !important;
+      color: #5b21b6 !important;
+    }
+    html[data-mr-theme="light"] .btn-pink,
+    html[data-mr-theme="sepia"] .btn-pink {
+      background: #fce7f3 !important;
+      border-color: #db2777 !important;
+      color: #9d174d !important;
+    }
+    html[data-mr-theme="light"] .btn-danger,
+    html[data-mr-theme="sepia"] .btn-danger {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
+    html[data-mr-theme="light"] .btn-solid-cyan,
+    html[data-mr-theme="sepia"] .btn-solid-cyan {
+      background: #0284c7 !important;
+      border-color: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    html[data-mr-theme="light"] .btn-solid-emerald,
+    html[data-mr-theme="sepia"] .btn-solid-emerald {
+      background: #059669 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    html[data-mr-theme="light"] .btn-solid-violet,
+    html[data-mr-theme="sepia"] .btn-solid-violet {
+      background: #7c3aed !important;
+      border-color: #7c3aed !important;
+      color: #ffffff !important;
+    }
+
+    /* Sol fihrist, sekmeler, çipler */
+    html[data-mr-theme="light"] .arsiv-mode-tab.active,
+    html[data-mr-theme="sepia"] .arsiv-mode-tab.active {
+      background: var(--cyan) !important;
+      border-color: var(--cyan) !important;
+      color: #ffffff !important;
+    }
+    html[data-mr-theme="light"] .arsiv-mode-tab .tab-pill,
+    html[data-mr-theme="sepia"] .arsiv-mode-tab .tab-pill {
+      background: rgba(15, 23, 42, 0.12) !important;
+      color: inherit !important;
+      border-color: transparent !important;
+    }
+    html[data-mr-theme="light"] .ft-cat-chip,
+    html[data-mr-theme="sepia"] .ft-cat-chip {
+      background: var(--bg-panel) !important;
+      color: var(--text-muted) !important;
+    }
+    html[data-mr-theme="light"] .ft-cat-chip.active,
+    html[data-mr-theme="sepia"] .ft-cat-chip.active {
+      background: var(--cyan) !important;
+      color: #ffffff !important;
+      border-color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .ft-cat-group-hdr,
+    html[data-mr-theme="sepia"] .ft-cat-group-hdr {
+      color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .leg-item,
+    html[data-mr-theme="sepia"] .leg-item {
+      background: var(--bg-panel) !important;
+      color: var(--text-muted) !important;
+    }
+    html[data-mr-theme="light"] .leg-item.active,
+    html[data-mr-theme="sepia"] .leg-item.active {
+      background: var(--cyan-soft) !important;
+      border-color: var(--cyan) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* Hafıza Koçu Flashcard & Tekrar Düğmeleri */
+    html[data-mr-theme="light"] .flashcard {
+      background: linear-gradient(155deg, #ffffff, #f8fafc) !important;
+      border-color: rgba(109, 40, 217, 0.45) !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-mr-theme="sepia"] .flashcard {
+      background: linear-gradient(155deg, #fcf8ef, #f3ebda) !important;
+      border-color: rgba(109, 40, 217, 0.4) !important;
+      box-shadow: 0 8px 24px rgba(36, 28, 19, 0.09) !important;
+    }
+    html[data-mr-theme="light"] .sm2-btn,
+    html[data-mr-theme="sepia"] .sm2-btn {
+      background: var(--bg-panel) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+    html[data-mr-theme="light"] .radar-track,
+    html[data-mr-theme="sepia"] .radar-track {
+      background: var(--bg-elevated) !important;
+    }
+
+    /* Diff, Fosforlu çip, Arama dönüş barı, Sağ tık menüsü, Deneme Merkezi, Log barı */
+    html[data-mr-theme="light"] .diff-del,
+    html[data-mr-theme="sepia"] .diff-del {
+      background: #fee2e2 !important;
+      color: #991b1b !important;
+    }
+    html[data-mr-theme="light"] .diff-add,
+    html[data-mr-theme="sepia"] .diff-add {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+    }
+    html[data-mr-theme="light"] .hl-chip,
+    html[data-mr-theme="sepia"] .hl-chip {
+      background: #fce7f3 !important;
+      color: #9d174d !important;
+      border-color: #f472b6 !important;
+    }
+    html[data-mr-theme="light"] .hl-chip button,
+    html[data-mr-theme="sepia"] .hl-chip button {
+      color: #9d174d !important;
+    }
+    html[data-mr-theme="light"] #mr-search-return-bar,
+    html[data-mr-theme="sepia"] #mr-search-return-bar {
+      background: var(--bg-panel) !important;
+      color: var(--text-main) !important;
+      border-color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] .srb-meta,
+    html[data-mr-theme="sepia"] .srb-meta {
+      color: var(--cyan) !important;
+    }
+    html[data-mr-theme="light"] #mr-context-menu,
+    html[data-mr-theme="sepia"] #mr-context-menu {
+      background: var(--bg-panel) !important;
+      border-color: var(--border-light) !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2) !important;
+    }
+    html[data-mr-theme="light"] .ctx-item,
+    html[data-mr-theme="sepia"] .ctx-item,
+    html[data-mr-theme="light"] .ctx-robot-pill,
+    html[data-mr-theme="sepia"] .ctx-robot-pill {
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .ctx-robot-pill,
+    html[data-mr-theme="sepia"] .ctx-robot-pill {
+      background: var(--bg-panel-alt) !important;
+    }
+    html[data-mr-theme="light"] .ctx-kbd,
+    html[data-mr-theme="sepia"] .ctx-kbd {
+      background: var(--bg-elevated) !important;
+      color: var(--text-muted) !important;
+    }
+    html[data-mr-theme="light"] .dm-overlay,
+    html[data-mr-theme="sepia"] .dm-overlay {
+      background: var(--bg-base) !important;
+    }
+    html[data-mr-theme="light"] .dm-toast,
+    html[data-mr-theme="sepia"] .dm-toast {
+      background: var(--bg-panel) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .log-bar,
+    html[data-mr-theme="sepia"] .log-bar {
+      background: var(--bg-panel) !important;
+      border-top-color: var(--border) !important;
+    }
+    html[data-mr-theme="light"] .log-tag-sistem,
+    html[data-mr-theme="sepia"] .log-tag-sistem {
+      color: var(--text-main) !important;
+    }
+    html[data-mr-theme="light"] .toast,
+    html[data-mr-theme="sepia"] .toast {
+      background: var(--bg-panel) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-light) !important;
+    }
+
+    /* ---------------- 5. DENEME DAYANAK & PÜF NOKTASI (TIKLAYINCA AÇILAN) ---------------- */
+    .mr-v5-dayanak-panel {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mr-v5-puf-box {
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-left: 4px solid var(--amber);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #fde68a;
+    }
+    .mr-v5-puf-title {
+      font-weight: 800;
+      color: #fcd34d;
+      margin-bottom: 3px;
+      font-size: 0.8rem;
+    }
+    .mr-v5-dayanak-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: #67e8f9;
+    }
+    .mr-v5-dayanak-body {
+      font-size: 0.84rem;
+      line-height: 1.66;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .mr-v5-dayanak-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    /* ---------------- 6. DENEME BÖLÜM RADARI ---------------- */
+    .mr-v5-radar-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .mr-v5-radar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .mr-v5-radar-head strong { font-size: 0.9rem; color: var(--emerald); }
+
+    /* ---------------- 7. UYGULAMA İÇİ ÖZEL ONAY PENCERESİ ---------------- */
+    #mr-v5-confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(4, 7, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #mr-v5-confirm-backdrop.open { display: flex; }
+    .mr-v5-confirm-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+    .mr-v5-confirm-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .mr-v5-confirm-msg { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 16px; }
+    .mr-v5-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    /* ---------------- 8. HAFIZA KOÇU YENİ 4 TEKRAR DÜĞMESİ RENK VURGULARI ---------------- */
+    .mr-v5-sm2-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+    @media (max-width: 640px) {
+      .mr-v5-sm2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .mr-v5-sm2-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-panel-alt);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mr-v5-sm2-btn strong { font-size: 0.85rem; }
+    .mr-v5-sm2-btn span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+    .mr-v5-sm2-btn.c-cb { border-color: rgba(16, 185, 129, 0.55); }
+    .mr-v5-sm2-btn.c-cb:hover { background: var(--emerald-soft); border-color: var(--emerald); transform: translateY(-1px); }
+    .mr-v5-sm2-btn.c-b { border-color: rgba(6, 182, 212, 0.55); }
+    .mr-v5-sm2-btn.c-b:hover { background: var(--cyan-soft); border-color: var(--cyan); transform: translateY(-1px); }
+    .mr-v5-sm2-btn.c-z { border-color: rgba(245, 158, 11, 0.55); }
+    .mr-v5-sm2-btn.c-z:hover { background: var(--amber-soft); border-color: var(--amber); transform: translateY(-1px); }
+    .mr-v5-sm2-btn.c-cz { border-color: rgba(239, 68, 68, 0.55); }
+    .mr-v5-sm2-btn.c-cz:hover { background: var(--danger-soft); border-color: var(--danger); transform: translateY(-1px); }
+  </style>
 <!-- MR-V5-END:CSS -->
 
 ass="auth-locked">
@@ -3159,1198 +3562,1289 @@ ass="auth-locked">
 
 </body></html>
 
+
 <!-- MR-V5-START:JS -->
-<script id="mr-v5-engine">
-(function () {
-  'use strict';
+  <script id="mr-v5-engine">
+    (function () {
+      'use strict';
+      if (window.__MR_V53_INIT) return;
+      window.__MR_V53_INIT = true;
 
-  var SESSION_KEY = 'mr_auth_session_v3';
-  var DEVICE_KEY = 'mr_device_id_v1';
-  var REMEMBER_KEY = 'mr_auth_remember_v5';
-  var THEME_KEY = 'mr_theme_v5';
-  var VAULT_KEY = 'mevzuat_robotlari_v1';
-  var DENEME_KEY = 'mevzuat_denemeleri_v1';
-  var SYNC_KEY = 'mr_v5_synced_deneme_runs_v1';
-  var RADAR_KEY = 'mr_v5_deneme_radar_v1';
+      var VAULT_KEY = 'mevzuat_robotlari_v1';
+      var EXAMS_KEY = 'mevzuat_denemeleri_v1';
+      var SESSION_KEY = 'mr_auth_session_v3';
+      var KEEP_KEY = 'mr_auth_keep_v5';
+      var PERSIST_KEY = 'mr_auth_persist_v5';
+      var THEME_KEY = 'mr_theme_v5';
+      var RADAR_KEY = 'mr_exam_radar_v5';
 
-  var THEMES = [
-    { id: 'midnight', label: '🌙 Gece Kokpiti' },
-    { id: 'light',    label: '☀️ Aydınlık (Açık)' },
-    { id: 'sepia',    label: '📜 Kağıt / Sepya' },
-    { id: 'forest',   label: '🌲 Zümrüt Orman' },
-    { id: 'amethyst', label: '🔮 Ametist Gece' },
-    { id: 'slate',    label: '🪨 Antrasit Çelik' }
-  ];
+      var THEMES = [
+        { id: 'dark', label: '🌙 Gece Kokpiti' },
+        { id: 'light', label: '☀️ Aydınlık (Açık)' },
+        { id: 'sepia', label: '📜 Kağıt / Sepya' },
+        { id: 'forest', label: '🌲 Zümrüt Orman' },
+        { id: 'amethyst', label: '🔮 Ametist Gece' },
+        { id: 'slate', label: '🩶 Antrasit Çelik' }
+      ];
 
-  var STOP_WORDS = {
-    've':1,'veya':1,'ile':1,'için':1,'göre':1,'olan':1,'olarak':1,'bir':1,'bu':1,'şu':1,'o':1,
-    'de':1,'da':1,'ki':1,'mi':1,'mı':1,'mu':1,'mü':1,'ne':1,'hangisi':1,'hangisidir':1,'hangileri':1,
-    'aşağıdakilerden':1,'yukarıdakilerden':1,'doğrudur':1,'yanlıştır':1,'değildir':1,'söylenemez':1,
-    'halinde':1,'durumunda':1,'ilgili':1,'ilişkin':1,'hakkında':1,'uyarınca':1,'gereğince':1,
-    'en':1,'çok':1,'az':1,'daha':1,'kadar':1,'sonra':1,'önce':1,'içinde':1,'üzerinde':1,'tarafından':1,
-    'yapılır':1,'edilir':1,'olur':1,'verilir':1,'alınır':1,'bulunan':1,'edilen':1,'yapılan':1,
-    'sayılı':1,'madde':1,'maddesi':1,'maddesine':1,'fıkra':1,'bent':1,'kanun':1,'kanunu':1,'kanununa':1,
-    'yönetmelik':1,'yönetmeliği':1,'genelge':1,'genelgesi':1,'genelgesine':1,'tüzük':1,'tüzüğü':1
-  };
-
-  /* -------------------- YARDIMCILAR -------------------- */
-  function esc(str) {
-    return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function normTr(str) {
-    return String(str || '')
-      .replace(/İ/g, 'i')
-      .replace(/I/g, 'ı')
-      .toLocaleLowerCase('tr-TR')
-      .replace(/[\u0307]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function todayStr() {
-    var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-
-  function copyPlain(text) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    } catch (e) {}
-  }
-
-  function tokenize(str) {
-    var cleaned = normTr(str).replace(/[^a-zçğıöşü0-9/\-\s]/g, ' ');
-    var parts = cleaned.split(/\s+/);
-    var out = [];
-    var seen = {};
-    for (var i = 0; i < parts.length; i++) {
-      var w = parts[i];
-      if (w.length < 3 || STOP_WORDS[w] || seen[w]) continue;
-      seen[w] = true;
-      out.push(w);
-    }
-    return out;
-  }
-
-  function highlightLegalTerms(rawText) {
-    var safe = esc(rawText || '');
-    safe = safe.replace(/\b(\d+\s*(?:iş\s+günü|gün|ay|yıl|hafta|saat)(?:[a-zçğıöşü]*)?)\b/gi, '<span class="hl hl-sure">$1</span>');
-    safe = safe.replace(/(%\s*\d+(?:[.,]\d+)?|binde\s+\d+(?:[.,]\d+)?|yüzde\s+\d+(?:[.,]\d+)?|\d+\/\d+)/gi, '<span class="hl hl-oran">$1</span>');
-    safe = safe.replace(/\b(ancak|hariç|müstesna|zorunludur|yasaktır|hükümsüzdür|geçersizdir|re['’]?sen|hak\s+düşürücü|aranmaz|istenmez|karşılanmaz)\b/gi, '<span class="hl hl-tuzak">$1</span>');
-    return safe;
-  }
-
-  function showMiniToast(msg) {
-    var box = document.getElementById('toast-container');
-    if (!box) return;
-    var el = document.createElement('div');
-    el.className = 'toast success';
-    el.textContent = msg;
-    box.appendChild(el);
-    setTimeout(function () {
-      el.style.opacity = '0';
-      el.style.transition = 'opacity 0.25s ease';
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
-    }, 3000);
-  }
-
-  /* =========================================================================
-     ÖZELLİK 1, 3 & 4: OTURUMU AÇIK TUT + YÖNETİCİ/KULLANICI FİLİGRAN SENKRONU
-  ========================================================================= */
-  function syncRoleAndLockClasses() {
-    var isAdmin = false;
-    try {
-      if (window.__MR_AUTH && typeof window.__MR_AUTH.isAdmin === 'function') {
-        isAdmin = !!window.__MR_AUTH.isAdmin();
-      } else {
-        var s = sessionStorage.getItem(SESSION_KEY);
-        if (s) isAdmin = (JSON.parse(s).role === 'admin');
+      function trLower(s) {
+        return String(s || '').toLocaleLowerCase('tr-TR');
       }
-    } catch (e) {}
-
-    document.body.classList.toggle('mr-role-admin', isAdmin);
-    document.documentElement.classList.toggle('mr-auth-locked-html', document.body.classList.contains('auth-locked'));
-
-    if (isAdmin) {
-      var wm = document.getElementById('mr-watermark-layer');
-      var wc = document.getElementById('mr-watermark-corner');
-      if (wm) wm.style.display = 'none';
-      if (wc) wc.style.display = 'none';
-    }
-  }
-
-  function injectRememberMeCheckbox() {
-    var form = document.getElementById('auth-form');
-    var submitBtn = document.getElementById('auth-submit-btn');
-    if (!form || !submitBtn || document.getElementById('mr-remember-cb')) return;
-
-    var row = document.createElement('label');
-    row.className = 'mr-remember-row';
-    row.setAttribute('for', 'mr-remember-cb');
-    row.innerHTML =
-      '<input type="checkbox" id="mr-remember-cb" checked>' +
-      '<span>Oturumu açık tut (bu cihazda beni hatırla)</span>';
-
-    form.insertBefore(row, submitBtn);
-
-    form.addEventListener('submit', function () {
-      var cb = document.getElementById('mr-remember-cb');
-      var shouldRemember = !!(cb && cb.checked);
-      setTimeout(function () {
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function todayIso() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function addDaysIso(baseIso, days) {
+        var p = String(baseIso || todayIso()).split('-').map(Number);
+        var dt = new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+        dt.setDate(dt.getDate() + days);
+        return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+      }
+      function readJsonLS(key, fb) {
         try {
-          var rawSess = sessionStorage.getItem(SESSION_KEY);
-          if (rawSess) {
-            if (shouldRemember) {
-              localStorage.setItem(REMEMBER_KEY, JSON.stringify({
-                session: JSON.parse(rawSess),
-                deviceId: localStorage.getItem(DEVICE_KEY) || '',
-                savedAt: new Date().toISOString()
-              }));
-            } else {
-              localStorage.removeItem(REMEMBER_KEY);
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fb;
+        } catch (e) { return fb; }
+      }
+      function writeJsonLS(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+      }
+      function copyText(txt) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+        }
+      }
+      function toast(msg, kind) {
+        var c = document.getElementById('toast-container');
+        if (!c) return;
+        var d = document.createElement('div');
+        d.className = 'toast ' + (kind || 'success');
+        d.textContent = msg;
+        c.appendChild(d);
+        setTimeout(function () { d.remove(); }, 2800);
+      }
+
+      /* =====================================================================
+         1. OTURUMU AÇIK TUT & 2. YÖNETİCİ FİLİGRAN KALDIRMA
+      ===================================================================== */
+      function syncAuthAndWatermark() {
+        var isAdmin = false;
+        try { isAdmin = !!(window.__MR_AUTH && window.__MR_AUTH.isAdmin()); } catch (e) {}
+        document.body.classList.toggle('mr-is-admin', isAdmin);
+        if (isAdmin) {
+          var w1 = document.getElementById('mr-watermark-layer');
+          var w2 = document.getElementById('mr-watermark-corner');
+          if (w1) w1.style.display = 'none';
+          if (w2) w2.style.display = 'none';
+        }
+        try {
+          var sess = sessionStorage.getItem(SESSION_KEY);
+          var keep = localStorage.getItem(KEEP_KEY) === '1';
+          if (sess && keep) localStorage.setItem(PERSIST_KEY, sess);
+        } catch (e) {}
+      }
+
+      function initKeepSignedInUI() {
+        var form = document.getElementById('auth-form');
+        var submitBtn = document.getElementById('auth-submit-btn');
+        if (form && submitBtn && !document.getElementById('mr-keep-cb')) {
+          var label = document.createElement('label');
+          label.className = 'mr-keep-row';
+          label.setAttribute('for', 'mr-keep-cb');
+          var checked = false;
+          try { checked = localStorage.getItem(KEEP_KEY) !== '0'; } catch (e) { checked = true; }
+          label.innerHTML =
+            '<input type="checkbox" id="mr-keep-cb"' + (checked ? ' checked' : '') + '>' +
+            '<span>🔓 Oturumu bu cihazda açık tut (Tekrar şifre sorma)</span>';
+          form.insertBefore(label, submitBtn);
+
+          var cb = document.getElementById('mr-keep-cb');
+          form.addEventListener('submit', function () {
+            try {
+              localStorage.setItem(KEEP_KEY, cb && cb.checked ? '1' : '0');
+              if (!cb || !cb.checked) localStorage.removeItem(PERSIST_KEY);
+            } catch (e) {}
+            setTimeout(syncAuthAndWatermark, 60);
+            setTimeout(syncAuthAndWatermark, 260);
+          });
+        }
+
+        if (window.__MR_AUTH && typeof window.__MR_AUTH.logout === 'function' && !window.__MR_AUTH.__v5Wrapped) {
+          var origLogout = window.__MR_AUTH.logout;
+          window.__MR_AUTH.logout = function () {
+            try { localStorage.removeItem(PERSIST_KEY); } catch (e) {}
+            document.body.classList.remove('mr-is-admin');
+            return origLogout.apply(this, arguments);
+          };
+          window.__MR_AUTH.__v5Wrapped = true;
+        }
+        var btnOut = document.getElementById('btn-auth-logout');
+        if (btnOut && !btnOut.dataset.v5Bound) {
+          btnOut.dataset.v5Bound = '1';
+          btnOut.addEventListener('click', function () {
+            try { localStorage.removeItem(PERSIST_KEY); } catch (e) {}
+            document.body.classList.remove('mr-is-admin');
+          }, true);
+        }
+      }
+
+      /* =====================================================================
+         3. 6 FARKLI RENK TEMASI
+      ===================================================================== */
+      function getSavedTheme() {
+        try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
+      }
+      function applyTheme(themeId) {
+        var valid = THEMES.some(function (t) { return t.id === themeId; }) ? themeId : 'dark';
+        if (valid === 'dark') document.documentElement.removeAttribute('data-mr-theme');
+        else document.documentElement.setAttribute('data-mr-theme', valid);
+        try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
+        document.querySelectorAll('.v5-theme-select').forEach(function (sel) {
+          if (sel.value !== valid) sel.value = valid;
+        });
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', valid === 'light' ? '#f1f5f9' : (valid === 'sepia' ? '#efe6d5' : '#090e1a'));
+        }
+      }
+      function buildThemeSelect(id) {
+        var sel = document.createElement('select');
+        sel.id = id;
+        sel.className = 'v5-theme-select';
+        sel.title = 'Renk Teması Seç';
+        var cur = getSavedTheme();
+        THEMES.forEach(function (t) {
+          var opt = document.createElement('option');
+          opt.value = t.id;
+          opt.textContent = t.label;
+          if (t.id === cur) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', function () { applyTheme(sel.value); });
+        return sel;
+      }
+      function mountThemeSelectors() {
+        var hdr = document.querySelector('.header-status-group');
+        if (hdr && !document.getElementById('v5-theme-hdr')) {
+          var sel = buildThemeSelect('v5-theme-hdr');
+          var pkgBtn = document.getElementById('btn-open-package');
+          if (pkgBtn && pkgBtn.parentNode === hdr) hdr.insertBefore(sel, pkgBtn);
+          else hdr.appendChild(sel);
+        }
+        var dmTop = document.querySelector('#dm-overlay .dm-topbar');
+        if (dmTop && !document.getElementById('v5-theme-dm')) {
+          var sel2 = buildThemeSelect('v5-theme-dm');
+          var closeBtn = document.getElementById('dm-close-btn');
+          if (closeBtn && closeBtn.parentNode) closeBtn.parentNode.insertBefore(sel2, closeBtn);
+          else dmTop.appendChild(sel2);
+        }
+      }
+
+      /* =====================================================================
+         4. UYGULAMA İÇİ ÖZEL ONAY PENCERESİ (DENEME BİTİR / VAZGEÇ / KOKPİTE DÖN)
+      ===================================================================== */
+      var confirmBypass = false;
+      function ensureConfirmModal() {
+        var el = document.getElementById('mr-v5-confirm-backdrop');
+        if (el) return el;
+        el = document.createElement('div');
+        el.id = 'mr-v5-confirm-backdrop';
+        el.innerHTML =
+          '<div class="mr-v5-confirm-box" role="dialog" aria-modal="true">' +
+            '<div class="mr-v5-confirm-title" id="mr-v5-cf-title">Onay</div>' +
+            '<div class="mr-v5-confirm-msg" id="mr-v5-cf-msg"></div>' +
+            '<div class="mr-v5-confirm-actions">' +
+              '<button type="button" class="btn btn-sm" id="mr-v5-cf-no">İptal</button>' +
+              '<button type="button" class="btn btn-sm btn-solid-emerald" id="mr-v5-cf-yes">Evet, Devam Et</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(el);
+        return el;
+      }
+      function openConfirm(title, msg, yesLabel, yesClass, onYes) {
+        var wrap = ensureConfirmModal();
+        document.getElementById('mr-v5-cf-title').textContent = title;
+        document.getElementById('mr-v5-cf-msg').textContent = msg;
+        var btnYes = document.getElementById('mr-v5-cf-yes');
+        var btnNo = document.getElementById('mr-v5-cf-no');
+        btnYes.textContent = yesLabel || 'Evet';
+        btnYes.className = 'btn btn-sm ' + (yesClass || 'btn-solid-emerald');
+        wrap.classList.add('open');
+        var close = function () { wrap.classList.remove('open'); };
+        btnNo.onclick = close;
+        wrap.onclick = function (e) { if (e.target === wrap) close(); };
+        btnYes.onclick = function () {
+          close();
+          if (typeof onYes === 'function') onYes();
+        };
+      }
+
+      var origWindowConfirm = window.confirm;
+      window.confirm = function (message) {
+        if (confirmBypass) return true;
+        try { return origWindowConfirm.call(window, message); } catch (e) { return true; }
+      };
+
+      function triggerWithBypass(btn) {
+        confirmBypass = true;
+        try { btn.click(); } finally {
+          setTimeout(function () { confirmBypass = false; }, 120);
+        }
+      }
+
+      function bindDenemeActionGuards() {
+        var dm = document.getElementById('dm-overlay');
+        if (!dm) return;
+        document.body.classList.toggle('mr-dm-open', dm.classList.contains('open'));
+
+        var btnFinish = document.getElementById('dm-btn-finish');
+        if (btnFinish && !btnFinish.dataset.v5Guard) {
+          btnFinish.dataset.v5Guard = '1';
+          btnFinish.addEventListener('click', function (e) {
+            if (confirmBypass) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var navBtns = dm.querySelectorAll('.dm-nav-btn');
+            var total = navBtns.length;
+            var answered = dm.querySelectorAll('.dm-nav-btn.answered, .dm-nav-btn.correct, .dm-nav-btn.wrong').length;
+            var blank = Math.max(0, total - answered);
+            var msg = blank > 0
+              ? ('Henüz cevaplanmamış ' + blank + ' boş soru var. Sınavı şimdi bitirip değerlendirmek istiyor musunuz?')
+              : 'Tüm soruları cevapladınız. Sınavı bitirip sonucunuzu görmek istiyor musunuz?';
+            openConfirm('✓ Sınavı Bitir ve Değerlendir', msg, '✓ Sınavı Bitir', 'btn-solid-emerald', function () {
+              triggerWithBypass(btnFinish);
+            });
+          }, true);
+        }
+
+        var btnAbort = document.getElementById('dm-btn-abort');
+        if (btnAbort && !btnAbort.dataset.v5Guard) {
+          btnAbort.dataset.v5Guard = '1';
+          btnAbort.addEventListener('click', function (e) {
+            if (confirmBypass) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            openConfirm(
+              'Sınavdan Vazgeç',
+              'Aktif deneme oturumundan çıkılacak ve bu denemenin cevapları kaydedilmeyecek. Deneme listesine dönmek istiyor musunuz?',
+              'Evet, Vazgeç',
+              'btn-danger',
+              function () { triggerWithBypass(btnAbort); }
+            );
+          }, true);
+        }
+
+        var btnClose = document.getElementById('dm-close-btn');
+        if (btnClose && !btnClose.dataset.v5Guard) {
+          btnClose.dataset.v5Guard = '1';
+          btnClose.addEventListener('click', function (e) {
+            if (confirmBypass) return;
+            var isQuizActive = !!document.getElementById('dm-btn-finish');
+            if (!isQuizActive) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            openConfirm(
+              'Kokpite Dön',
+              'Aktif deneme sınavınız devam ediyor. Sınavı kapatıp ana kokpite dönmek istediğinize emin misiniz?',
+              'Evet, Kokpite Dön',
+              'btn-danger',
+              function () { triggerWithBypass(btnClose); }
+            );
+          }, true);
+        }
+      }
+
+      /* =====================================================================
+         5. DENEMELERE AKILLI DAYANAK & PÜF NOKTASI MOTORU (TIKLAYINCA AÇILAN)
+      ===================================================================== */
+      var STOP_WORDS = {
+        'aşağıdakilerden':1,'hangisi':1,'hangisidir':1,'hangileri':1,'değildir':1,'doğrudur':1,'yanlıştır':1,
+        'ilgili':1,'göre':1,'olarak':1,'hakkında':1,'uyarınca':1,'için':1,'ile':1,'veya':1,'ya':1,'da':1,'de':1,
+        'bir':1,'bu':1,'şu':1,'her':1,'tüm':1,'olan':1,'olup':1,'ise':1,'halinde':1,'durumda':1,'şekilde':1,
+        'sayılı':1,'kanun':1,'kanunu':1,'kanununa':1,'yönetmelik':1,'yönetmeliğine':1,'genelge':1,'genelgesine':1,
+        'tüzüğü':1,'madde':1,'maddesi':1,'maddesine':1,'fıkrası':1,'bendi':1,'buna':1,'verilen':1,'yukarıdaki':1,
+        'hangisinde':1,'nasıl':1,'kaç':1,'kim':1,'hangi':1,'tarafından':1,'üzerinde':1,'arasında':1,'sonra':1,'önce':1
+      };
+
+      var cachedCorpus = null;
+      var questionCache = {};
+      var examQIndex = null;
+
+      function tokenize(str) {
+        return trLower(str).replace(/[^a-zçğıöşü0-9]+/g, ' ').trim().split(/\s+/).filter(function (w) {
+          return w.length >= 3 && !STOP_WORDS[w];
+        });
+      }
+
+      function buildSearchCorpus() {
+        if (cachedCorpus) return cachedCorpus;
+        var vault = readJsonLS(VAULT_KEY, { articles: [] });
+        var cards = Array.isArray(vault.articles) ? vault.articles : [];
+        var ftDocs = [];
+        try {
+          if (typeof window.__MR_EXPORT_FULLTEXT === 'function') {
+            var ft = window.__MR_EXPORT_FULLTEXT();
+            if (ft && Array.isArray(ft.docs)) ftDocs = ft.docs;
+          } else {
+            var el = document.getElementById('mr-embedded-fulltext');
+            if (el && el.textContent.trim()) {
+              var parsed = JSON.parse(el.textContent);
+              if (parsed && Array.isArray(parsed.docs)) ftDocs = parsed.docs;
             }
           }
         } catch (e) {}
-        syncRoleAndLockClasses();
-      }, 60);
-    });
-  }
 
-  function hookLogoutButton() {
-    var logoutBtn = document.getElementById('btn-auth-logout');
-    if (!logoutBtn || logoutBtn.dataset.mrV5Hooked) return;
-    logoutBtn.dataset.mrV5Hooked = '1';
-    logoutBtn.addEventListener('click', function () {
-      try { localStorage.removeItem(REMEMBER_KEY); } catch (e) {}
-      setTimeout(syncRoleAndLockClasses, 60);
-    }, true);
-  }
-
-  /* =========================================================================
-     V5.1 DÜZELTME: ÖZEL UYGULAMA İÇİ ONAY PENCERESİ
-     (Sınavı Bitir / Vazgeç / Kokpite Dön / Son Soruda Bitir / Deneme Sil)
-  ========================================================================= */
-  function showV5Confirm(title, message, okLabel, okBtnClass, onConfirm) {
-    var backdrop = document.getElementById('mr-v5-confirm-backdrop');
-    if (!backdrop) {
-      backdrop = document.createElement('div');
-      backdrop.id = 'mr-v5-confirm-backdrop';
-      backdrop.setAttribute('role', 'dialog');
-      backdrop.setAttribute('aria-modal', 'true');
-      document.body.appendChild(backdrop);
-    }
-
-    backdrop.innerHTML =
-      '<div class="mr-v5-confirm-box">' +
-        '<div class="mr-v5-confirm-title">' + esc(title) + '</div>' +
-        '<div class="mr-v5-confirm-msg">' + esc(message) + '</div>' +
-        '<div class="mr-v5-confirm-actions">' +
-          '<button type="button" class="btn btn-sm" id="mr-v5-conf-cancel">İptal</button>' +
-          '<button type="button" class="btn btn-sm ' + (okBtnClass || 'btn-solid-emerald') + '" id="mr-v5-conf-ok">' + esc(okLabel || 'Onayla') + '</button>' +
-        '</div>' +
-      '</div>';
-
-    backdrop.classList.add('open');
-
-    var closeModal = function () {
-      backdrop.classList.remove('open');
-    };
-
-    backdrop.onclick = function (ev) {
-      if (ev.target === backdrop) closeModal();
-    };
-    document.getElementById('mr-v5-conf-cancel').onclick = closeModal;
-    document.getElementById('mr-v5-conf-ok').onclick = function () {
-      closeModal();
-      if (typeof onConfirm === 'function') onConfirm();
-    };
-  }
-
-  function triggerWithAutoConfirm(btn) {
-    if (!btn) return;
-    var origConfirm = window.confirm;
-    btn._mrV5Bypass = true;
-    window.confirm = function () { return true; };
-    try {
-      btn.click();
-    } finally {
-      window.confirm = origConfirm;
-      btn._mrV5Bypass = false;
-    }
-  }
-
-  function isDenemeQuizActive() {
-    var ov = document.getElementById('dm-overlay');
-    if (!ov || !ov.classList.contains('open')) return false;
-    return !!(document.getElementById('dm-btn-finish') || document.getElementById('dm-btn-abort'));
-  }
-
-  function countDenemeUnanswered() {
-    var dmBody = document.getElementById('dm-body');
-    if (!dmBody) return 0;
-    var navBtns = dmBody.querySelectorAll('.dm-nav-btn');
-    if (!navBtns.length) return 0;
-    var blank = 0;
-    for (var i = 0; i < navBtns.length; i++) {
-      var b = navBtns[i];
-      if (!b.classList.contains('answered') && !b.classList.contains('correct') && !b.classList.contains('wrong')) {
-        blank++;
-      }
-    }
-    return blank;
-  }
-
-  function initDenemeConfirmInterceptor() {
-    if (document._mrV5ConfirmReady) return;
-    document._mrV5ConfirmReady = true;
-
-    document.addEventListener('click', function (e) {
-      var target = e.target;
-      if (!target || !target.closest) return;
-
-      /* 1) Sınavı Bitir butonu */
-      var finishBtn = target.closest('#dm-btn-finish');
-      if (finishBtn && !finishBtn._mrV5Bypass) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        var blanks = countDenemeUnanswered();
-        var msg = blanks > 0
-          ? 'Henüz cevaplanmamış ' + blanks + ' soru var. Sınavı şimdi bitirip sonuç karnesini görmek istiyor musunuz?'
-          : 'Tüm soruları cevapladınız. Sınavı bitirip sonuç karnesini oluşturmak istiyor musunuz?';
-        showV5Confirm('✓ Sınavı Bitir', msg, 'Evet, Sınavı Bitir', 'btn-solid-emerald', function () {
-          triggerWithAutoConfirm(finishBtn);
+        var cardItems = cards.map(function (a) {
+          var full = (a.code || '') + ' ' + (a.legislation || '') + ' ' + (a.title || '') + ' ' + (a.text || '') + ' ' + (a.keyNote || '');
+          return {
+            sourceType: 'card',
+            id: a.id,
+            code: a.code || '',
+            codeNorm: trLower(a.code || '').replace(/[^a-zçğıöşü0-9]/g, ''),
+            legislation: a.legislation || '',
+            title: a.title || '',
+            text: a.text || '',
+            keyNote: a.keyNote || '',
+            tokens: new Set(tokenize(full)),
+            normLeg: trLower((a.legislation || '') + ' ' + (a.title || ''))
+          };
         });
-        return;
-      }
 
-      /* 2) Son sorudaki "Sınavı Bitir & Değerlendir" (#dm-next) */
-      var nextBtn = target.closest('#dm-next');
-      if (nextBtn && !nextBtn._mrV5Bypass && /bitir/i.test(nextBtn.textContent || '')) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        var blanks2 = countDenemeUnanswered();
-        var msg2 = blanks2 > 0
-          ? 'Henüz cevaplanmamış ' + blanks2 + ' soru var. Sınavı bitirip sonuç karnesini görmek istiyor musunuz?'
-          : 'Sınavı bitirip sonuç karnesini görmek istiyor musunuz?';
-        showV5Confirm('✓ Sınavı Bitir', msg2, 'Evet, Sınavı Bitir', 'btn-solid-emerald', function () {
-          triggerWithAutoConfirm(nextBtn);
+        var ftItems = [];
+        ftDocs.forEach(function (doc) {
+          var dTitle = doc.title || '';
+          var dNorm = trLower(dTitle);
+          var secs = doc.sections || [];
+          for (var i = 0; i < secs.length; i++) {
+            var s = secs[i];
+            var txt = s.text || '';
+            if (txt.length < 25) continue;
+            ftItems.push({
+              sourceType: 'fulltext',
+              docId: doc.id,
+              secIdx: i,
+              legislation: dTitle,
+              title: (s.label || '') + (s.title ? ' — ' + s.title : ''),
+              labelNorm: trLower(s.label || ''),
+              numNorm: trLower(s.num || ''),
+              text: txt,
+              tokens: new Set(tokenize((s.label || '') + ' ' + (s.title || '') + ' ' + txt.slice(0, 1400))),
+              normLeg: dNorm
+            });
+          }
         });
-        return;
+
+        cachedCorpus = { cards: cardItems, fulltext: ftItems };
+        return cachedCorpus;
       }
 
-      /* 3) Vazgeç butonu */
-      var abortBtn = target.closest('#dm-btn-abort');
-      if (abortBtn && !abortBtn._mrV5Bypass) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        showV5Confirm(
-          '⚠️ Sınavdan Vazgeç',
-          'Aktif deneme sınavından vazgeçip Deneme Merkezi listesine dönmek istiyor musunuz? (Mevcut cevaplar kaydedilmez)',
-          'Evet, Vazgeç',
-          'btn-danger',
-          function () {
-            triggerWithAutoConfirm(abortBtn);
+      function buildExamQuestionIndex() {
+        var exams = [];
+        try {
+          if (typeof window.__MR_GET_EXAMS === 'function') exams = window.__MR_GET_EXAMS() || [];
+          else {
+            var st = readJsonLS(EXAMS_KEY, null);
+            if (st && Array.isArray(st.exams)) exams = st.exams;
           }
-        );
-        return;
+        } catch (e) {}
+        var byText = {};
+        exams.forEach(function (ex) {
+          (ex.questions || []).forEach(function (q) {
+            var k = trLower((q.question || '').replace(/\s+/g, ' ').trim()).slice(0, 140);
+            if (k && !byText[k]) byText[k] = { q: q, examTitle: ex.title || '', examId: ex.id || '' };
+          });
+        });
+        examQIndex = byText;
+        return examQIndex;
       }
 
-      /* 4) Kokpite Dön butonu (sınav aktifken) */
-      var closeBtn = target.closest('#dm-close-btn');
-      if (closeBtn && !closeBtn._mrV5Bypass && isDenemeQuizActive()) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        showV5Confirm(
-          '← Kokpite Dön',
-          'Aktif deneme sınavınız devam ediyor. Sınavı sonlandırıp ana kokpite dönmek istiyor musunuz?',
-          'Evet, Kokpite Dön',
-          'btn-danger',
-          function () {
-            triggerWithAutoConfirm(closeBtn);
+      function extractCitationHints(text) {
+        var hints = { lawNums: [], circulars: [], madNos: [], abbrevs: [] };
+        var s = String(text || '');
+        var m;
+        var reLaw = /\b(4721|6098|657|2644|3402|634|492|2004|3194|5403|2942|5737|4982|3071|2577|6100|5237|6502|6306|4706|488)\b/g;
+        while ((m = reLaw.exec(s)) !== null) hints.lawNums.push(m[1]);
+        var reGen = /\b(20\d{2}\/\d{1,2})\b/g;
+        while ((m = reGen.exec(s)) !== null) hints.circulars.push(m[1]);
+        var reMad = /(?:m\.|md\.|madde\s+)(\d+(?:\/[a-zA-Z0-9]+)?)/gi;
+        while ((m = reMad.exec(s)) !== null) hints.madNos.push(m[1].toLowerCase());
+        var reMad2 = /\b(\d+)\.\s*madde/gi;
+        while ((m = reMad2.exec(s)) !== null) hints.madNos.push(m[1].toLowerCase());
+        var mapAbbr = [
+          [/\bTMK\b|medeni\s+kanun/i, '4721'],
+          [/\bTBK\b|borçlar\s+kanun/i, '6098'],
+          [/\bDMK\b|devlet\s+memurları/i, '657'],
+          [/\bTST\b|tapu\s+sicil\s+tüzü/i, 'tüzü'],
+          [/\bKMK\b|kat\s+mülkiyeti/i, '634'],
+          [/\bİİK\b|icra\s+ve\s+iflas/i, '2004'],
+          [/tapu\s+kanunu/i, '2644'],
+          [/kadastro\s+kanunu/i, '3402'],
+          [/harçlar\s+kanunu/i, '492']
+        ];
+        mapAbbr.forEach(function (pair) {
+          if (pair[0].test(s)) hints.abbrevs.push(pair[1]);
+        });
+        return hints;
+      }
+
+      function highlightLegalTerms(rawText, customHighlights) {
+        var txt = String(rawText || '');
+        if (!txt) return '';
+        var rules = [
+          { cls: 'hl-sure', re: /(?:on\s+beş|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|doksan|yüz|\d+)\s+(?:iş\s+günü|gün|hafta|ay|yıl|saat)(?:lık|lik|luk|lük|de|da|te|ta|den|dan|ten|tan|e|a|i|ı|u|ü)?/gi },
+          { cls: 'hl-oran', re: /(?:%\s*\d+(?:[.,]\d+)?|yüzde\s+(?:\d+(?:[.,]\d+)?|[a-zçğıöşü]+)|binde\s+(?:\d+(?:[.,]\d+)?|[a-zçğıöşü]+)|üçte\s+iki(?:si)?|dörtte\s+üç(?:ü)?|beşte\s+dört(?:ü)?|yarısı(?:ndan)?|\d+(?:[.,]\d+)?\s*(?:katı|m²|metrekare|TL|Türk\s+Lirası))/gi },
+          { cls: 'hl-tuzak', re: /(?:aksi\s+kararlaştırılmadıkça|aksine\s+hüküm|talep\s+üzerine|istek\s+üzerine|hak\s+düşürücü|yürürlükten\s+kaldırıl[a-zçğıöşü]*|resm[iî]\s+şekilde|yazılı\s+olarak|kural\s+olarak|ancak|hariç|müstesna|re['’]?sen|şartıyla|kaydıyla|mülga|zorunludur|yasaktır|hükümsüzdür|geçersizdir|zamanaşımı|istisna[a-zçğıöşü]*|doğrudan)/gi },
+          { cls: 'hl-makam', re: /(?:Sulh\s+Hukuk\s+Mahkemes[iı]|Asliye\s+Hukuk\s+Mahkemes[iı]|[İi]dare\s+Mahkemes[iı]|Tapu\s+Müdürlüğ[üu](?:ne|nde|nden|nün)?|Tapu\s+Memuru(?:nun|na)?|Kadastro\s+Müdürlüğ[üu](?:ne|nde)?|Genel\s+Müdürlü[kğ][üu]?|Bakanlı[kğ][ıi]?|Müdürlü[kğ][üu]?|Mahkeme(?:si|ye|de|nin)?|Valili[kğ][iı]?|Kaymakamlı[kğ][ıi]?|Noter(?:lik|liği)?|Kurul(?:u|un)?|[İi]dare(?:ye|ce|nin)?|Kadastro)/g }
+        ];
+        var hits = [];
+        if (Array.isArray(customHighlights) && customHighlights.length > 0) {
+          var lowTxt = trLower(txt);
+          customHighlights.forEach(function (term) {
+            var t = String(term || '').trim();
+            if (t.length < 2) return;
+            var lowT = trLower(t);
+            var pos = 0;
+            while ((pos = lowTxt.indexOf(lowT, pos)) !== -1) {
+              hits.push({ s: pos, e: pos + t.length, cls: 'hl-user', prio: 2 });
+              pos += t.length;
+            }
+          });
+        }
+        rules.forEach(function (r) {
+          r.re.lastIndex = 0;
+          var m;
+          while ((m = r.re.exec(txt)) !== null) {
+            if (!m[0].length) { r.re.lastIndex++; continue; }
+            hits.push({ s: m.index, e: m.index + m[0].length, cls: r.cls, prio: 1 });
           }
-        );
-        return;
+        });
+        hits.sort(function (a, b) {
+          return (b.prio - a.prio) || (a.s - b.s) || ((b.e - b.s) - (a.e - a.s));
+        });
+        var accepted = [];
+        hits.forEach(function (h) {
+          if (!accepted.some(function (a) { return a.s < h.e && h.s < a.e; })) accepted.push(h);
+        });
+        accepted.sort(function (a, b) { return a.s - b.s; });
+        var out = '';
+        var cur = 0;
+        accepted.forEach(function (h) {
+          if (h.s > cur) out += escHtml(txt.slice(cur, h.s));
+          out += '<span class="hl ' + h.cls + '">' + escHtml(txt.slice(h.s, h.e)) + '</span>';
+          cur = h.e;
+        });
+        if (cur < txt.length) out += escHtml(txt.slice(cur));
+        return out;
       }
 
-      /* 5) Deneme Sil (Yönetici) */
-      var delBtn = target.closest('[data-del-exam]');
-      if (delBtn && !delBtn._mrV5Bypass) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        showV5Confirm(
-          '🗑️ Denemeyi Sil',
-          'Bu deneme sınavını kalıcı olarak silmek istiyor musunuz?',
-          'Evet, Sil',
-          'btn-danger',
-          function () {
-            triggerWithAutoConfirm(delBtn);
-          }
-        );
-      }
-    }, true);
-
-    /* Escape tuşu ile sınav aktifken çıkışta da özel onay */
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      var conf = document.getElementById('mr-v5-confirm-backdrop');
-      if (conf && conf.classList.contains('open')) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        conf.classList.remove('open');
-        return;
-      }
-      if (isDenemeQuizActive()) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        var closeBtn = document.getElementById('dm-close-btn');
-        showV5Confirm(
-          '← Kokpite Dön',
-          'Aktif deneme sınavınız devam ediyor. Sınavı sonlandırıp ana kokpite dönmek istiyor musunuz?',
-          'Evet, Kokpite Dön',
-          'btn-danger',
-          function () {
-            triggerWithAutoConfirm(closeBtn);
-          }
-        );
-      }
-    }, true);
-  }
-
-  function syncDenemeScrollLock() {
-    var dm = document.getElementById('dm-overlay');
-    var isOpen = !!(dm && dm.classList.contains('open'));
-    document.body.classList.toggle('mr-dm-open', isOpen);
-    document.documentElement.classList.toggle('mr-dm-open-html', isOpen);
-  }
-
-  /* =========================================================================
-     ÖZELLİK 5: ÇOKLU TEMA YÖNETİCİSİ
-  ========================================================================= */
-  function applyTheme(themeId) {
-    var valid = THEMES.some(function (t) { return t.id === themeId; }) ? themeId : 'midnight';
-    document.documentElement.setAttribute('data-theme', valid);
-    try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
-    var selects = document.querySelectorAll('.mr-theme-select');
-    for (var i = 0; i < selects.length; i++) {
-      if (selects[i].value !== valid) selects[i].value = valid;
-    }
-  }
-
-  function createThemeSelect(id) {
-    var wrap = document.createElement('div');
-    wrap.className = 'mr-theme-wrap';
-    wrap.title = 'Renk Temasını Değiştir';
-
-    var sel = document.createElement('select');
-    sel.id = id;
-    sel.className = 'mr-theme-select';
-    sel.setAttribute('aria-label', 'Renk Teması');
-
-    var current = localStorage.getItem(THEME_KEY) || 'midnight';
-    for (var i = 0; i < THEMES.length; i++) {
-      var opt = document.createElement('option');
-      opt.value = THEMES[i].id;
-      opt.textContent = THEMES[i].label;
-      if (THEMES[i].id === current) opt.selected = true;
-      sel.appendChild(opt);
-    }
-    sel.addEventListener('change', function () { applyTheme(sel.value); });
-    wrap.appendChild(sel);
-    return wrap;
-  }
-
-  function mountThemeSwitchers() {
-    var hdr = document.querySelector('.header-status-group');
-    if (hdr && !document.getElementById('mr-theme-select-hdr')) {
-      var logoutBtn = document.getElementById('btn-auth-logout');
-      var w = createThemeSelect('mr-theme-select-hdr');
-      if (logoutBtn && logoutBtn.parentNode === hdr) hdr.insertBefore(w, logoutBtn);
-      else hdr.appendChild(w);
-    }
-
-    var dmTop = document.querySelector('#dm-overlay .dm-topbar');
-    if (dmTop && !document.getElementById('mr-theme-select-dm')) {
-      var closeBtn = document.getElementById('dm-close-btn');
-      var w2 = createThemeSelect('mr-theme-select-dm');
-      if (closeBtn && closeBtn.parentNode) closeBtn.parentNode.insertBefore(w2, closeBtn);
-      else dmTop.appendChild(w2);
-    }
-  }
-
-  /* =========================================================================
-     ÖZELLİK 6: DENEME SORULARINA AKILLI DAYANAK & PÜF NOKTASI MOTORU
-     (Başlangıçta gizli — tıklayınca hem Püf Noktası hem Dayanak Maddesi açılır)
-  ========================================================================= */
-  var groundingCache = {};
-  var corpusCache = null;
-
-  function loadCorpus() {
-    if (corpusCache) return corpusCache;
-    var articles = [];
-    try {
-      var vRaw = localStorage.getItem(VAULT_KEY);
-      if (vRaw) {
-        var vObj = JSON.parse(vRaw);
-        if (vObj && Array.isArray(vObj.articles)) articles = vObj.articles;
-      }
-    } catch (e) {}
-
-    if (!articles.length) {
-      try {
-        var vEl = document.getElementById('mr-embedded-vault');
-        if (vEl && vEl.textContent.trim()) {
-          var vEmb = JSON.parse(vEl.textContent);
-          if (vEmb && Array.isArray(vEmb.articles)) articles = vEmb.articles;
+      function synthesizePufNote(qObj, matchedItem) {
+        if (matchedItem && matchedItem.keyNote && matchedItem.keyNote.trim()) {
+          return matchedItem.keyNote.trim();
         }
-      } catch (e) {}
-    }
-
-    var ftDocs = [];
-    try {
-      if (typeof window.__MR_GET_FULLTEXT_EXPORT === 'function') {
-        var exp = window.__MR_GET_FULLTEXT_EXPORT();
-        if (exp && Array.isArray(exp.docs)) ftDocs = exp.docs;
+        var exp = (qObj && qObj.explanation) ? String(qObj.explanation).trim() : '';
+        var src = exp || (matchedItem ? matchedItem.text : '');
+        var highlights = [];
+        var reTrap = /(?:(?:on\s+beş|\d+)\s+(?:iş\s+günü|gün|hafta|ay|yıl|saat)|%\s*\d+(?:[.,]\d+)?|binde\s+\d+(?:[.,]\d+)?|re['’]?sen|hariç|ancak|zorunludur|yasaktır|hükümsüzdür|hak\s+düşürücü|zamanaşımı|Sulh\s+Hukuk|Asliye\s+Hukuk|Bölge\s+Müdürlüğ[üu]|Genel\s+Müdürlü[kğ][üu]?|Tapu\s+Müdürlüğ[üu]?)/gi;
+        var m;
+        while ((m = reTrap.exec(src)) !== null) {
+          var v = m[0].trim();
+          if (highlights.indexOf(v) === -1) highlights.push(v);
+          if (highlights.length >= 4) break;
+        }
+        if (exp) {
+          var firstSent = exp.split(/(?<=[.!?])\s+/)[0] || exp;
+          if (firstSent.length > 230) firstSent = firstSent.slice(0, 226) + '…';
+          return highlights.length
+            ? ('Kritik ifadeler [' + highlights.join(' · ') + ']: ' + firstSent)
+            : firstSent;
+        }
+        if (matchedItem && matchedItem.text) {
+          var snippet = matchedItem.text.replace(/\s+/g, ' ').trim();
+          if (snippet.length > 210) snippet = snippet.slice(0, 206) + '…';
+          return (highlights.length ? ('Dikkat [' + highlights.join(' · ') + ']: ') : '') + snippet;
+        }
+        return 'Soru metnindeki süre, yetkili makam ve istisna ("hariç / ancak / re’sen") ifadelerine dikkat edin.';
       }
-    } catch (e) {}
-    if (!ftDocs.length) {
-      try {
-        var fEl = document.getElementById('mr-embedded-fulltext');
-        if (fEl && fEl.textContent.trim()) {
-          var fObj = JSON.parse(fEl.textContent);
-          if (fObj && Array.isArray(fObj.docs)) ftDocs = fObj.docs;
+
+      function findDayanakForQuestion(qObj) {
+        var cacheKey = trLower(((qObj.articleCode || '') + '|' + (qObj.question || '')).slice(0, 160));
+        if (questionCache[cacheKey]) return questionCache[cacheKey];
+
+        var corpus = buildSearchCorpus();
+        var combined = (qObj.question || '') + ' ' + (qObj.explanation || '') + ' ' + (qObj.section || '') + ' ' + (qObj.articleCode || '');
+        if (Array.isArray(qObj.options) && qObj.correctIndex != null && qObj.options[qObj.correctIndex]) {
+          combined += ' ' + qObj.options[qObj.correctIndex];
         }
-      } catch (e) {}
-    }
+        var qTokens = tokenize(combined);
+        var hints = extractCitationHints(combined);
+        var codeNorm = trLower(qObj.articleCode || '').replace(/[^a-zçğıöşü0-9]/g, '');
 
-    var byCode = {};
-    var indexedArts = [];
-    for (var i = 0; i < articles.length; i++) {
-      var a = articles[i];
-      if (!a) continue;
-      if (a.code) byCode[normTr(a.code)] = a;
-      indexedArts.push({
-        art: a,
-        hay: normTr((a.code || '') + ' ' + (a.legislation || '') + ' ' + (a.title || '') + ' ' + (a.text || '') + ' ' + (a.keyNote || '')),
-        titleHay: normTr((a.legislation || '') + ' ' + (a.title || '') + ' ' + (a.code || ''))
-      });
-    }
+        var best = null;
+        var bestScore = -1;
 
-    var indexedDocs = [];
-    for (var d = 0; d < ftDocs.length; d++) {
-      var doc = ftDocs[d];
-      if (!doc || !Array.isArray(doc.sections)) continue;
-      indexedDocs.push({
-        doc: doc,
-        titleNorm: normTr(doc.title || '')
-      });
-    }
-
-    corpusCache = { byCode: byCode, indexedArts: indexedArts, indexedDocs: indexedDocs };
-    return corpusCache;
-  }
-
-  function extractLawHints(text) {
-    var t = String(text || '');
-    var n = normTr(t);
-    var hints = { docKeywords: [], madNums: [], genRefs: [] };
-
-    var gm = t.match(/\b(19\d{2}|20\d{2})\s*\/\s*(\d{1,3})\b/g);
-    if (gm) {
-      for (var i = 0; i < gm.length; i++) hints.genRefs.push(gm[i].replace(/\s+/g, ''));
-    }
-
-    var km = t.match(/\b(4721|6098|2644|3402|634|657|492|488|3194|2942|5403|6306|6083|2577|3071|4982|6698|7201|5018|4734|6183|213|2004|6100|6102|5237|1319|3091|5393|5216|2863|6831|3621|2709)\b/g);
-    if (km) {
-      for (var k = 0; k < km.length; k++) hints.docKeywords.push(km[k]);
-    }
-
-    var abbrevs = [
-      [/\btmk\b|türk meden/i, '4721'],
-      [/\btbk\b|borçlar kanun/i, '6098'],
-      [/\bdmk\b|devlet memur/i, '657'],
-      [/\bkmk\b|kat mülkiyet/i, '634'],
-      [/\btst\b|tapu sicili? tüzüğ/i, 'tapu sicili tüzüğü'],
-      [/\biyuk\b|idari yargılama/i, '2577'],
-      [/\biik\b|icra ve iflas/i, '2004'],
-      [/\bttk\b|ticaret kanun/i, '6102'],
-      [/tapu kanun/i, '2644'],
-      [/kadastro kanun/i, '3402'],
-      [/harçlar kanun/i, '492'],
-      [/damga vergisi/i, '488'],
-      [/imar kanun/i, '3194'],
-      [/kamulaştırma/i, '2942'],
-      [/toprak koruma/i, '5403'],
-      [/tebligat kanun/i, '7201'],
-      [/anayasa/i, '2709']
-    ];
-    for (var a = 0; a < abbrevs.length; a++) {
-      if (abbrevs[a][0].test(n)) hints.docKeywords.push(abbrevs[a][1]);
-    }
-
-    var reMad = /(?:ek\s+|geçici\s+)?(?:madde|md\.?|m\.)\s*(\d{1,4})(?:\/[a-z0-9]+)?/gi;
-    var mm;
-    while ((mm = reMad.exec(t)) !== null) {
-      hints.madNums.push(mm[1]);
-    }
-    var rePost = /\b(\d{1,4})\s*\.\s*madde/gi;
-    while ((mm = rePost.exec(t)) !== null) {
-      hints.madNums.push(mm[1]);
-    }
-
-    return hints;
-  }
-
-  function findQuestionInExams(questionText) {
-    var needle = normTr(questionText).replace(/^\d+\.\s*/, '').slice(0, 120);
-    if (needle.length < 18) return null;
-    var exams = [];
-    try {
-      if (typeof window.__MR_GET_EXAMS === 'function') exams = window.__MR_GET_EXAMS() || [];
-    } catch (e) {}
-    if (!exams.length) {
-      try {
-        var r = localStorage.getItem(DENEME_KEY);
-        if (r) exams = (JSON.parse(r).exams) || [];
-      } catch (e) {}
-    }
-    for (var i = 0; i < exams.length; i++) {
-      var qs = exams[i].questions || [];
-      for (var j = 0; j < qs.length; j++) {
-        var qn = normTr(qs[j].question || '');
-        if (qn.indexOf(needle) !== -1 || needle.indexOf(qn.slice(0, 90)) !== -1) {
-          return { exam: exams[i], q: qs[j] };
-        }
-      }
-    }
-    return null;
-  }
-
-  function synthesizePufNote(qObj, vaultCard, ftMatch) {
-    if (vaultCard && vaultCard.keyNote && vaultCard.keyNote.trim()) {
-      return vaultCard.keyNote.trim();
-    }
-    var exp = qObj && qObj.explanation ? String(qObj.explanation).trim() : '';
-    var srcText = ftMatch ? (ftMatch.sec.text || '') : (vaultCard ? (vaultCard.text || '') : '');
-
-    var sentences = (exp + '\n' + srcText).split(/(?<=[.!?])\s+|\n+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 24 && s.length <= 280; });
-    var best = '';
-    var bestScore = -1;
-    var critRe = /(\d+\s*(?:iş\s+günü|gün|ay|yıl|hafta|saat)|%|binde|yüzde|\d+\/\d+|ancak|hariç|müstesna|zorunludur|yasaktır|hükümsüzdür|re['’]?sen|aranmaz|istenmez|karşılanmaz)/i;
-    for (var i = 0; i < sentences.length; i++) {
-      var sc = (i < 2 && exp ? 4 : 0) + (critRe.test(sentences[i]) ? 6 : 0);
-      if (sc > bestScore) {
-        bestScore = sc;
-        best = sentences[i];
-      }
-    }
-    if (best) return best;
-    if (exp) return exp.slice(0, 260) + (exp.length > 260 ? '…' : '');
-    return '';
-  }
-
-  function resolveGrounding(qText, expText, qObj) {
-    var cacheKey = normTr(qText).slice(0, 140);
-    if (groundingCache[cacheKey]) return groundingCache[cacheKey];
-
-    var corpus = loadCorpus();
-    var combined = (qObj && qObj.articleCode ? qObj.articleCode + ' ' : '') + qText + ' ' + expText + ' ' + (qObj && qObj.options && qObj.options[qObj.correctIndex] ? qObj.options[qObj.correctIndex] : '');
-    var hints = extractLawHints(combined);
-    var tokens = tokenize(combined);
-
-    var vaultCard = null;
-    if (qObj && qObj.articleCode) {
-      vaultCard = corpus.byCode[normTr(qObj.articleCode)] || null;
-    }
-
-    if (!vaultCard) {
-      var bestArt = null;
-      var bestArtScore = 0;
-      for (var i = 0; i < corpus.indexedArts.length; i++) {
-        var ia = corpus.indexedArts[i];
-        var sc = 0;
-        for (var g = 0; g < hints.genRefs.length; g++) {
-          if (ia.titleHay.indexOf(normTr(hints.genRefs[g])) !== -1) sc += 25;
-        }
-        for (var dk = 0; dk < hints.docKeywords.length; dk++) {
-          if (ia.titleHay.indexOf(hints.docKeywords[dk]) !== -1) sc += 14;
-        }
-        for (var mn = 0; mn < hints.madNums.length; mn++) {
-          var mRe = new RegExp('(?:^|[^0-9])' + hints.madNums[mn] + '(?:$|[^0-9])');
-          if (mRe.test(ia.titleHay)) sc += 16;
-        }
-        var hit = 0;
-        for (var tk = 0; tk < tokens.length && tk < 18; tk++) {
-          if (ia.hay.indexOf(tokens[tk]) !== -1) {
-            hit++;
-            sc += (ia.titleHay.indexOf(tokens[tk]) !== -1 ? 4 : 2);
-          }
-        }
-        if (hit >= 2 && sc > bestArtScore) {
-          bestArtScore = sc;
-          bestArt = ia.art;
-        }
-      }
-      if (bestArt && bestArtScore >= 12) vaultCard = bestArt;
-    }
-
-    var ftMatch = null;
-    var bestFtScore = 0;
-    var candidateDocs = [];
-    for (var d = 0; d < corpus.indexedDocs.length; d++) {
-      var idoc = corpus.indexedDocs[d];
-      var dScore = 0;
-      for (var g2 = 0; g2 < hints.genRefs.length; g2++) {
-        if (idoc.titleNorm.indexOf(normTr(hints.genRefs[g2])) !== -1) dScore += 35;
-      }
-      for (var dk2 = 0; dk2 < hints.docKeywords.length; dk2++) {
-        if (idoc.titleNorm.indexOf(hints.docKeywords[dk2]) !== -1) dScore += 22;
-      }
-      if (vaultCard && vaultCard.legislation) {
-        var legToks = tokenize(vaultCard.legislation);
-        for (var lt = 0; lt < legToks.length && lt < 4; lt++) {
-          if (idoc.titleNorm.indexOf(legToks[lt]) !== -1) dScore += 8;
-        }
-      }
-      if (dScore > 0) candidateDocs.push({ doc: idoc.doc, dScore: dScore });
-    }
-
-    candidateDocs.sort(function (a, b) { return b.dScore - a.dScore; });
-    var docsToScan = candidateDocs.length ? candidateDocs.slice(0, 6) : corpus.indexedDocs.slice(0, 25).map(function (x) { return { doc: x.doc, dScore: 0 }; });
-
-    for (var cd = 0; cd < docsToScan.length; cd++) {
-      var docObj = docsToScan[cd].doc;
-      var baseD = docsToScan[cd].dScore;
-      var secs = docObj.sections || [];
-      for (var s = 0; s < secs.length; s++) {
-        var sec = secs[s];
-        var secLabelNorm = normTr((sec.label || '') + ' ' + (sec.title || ''));
-        var secTextNorm = normTr(sec.text || '');
-        var sScore = baseD;
-        var madExact = false;
-
-        for (var mn2 = 0; mn2 < hints.madNums.length; mn2++) {
-          var numStr = hints.madNums[mn2];
-          if (String(sec.num || '') === numStr || new RegExp('\\bmadde\\s*' + numStr + '\\b').test(secLabelNorm)) {
-            sScore += 32;
-            madExact = true;
-          }
-        }
-
-        var tokHits = 0;
-        for (var t2 = 0; t2 < tokens.length && t2 < 16; t2++) {
-          if (secTextNorm.indexOf(tokens[t2]) !== -1) {
-            tokHits++;
-            sScore += 2.5;
-          } else if (secLabelNorm.indexOf(tokens[t2]) !== -1) {
-            tokHits++;
-            sScore += 4;
-          }
-        }
-
-        if ((madExact || tokHits >= 3) && sScore > bestFtScore) {
-          bestFtScore = sScore;
-          ftMatch = { doc: docObj, sec: sec, secIdx: s };
-        }
-      }
-    }
-
-    if (bestFtScore < 16) ftMatch = null;
-
-    var keyNote = synthesizePufNote(qObj || { explanation: expText }, vaultCard, ftMatch);
-    var result = { vaultCard: vaultCard, ftMatch: ftMatch, keyNote: keyNote };
-    groundingCache[cacheKey] = result;
-    return result;
-  }
-
-  function scheduleArticleInMemoryCoach(artId) {
-    try {
-      var raw = localStorage.getItem(VAULT_KEY);
-      if (!raw) return false;
-      var vault = JSON.parse(raw);
-      var art = (vault.articles || []).find(function (a) { return a.id === artId; });
-      if (!art) return false;
-      if (!art.sm2) art.sm2 = { repetitions: 0, interval: 0, easeFactor: 2.3, nextReviewDate: todayStr(), lastReviewed: null, lapseCount: 1 };
-      art.sm2.nextReviewDate = todayStr();
-      art.sm2.easeFactor = Math.max(1.3, +((art.sm2.easeFactor || 2.5) - 0.15).toFixed(2));
-      art.sm2.lapseCount = (art.sm2.lapseCount || 0) + 1;
-      localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
-      if (typeof window.__MR_REFRESH_VAULT === 'function') window.__MR_REFRESH_VAULT();
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function buildGroundingElement(grounding, uid) {
-    var wrap = document.createElement('div');
-    wrap.className = 'mr-v5-grounding';
-
-    var hasSource = !!(grounding.vaultCard || grounding.ftMatch);
-    var hasPuf = !!(grounding.keyNote && grounding.keyNote.trim());
-    if (!hasSource && !hasPuf) return wrap;
-
-    var primaryBadge = '';
-    var primaryTitle = '';
-    var primaryText = '';
-    var secondaryHtml = '';
-
-    if (grounding.ftMatch) {
-      primaryBadge = '📚 TAM METİN MEVZUAT';
-      primaryTitle = grounding.ftMatch.doc.title + ' · ' + grounding.ftMatch.sec.label + (grounding.ftMatch.sec.title ? ' — ' + grounding.ftMatch.sec.title : '');
-      primaryText = grounding.ftMatch.sec.text || '';
-      if (grounding.vaultCard) {
-        secondaryHtml =
-          '<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-light);">' +
-            '<div style="font-size:0.78rem; font-weight:800; color:var(--amber); margin-bottom:4px;">⚡ İlgili Sınav Özet Kartı: ' + esc(grounding.vaultCard.legislation + ' · ' + grounding.vaultCard.title) + '</div>' +
-            '<div class="mr-v5-source-text" style="max-height:170px;">' + highlightLegalTerms(grounding.vaultCard.text || '') + '</div>' +
-          '</div>';
-      }
-    } else if (grounding.vaultCard) {
-      primaryBadge = '⚡ SINAV ÖZET KARTI';
-      primaryTitle = grounding.vaultCard.legislation + ' · ' + grounding.vaultCard.title;
-      primaryText = grounding.vaultCard.text || '';
-    }
-
-    var shortTitle = primaryTitle ? ' (' + esc(primaryTitle.slice(0, 48)) + (primaryTitle.length > 48 ? '…' : '') + ')' : '';
-    var closedLabel = hasSource
-      ? '📖 Dayanak Maddesini & Püf Noktasını Gör' + shortTitle
-      : '💡 Sınav Püf Noktasını Gör';
-    var openLabel = hasSource
-      ? '▲ Dayanak & Püf Noktasını Gizle'
-      : '▲ Püf Noktasını Gizle';
-
-    var pufHtml = hasPuf
-      ? '<div class="mr-v5-puf-box"><span style="font-size:1rem; flex-shrink:0;">💡</span><div><strong style="color:var(--amber);">Sınav Püf Noktası:</strong> ' + highlightLegalTerms(grounding.keyNote) + '</div></div>'
-      : '';
-
-    var srcHtml = hasSource
-      ? '<div class="flex-between" style="gap:8px;">' +
-          '<div><span class="badge badge-cat" style="margin-right:6px;">' + primaryBadge + '</span><strong>' + esc(primaryTitle) + '</strong></div>' +
-          '<button type="button" class="btn btn-xs" data-v5-copy="' + uid + '">📋 Kopyala</button>' +
-        '</div>' +
-        '<div class="mr-v5-source-text">' + highlightLegalTerms(primaryText) + '</div>' +
-        secondaryHtml
-      : '';
-
-    wrap.innerHTML =
-      '<div class="mr-v5-ground-bar">' +
-        '<button type="button" class="btn btn-xs btn-cyan" data-v5-toggle="' + uid + '">' + closedLabel + '</button>' +
-        (grounding.vaultCard
-          ? '<button type="button" class="btn btn-xs btn-violet" data-v5-sm2="' + esc(grounding.vaultCard.id) + '">🧠 Tekrar Kuyruğuna Ekle</button>'
-          : '') +
-      '</div>' +
-      '<div class="mr-v5-source-drawer" id="v5-drawer-' + uid + '">' +
-        pufHtml +
-        srcHtml +
-      '</div>';
-
-    var toggleBtn = wrap.querySelector('[data-v5-toggle]');
-    var drawer = wrap.querySelector('#v5-drawer-' + uid);
-    if (toggleBtn && drawer) {
-      toggleBtn.addEventListener('click', function () {
-        var isOpen = drawer.classList.toggle('open');
-        toggleBtn.innerHTML = isOpen ? openLabel : closedLabel;
-      });
-    }
-
-    var copyBtn = wrap.querySelector('[data-v5-copy]');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        copyPlain(primaryTitle + '\n' + primaryText + (grounding.keyNote ? '\n\nPüf Noktası: ' + grounding.keyNote : ''));
-        copyBtn.textContent = '✓ Kopyalandı';
-        setTimeout(function () { copyBtn.textContent = '📋 Kopyala'; }, 1600);
-      });
-    }
-
-    var sm2Btn = wrap.querySelector('[data-v5-sm2]');
-    if (sm2Btn) {
-      sm2Btn.addEventListener('click', function () {
-        if (scheduleArticleInMemoryCoach(sm2Btn.getAttribute('data-v5-sm2'))) {
-          sm2Btn.textContent = '✓ Hafıza Koçuna Eklendi';
-          sm2Btn.disabled = true;
-        }
-      });
-    }
-
-    return wrap;
-  }
-
-  var uidCounter = 1;
-
-  function enhanceDenemeView() {
-    var dmBody = document.getElementById('dm-body');
-    if (!dmBody) return;
-
-    var fb = dmBody.querySelector('.quiz-feedback');
-    if (fb && !fb.dataset.mrV5Grounded) {
-      fb.dataset.mrV5Grounded = '1';
-      var qEl = dmBody.querySelector('.quiz-q-text');
-      var qText = qEl ? qEl.textContent.trim() : '';
-      var pEl = fb.querySelector('p');
-      var expText = pEl ? pEl.textContent.trim() : '';
-
-      var found = findQuestionInExams(qText);
-      var grounding = resolveGrounding(qText, expText, found ? found.q : null);
-
-      if (grounding.vaultCard || grounding.ftMatch || grounding.keyNote) {
-        var oldBtn = fb.querySelector('#dm-toggle-src');
-        if (oldBtn) oldBtn.style.display = 'none';
-        var oldDrawer = fb.querySelector('.source-drawer');
-        if (oldDrawer) oldDrawer.style.display = 'none';
-
-        fb.appendChild(buildGroundingElement(grounding, 'q' + (++uidCounter)));
-      }
-    }
-
-    var cards = dmBody.querySelectorAll('.review-card');
-    if (cards.length > 0) {
-      syncLatestDenemeResultToRadar(dmBody, cards);
-      for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        if (card.dataset.mrV5Grounded) continue;
-        card.dataset.mrV5Grounded = '1';
-
-        var qDiv = card.children[1];
-        var qText2 = qDiv ? qDiv.textContent.trim() : '';
-        var expNode = card.querySelector('.text-muted') || card.children[2];
-        var expText2 = expNode ? expNode.textContent.trim() : '';
-
-        var found2 = findQuestionInExams(qText2);
-        var grounding2 = resolveGrounding(qText2, expText2, found2 ? found2.q : null);
-
-        if (grounding2.vaultCard || grounding2.ftMatch || grounding2.keyNote) {
-          var oldRBtn = card.querySelector('[data-dm-rsrc]');
-          if (oldRBtn) oldRBtn.style.display = 'none';
-          var oldRDrw = card.querySelector('.source-drawer');
-          if (oldRDrw) oldRDrw.style.display = 'none';
-
-          card.appendChild(buildGroundingElement(grounding2, 'r' + (++uidCounter)));
-        }
-      }
-    }
-  }
-
-  /* =========================================================================
-     ÖZELLİK 7: DENEME KARNE SONUÇLARINI ZAYIF NOKTA RADARINA İŞLEME
-  ========================================================================= */
-  function mapSectionToVaultCategory(secName) {
-    var n = normTr(secName || '');
-    if (n.indexOf('kanun') !== -1 || n.indexOf('anayasa') !== -1 || n.indexOf('cbk') !== -1 || n.indexOf('mevzuat') !== -1) return 'Kanun';
-    if (n.indexOf('tüzük') !== -1) return 'Tüzük';
-    if (n.indexOf('yönetmelik') !== -1) return 'Yönetmelik';
-    if (n.indexOf('genelge') !== -1 || n.indexOf('duyuru') !== -1 || n.indexOf('talimat') !== -1) return 'Genelge';
-    return 'Not';
-  }
-
-  function loadSyncedMap() {
-    try { return JSON.parse(localStorage.getItem(SYNC_KEY) || '{}') || {}; } catch (e) { return {}; }
-  }
-
-  function saveSyncedMap(map) {
-    try { localStorage.setItem(SYNC_KEY, JSON.stringify(map)); } catch (e) {}
-  }
-
-  function loadDenemeRadar() {
-    try {
-      var r = JSON.parse(localStorage.getItem(RADAR_KEY) || 'null');
-      if (r && r.bySection) return r;
-    } catch (e) {}
-    return { totalExams: 0, totalAnswered: 0, totalCorrect: 0, bySection: {} };
-  }
-
-  function saveDenemeRadar(r) {
-    try { localStorage.setItem(RADAR_KEY, JSON.stringify(r)); } catch (e) {}
-  }
-
-  function syncLatestDenemeResultToRadar(dmBody, reviewCards) {
-    var secTable = dmBody.querySelector('.dm-sec-table');
-    if (!secTable || secTable.dataset.mrV5RadarSynced) return;
-    secTable.dataset.mrV5RadarSynced = '1';
-
-    var headBadge = dmBody.querySelector('.badge');
-    var scoreH2 = dmBody.querySelector('h2');
-    var rows = secTable.querySelectorAll('tbody tr');
-    if (!rows.length) return;
-
-    var secStats = [];
-    var totAns = 0;
-    var totCor = 0;
-    for (var i = 0; i < rows.length; i++) {
-      var tds = rows[i].querySelectorAll('td');
-      if (tds.length < 5) continue;
-      var secName = tds[0].textContent.trim();
-      var total = parseInt(tds[1].textContent, 10) || 0;
-      var cor = parseInt(tds[2].textContent, 10) || 0;
-      var wrg = parseInt(tds[3].textContent, 10) || 0;
-      var blk = parseInt(tds[4].textContent, 10) || 0;
-      secStats.push({ secName: secName, total: total, correct: cor, wrong: wrg, blank: blk });
-      totAns += total;
-      totCor += cor;
-    }
-
-    var sig = normTr((headBadge ? headBadge.textContent : '') + '|' + (scoreH2 ? scoreH2.textContent : '') + '|' + totCor + '/' + totAns + '|' + todayStr());
-    var synced = loadSyncedMap();
-    if (synced[sig]) return;
-
-    var radar = loadDenemeRadar();
-    radar.totalExams += 1;
-    radar.totalAnswered += totAns;
-    radar.totalCorrect += totCor;
-    for (var s = 0; s < secStats.length; s++) {
-      var st = secStats[s];
-      if (!radar.bySection[st.secName]) radar.bySection[st.secName] = { answered: 0, correct: 0, wrong: 0, blank: 0 };
-      radar.bySection[st.secName].answered += st.total;
-      radar.bySection[st.secName].correct += st.correct;
-      radar.bySection[st.secName].wrong += st.wrong;
-      radar.bySection[st.secName].blank += st.blank;
-    }
-    saveDenemeRadar(radar);
-
-    var sm2Updated = 0;
-    try {
-      var vRaw = localStorage.getItem(VAULT_KEY);
-      if (vRaw) {
-        var vault = JSON.parse(vRaw);
-        if (!vault.stats) vault.stats = { totalAnswered: 0, totalCorrect: 0, byCategory: {}, sessionsCompleted: 0 };
-        if (!vault.stats.byCategory) vault.stats.byCategory = {};
-
-        vault.stats.totalAnswered = (vault.stats.totalAnswered || 0) + totAns;
-        vault.stats.totalCorrect = (vault.stats.totalCorrect || 0) + totCor;
-        vault.stats.sessionsCompleted = (vault.stats.sessionsCompleted || 0) + 1;
-
-        for (var j = 0; j < secStats.length; j++) {
-          var cat = mapSectionToVaultCategory(secStats[j].secName);
-          if (!vault.stats.byCategory[cat]) vault.stats.byCategory[cat] = { answered: 0, correct: 0 };
-          vault.stats.byCategory[cat].answered += secStats[j].total;
-          vault.stats.byCategory[cat].correct += secStats[j].correct;
-        }
-
-        var touchedArtIds = {};
-        for (var c = 0; c < reviewCards.length; c++) {
-          var rc = reviewCards[c];
-          if (!rc.classList.contains('is-wrong')) continue;
-          var qDiv = rc.children[1];
-          var qT = qDiv ? qDiv.textContent.trim() : '';
-          var fnd = findQuestionInExams(qT);
-          var grd = resolveGrounding(qT, '', fnd ? fnd.q : null);
-          if (grd && grd.vaultCard && !touchedArtIds[grd.vaultCard.id]) {
-            touchedArtIds[grd.vaultCard.id] = true;
-            var artRef = (vault.articles || []).find(function (a) { return a.id === grd.vaultCard.id; });
-            if (artRef) {
-              if (!artRef.sm2) artRef.sm2 = { repetitions: 0, interval: 0, easeFactor: 2.5, nextReviewDate: todayStr(), lastReviewed: null, lapseCount: 0 };
-              artRef.sm2.lapseCount = (artRef.sm2.lapseCount || 0) + 1;
-              artRef.sm2.easeFactor = Math.max(1.3, +((artRef.sm2.easeFactor || 2.5) - 0.15).toFixed(2));
-              artRef.sm2.nextReviewDate = todayStr();
-              sm2Updated++;
+        if (codeNorm) {
+          for (var i = 0; i < corpus.cards.length; i++) {
+            if (corpus.cards[i].codeNorm && corpus.cards[i].codeNorm === codeNorm) {
+              best = corpus.cards[i];
+              bestScore = 1000;
+              break;
             }
           }
         }
 
-        localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
-        if (typeof window.__MR_REFRESH_VAULT === 'function') {
-          window.__MR_REFRESH_VAULT();
+        if (bestScore < 1000) {
+          var evaluate = function (item, bonusBase) {
+            var sc = bonusBase;
+            var hitCount = 0;
+            for (var k = 0; k < qTokens.length; k++) {
+              if (item.tokens.has(qTokens[k])) { hitCount++; sc += 3; }
+            }
+            if (hitCount < 2 && bonusBase === 0) return -1;
+            hints.lawNums.forEach(function (ln) { if (item.normLeg.indexOf(ln) !== -1) sc += 22; });
+            hints.circulars.forEach(function (c) { if (item.normLeg.indexOf(c) !== -1) sc += 26; });
+            hints.abbrevs.forEach(function (ab) { if (item.normLeg.indexOf(ab) !== -1) sc += 14; });
+            hints.madNos.forEach(function (mn) {
+              if (item.sourceType === 'fulltext') {
+                if (item.numNorm === mn || item.labelNorm.indexOf('madde ' + mn) !== -1) sc += 32;
+              } else if (trLower(item.title).indexOf('m.' + mn) !== -1 || trLower(item.title).indexOf('madde ' + mn) !== -1) {
+                sc += 28;
+              }
+            });
+            return sc;
+          };
+
+          for (var cIdx = 0; cIdx < corpus.cards.length; cIdx++) {
+            var scC = evaluate(corpus.cards[cIdx], 4);
+            if (scC > bestScore) { bestScore = scC; best = corpus.cards[cIdx]; }
+          }
+          for (var fIdx = 0; fIdx < corpus.fulltext.length; fIdx++) {
+            var scF = evaluate(corpus.fulltext[fIdx], 0);
+            if (scF > bestScore) { bestScore = scF; best = corpus.fulltext[fIdx]; }
+          }
+        }
+
+        var result = {
+          match: bestScore >= 12 ? best : null,
+          pufNote: synthesizePufNote(qObj, bestScore >= 12 ? best : null)
+        };
+        questionCache[cacheKey] = result;
+        return result;
+      }
+
+      function addArticleToTodayReview(artId) {
+        if (!artId) return false;
+        var vault = readJsonLS(VAULT_KEY, null);
+        if (!vault || !Array.isArray(vault.articles)) return false;
+        var a = vault.articles.find(function (x) { return x.id === artId; });
+        if (!a) return false;
+        if (!a.sm2) a.sm2 = { repetitions: 0, interval: 0, easeFactor: 2.5, nextReviewDate: todayIso(), lastReviewed: null, lapseCount: 0 };
+        a.sm2.nextReviewDate = todayIso();
+        a.sm2.lapseCount = (a.sm2.lapseCount || 0) + 1;
+        a.sm2.easeFactor = Math.max(1.3, +((a.sm2.easeFactor || 2.5) - 0.1).toFixed(2));
+        writeJsonLS(VAULT_KEY, vault);
+        return true;
+      }
+
+      function createDayanakPanel(info) {
+        var panel = document.createElement('div');
+        panel.className = 'mr-v5-dayanak-panel';
+        panel.style.display = 'none';
+
+        var m = info.match;
+        var headLabel = m
+          ? (m.legislation + (m.title ? ' · ' + m.title : ''))
+          : 'Mevzuat Özeti & Sınav Püf Noktası';
+        var srcBadge = m
+          ? (m.sourceType === 'card' ? '⚡ Sınav Özet Kartı' : '📚 Tam Metin Mevzuat')
+          : '💡 Akıllı Gerekçe';
+
+        var bodyText = m ? m.text : '';
+        if (bodyText.length > 1800) bodyText = bodyText.slice(0, 1796) + '…';
+
+        panel.innerHTML =
+          '<div class="mr-v5-puf-box">' +
+            '<div class="mr-v5-puf-title">💡 SINAV PÜF NOKTASI</div>' +
+            '<div>' + escHtml(info.pufNote) + '</div>' +
+          '</div>' +
+          (m ? (
+            '<div class="mr-v5-dayanak-head">' +
+              '<span>📖 ' + escHtml(headLabel) + '</span>' +
+              '<span class="badge badge-mono">' + srcBadge + '</span>' +
+            '</div>' +
+            '<div class="mr-v5-dayanak-body">' + highlightLegalTerms(bodyText) + '</div>' +
+            '<div class="mr-v5-dayanak-actions">' +
+              '<button type="button" class="btn btn-xs btn-cyan" data-v5-copy="1">📋 Dayanak Metnini Kopyala</button>' +
+              (m.sourceType === 'card'
+                ? '<button type="button" class="btn btn-xs btn-violet" data-v5-sm2="1">🧠 Tekrar Kuyruğuna Ekle</button>'
+                : '') +
+            '</div>'
+          ) : '');
+
+        var cpBtn = panel.querySelector('[data-v5-copy]');
+        if (cpBtn && m) {
+          cpBtn.onclick = function () {
+            copyText(headLabel + '\n\n' + m.text + '\n\nPüf Noktası: ' + info.pufNote);
+            toast('Dayanak maddesi ve püf noktası kopyalandı.', 'success');
+          };
+        }
+        var smBtn = panel.querySelector('[data-v5-sm2]');
+        if (smBtn && m && m.id) {
+          smBtn.onclick = function () {
+            if (addArticleToTodayReview(m.id)) {
+              toast('Madde bugünkü SM-2 tekrar kuyruğuna eklendi.', 'success');
+              smBtn.textContent = '✓ Tekrara Eklendi';
+              smBtn.disabled = true;
+            }
+          };
+        }
+        return panel;
+      }
+
+      function attachToggleButton(headerRow, container, info, existingNativeBtn) {
+        if (existingNativeBtn) {
+          existingNativeBtn.style.display = 'none';
+        }
+        var oldNativeDrawer = container.querySelector('.source-drawer');
+        if (oldNativeDrawer) oldNativeDrawer.style.display = 'none';
+
+        var toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn btn-xs btn-cyan mr-v5-toggle-btn';
+        toggleBtn.textContent = '📖 Dayanak Maddesini & Püf Noktasını Gör';
+
+        var panel = createDayanakPanel(info);
+        toggleBtn.onclick = function () {
+          var willOpen = panel.style.display === 'none';
+          panel.style.display = willOpen ? 'flex' : 'none';
+          toggleBtn.textContent = willOpen ? '▲ Dayanağı & Püf Noktasını Gizle' : '📖 Dayanak Maddesini & Püf Noktasını Gör';
+        };
+
+        if (headerRow) headerRow.appendChild(toggleBtn);
+        else container.appendChild(toggleBtn);
+        container.appendChild(panel);
+      }
+
+      function lookupExamQuestionByRenderedText(rawQText) {
+        var idx = buildExamQuestionIndex();
+        var cleaned = trLower(String(rawQText || '').replace(/^\s*\d+\.\s*/, '').replace(/\s+/g, ' ').trim());
+        var k = cleaned.slice(0, 140);
+        if (idx[k]) return idx[k].q;
+        var keys = Object.keys(idx);
+        for (var i = 0; i < keys.length; i++) {
+          if (keys[i].indexOf(cleaned.slice(0, 60)) !== -1 || cleaned.indexOf(keys[i].slice(0, 60)) !== -1) {
+            return idx[keys[i]].q;
+          }
+        }
+        return { question: rawQText, explanation: '', section: '', articleCode: '' };
+      }
+
+      function enhanceDenemeDayanak() {
+        var dm = document.getElementById('dm-overlay');
+        if (!dm || !dm.classList.contains('open')) return;
+
+        var fb = dm.querySelector('.quiz-feedback');
+        if (fb && !fb.dataset.v5Dayanak) {
+          fb.dataset.v5Dayanak = '1';
+          var qEl = dm.querySelector('.quiz-q-text');
+          var qObj = lookupExamQuestionByRenderedText(qEl ? qEl.textContent : '');
+          var info = findDayanakForQuestion(qObj);
+          var headerRow = fb.querySelector('.flex-between');
+          var nativeBtn = document.getElementById('dm-src-btn');
+          attachToggleButton(headerRow, fb, info, nativeBtn);
+        }
+
+        var revCards = dm.querySelectorAll('.review-card');
+        revCards.forEach(function (card) {
+          if (card.dataset.v5Dayanak) return;
+          card.dataset.v5Dayanak = '1';
+          var qDiv = card.querySelector('div[style*="font-weight: 700"], div[style*="font-weight:700"]');
+          var qObj = lookupExamQuestionByRenderedText(qDiv ? qDiv.textContent : card.textContent);
+          var info = findDayanakForQuestion(qObj);
+          var headerRow = card.querySelector('.flex-between');
+          var nativeBtn = card.querySelector('[data-dm-rsrc]');
+          attachToggleButton(headerRow, card, info, nativeBtn);
+        });
+      }
+
+      /* =====================================================================
+         6. DENEME KARNELERİNİN ZAYIF NOKTA RADARINA ENTEGRASYONU
+      ===================================================================== */
+      function loadRadarStore() {
+        return readJsonLS(RADAR_KEY, { syncedKeys: [], sections: {}, totalExamQ: 0, totalExamCorrect: 0, examsSynced: 0 });
+      }
+      function saveRadarStore(st) {
+        writeJsonLS(RADAR_KEY, st);
+      }
+
+      function syncCurrentDenemeResultToRadar() {
+        var dm = document.getElementById('dm-overlay');
+        if (!dm || !dm.classList.contains('open')) return;
+        var secTable = dm.querySelector('.dm-sec-table');
+        if (!secTable) return;
+        var badgeEl = dm.querySelector('.quiz-question-card .badge');
+        var scoreEl = dm.querySelector('.quiz-question-card h2');
+        var sig = ((badgeEl ? badgeEl.textContent : '') + '|' + (scoreEl ? scoreEl.textContent : '') + '|' + secTable.textContent.replace(/\s+/g, '')).slice(0, 220);
+
+        var store = loadRadarStore();
+        if (store.syncedKeys.indexOf(sig) !== -1) return;
+
+        var vault = readJsonLS(VAULT_KEY, null);
+        if (vault && !vault.stats) vault.stats = { totalAnswered: 0, totalCorrect: 0, byCategory: {}, sessionsCompleted: 0 };
+        if (vault && !vault.stats.byCategory) vault.stats.byCategory = {};
+
+        var rows = secTable.querySelectorAll('tbody tr');
+        var addTotal = 0;
+        var addCorrect = 0;
+
+        rows.forEach(function (tr) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length < 5) return;
+          var secName = tds[0].textContent.trim() || 'Genel';
+          var tot = parseInt(tds[1].textContent, 10) || 0;
+          var cor = parseInt(tds[2].textContent, 10) || 0;
+          var wrg = parseInt(tds[3].textContent, 10) || 0;
+          var blk = parseInt(tds[4].textContent, 10) || 0;
+          if (!tot) return;
+          addTotal += tot;
+          addCorrect += cor;
+
+          if (!store.sections[secName]) store.sections[secName] = { answered: 0, correct: 0, wrong: 0, blank: 0 };
+          store.sections[secName].answered += tot;
+          store.sections[secName].correct += cor;
+          store.sections[secName].wrong += wrg;
+          store.sections[secName].blank += blk;
+
+          if (vault) {
+            var catKey = mapSectionToVaultCategory(secName);
+            if (!vault.stats.byCategory[catKey]) vault.stats.byCategory[catKey] = { answered: 0, correct: 0 };
+            vault.stats.byCategory[catKey].answered += tot;
+            vault.stats.byCategory[catKey].correct += cor;
+          }
+        });
+
+        if (addTotal > 0) {
+          store.syncedKeys.push(sig);
+          store.totalExamQ += addTotal;
+          store.totalExamCorrect += addCorrect;
+          store.examsSynced += 1;
+          saveRadarStore(store);
+
+          if (vault) {
+            vault.stats.totalAnswered = (vault.stats.totalAnswered || 0) + addTotal;
+            vault.stats.totalCorrect = (vault.stats.totalCorrect || 0) + addCorrect;
+            vault.stats.sessionsCompleted = (vault.stats.sessionsCompleted || 0) + 1;
+
+            var wrongCards = dm.querySelectorAll('.review-card.is-wrong');
+            var today = todayIso();
+            wrongCards.forEach(function (rc) {
+              var qDiv = rc.querySelector('div[style*="font-weight: 700"], div[style*="font-weight:700"]');
+              var qObj = lookupExamQuestionByRenderedText(qDiv ? qDiv.textContent : '');
+              var found = findDayanakForQuestion(qObj);
+              if (found.match && found.match.sourceType === 'card') {
+                var art = (vault.articles || []).find(function (a) { return a.id === found.match.id; });
+                if (art) {
+                  if (!art.sm2) art.sm2 = { repetitions: 0, interval: 0, easeFactor: 2.5, nextReviewDate: today, lastReviewed: null, lapseCount: 0 };
+                  art.sm2.lapseCount = (art.sm2.lapseCount || 0) + 1;
+                  art.sm2.easeFactor = Math.max(1.3, +((art.sm2.easeFactor || 2.5) - 0.12).toFixed(2));
+                  art.sm2.nextReviewDate = today;
+                }
+              }
+            });
+
+            writeJsonLS(VAULT_KEY, vault);
+            if (typeof window.__MR_ON_AUTH_CHANGE === 'function') {
+              try { window.__MR_ON_AUTH_CHANGE(); } catch (e) {}
+            }
+          }
+          toast('Deneme karnesi Zayıf Nokta Radarına ve SM-2 istatistiklerine işlendi!', 'success');
         }
       }
-    } catch (e) {}
 
-    synced[sig] = new Date().toISOString();
-    saveSyncedMap(synced);
-
-    showMiniToast('✓ Deneme karnesi Zayıf Nokta Radarına işlendi' + (sm2Updated > 0 ? ' (' + sm2Updated + ' madde tekrar kuyruğuna alındı)' : '') + '.');
-  }
-
-  function importLegacyDenemeHistoryToRadar() {
-    var synced = loadSyncedMap();
-    var exams = [];
-    try {
-      if (typeof window.__MR_GET_EXAMS === 'function') exams = window.__MR_GET_EXAMS() || [];
-      else {
-        var r = localStorage.getItem(DENEME_KEY);
-        if (r) exams = (JSON.parse(r).exams) || [];
+      function mapSectionToVaultCategory(secName) {
+        var s = trLower(secName);
+        if (s.indexOf('kanun') !== -1 || s.indexOf('tmk') !== -1 || s.indexOf('tbk') !== -1 || s.indexOf('dmk') !== -1) return 'Kanun';
+        if (s.indexOf('tüzük') !== -1 || s.indexOf('tüzü') !== -1) return 'Tüzük';
+        if (s.indexOf('yönetmelik') !== -1) return 'Yönetmelik';
+        if (s.indexOf('genelge') !== -1 || s.indexOf('duyuru') !== -1) return 'Genelge';
+        return 'Not';
       }
-    } catch (e) {}
 
-    var addedRuns = 0;
-    var totAns = 0;
-    var totCor = 0;
-    var radar = loadDenemeRadar();
+      function importPastExamHistoriesToRadar() {
+        var exams = [];
+        try {
+          if (typeof window.__MR_GET_EXAMS === 'function') exams = window.__MR_GET_EXAMS() || [];
+          else {
+            var st = readJsonLS(EXAMS_KEY, null);
+            if (st && Array.isArray(st.exams)) exams = st.exams;
+          }
+        } catch (e) {}
+        var store = loadRadarStore();
+        var vault = readJsonLS(VAULT_KEY, null);
+        var added = 0;
 
-    for (var i = 0; i < exams.length; i++) {
-      var ex = exams[i];
-      var hist = ex.history || [];
-      for (var h = 0; h < hist.length; h++) {
-        var run = hist[h];
-        var sig = 'legacy|' + ex.id + '|' + run.date + '|' + run.correct + '|' + run.wrong + '|' + run.blank + '|' + run.elapsedSec;
-        if (synced[sig]) continue;
-        var aCount = (run.correct || 0) + (run.wrong || 0) + (run.blank || 0);
-        if (aCount <= 0) continue;
-        synced[sig] = new Date().toISOString();
-        addedRuns++;
-        totAns += aCount;
-        totCor += (run.correct || 0);
-        radar.totalExams += 1;
-        radar.totalAnswered += aCount;
-        radar.totalCorrect += (run.correct || 0);
-        var label = ex.title || 'Genel Deneme';
-        if (!radar.bySection[label]) radar.bySection[label] = { answered: 0, correct: 0, wrong: 0, blank: 0 };
-        radar.bySection[label].answered += aCount;
-        radar.bySection[label].correct += (run.correct || 0);
-        radar.bySection[label].wrong += (run.wrong || 0);
-        radar.bySection[label].blank += (run.blank || 0);
+        exams.forEach(function (ex) {
+          (ex.history || []).forEach(function (h, hi) {
+            var hKey = 'hist|' + ex.id + '|' + h.date + '|' + h.score + '|' + hi;
+            if (store.syncedKeys.indexOf(hKey) !== -1) return;
+            var tot = (h.correct || 0) + (h.wrong || 0) + (h.blank || 0);
+            if (!tot) return;
+            var label = ex.title || 'Deneme Sınavı';
+            if (!store.sections[label]) store.sections[label] = { answered: 0, correct: 0, wrong: 0, blank: 0 };
+            store.sections[label].answered += tot;
+            store.sections[label].correct += (h.correct || 0);
+            store.sections[label].wrong += (h.wrong || 0);
+            store.sections[label].blank += (h.blank || 0);
+            store.totalExamQ += tot;
+            store.totalExamCorrect += (h.correct || 0);
+            store.examsSynced += 1;
+            store.syncedKeys.push(hKey);
+            if (vault && vault.stats) {
+              vault.stats.totalAnswered = (vault.stats.totalAnswered || 0) + tot;
+              vault.stats.totalCorrect = (vault.stats.totalCorrect || 0) + (h.correct || 0);
+              vault.stats.sessionsCompleted = (vault.stats.sessionsCompleted || 0) + 1;
+            }
+            added++;
+          });
+        });
+
+        saveRadarStore(store);
+        if (vault) writeJsonLS(VAULT_KEY, vault);
+        if (added > 0) {
+          toast(added + ' geçmiş deneme karnesi Zayıf Nokta Radarına aktarıldı!', 'success');
+          if (typeof window.__MR_ON_AUTH_CHANGE === 'function') {
+            try { window.__MR_ON_AUTH_CHANGE(); } catch (e) {}
+          }
+          mountV5Memory(true);
+        } else {
+          toast('Aktarılacak yeni geçmiş deneme karnesi bulunamadı.', 'warn');
+        }
       }
-    }
 
-    if (addedRuns === 0) {
-      showMiniToast('Aktarılacak yeni geçmiş deneme kaydı bulunamadı.');
-      return;
-    }
+      function renderDenemeRadarInHafiza() {
+        var radarPanel = document.querySelector('#workspace .radar-panel');
+        if (!radarPanel || radarPanel.querySelector('.mr-v5-radar-box')) return;
 
-    saveSyncedMap(synced);
-    saveDenemeRadar(radar);
+        var store = loadRadarStore();
+        var secKeys = Object.keys(store.sections || {});
+        var box = document.createElement('div');
+        box.className = 'mr-v5-radar-box';
 
-    try {
-      var vRaw = localStorage.getItem(VAULT_KEY);
-      if (vRaw) {
-        var vault = JSON.parse(vRaw);
-        if (!vault.stats) vault.stats = { totalAnswered: 0, totalCorrect: 0, byCategory: {}, sessionsCompleted: 0 };
-        vault.stats.totalAnswered = (vault.stats.totalAnswered || 0) + totAns;
-        vault.stats.totalCorrect = (vault.stats.totalCorrect || 0) + totCor;
-        vault.stats.sessionsCompleted = (vault.stats.sessionsCompleted || 0) + addedRuns;
-        localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
-        if (typeof window.__MR_REFRESH_VAULT === 'function') window.__MR_REFRESH_VAULT();
+        var pctAll = store.totalExamQ > 0 ? Math.round((store.totalExamCorrect / store.totalExamQ) * 100) : null;
+        var rowsHtml = '';
+        if (secKeys.length === 0) {
+          rowsHtml = '<div class="text-muted" style="font-size:0.8rem;">Henüz radara işlenmiş deneme karnesi yok. Bir deneme bitirdiğinizde otomatik yansır veya geçmiş karneleri aktarabilirsiniz.</div>';
+        } else {
+          secKeys.sort(function (a, b) {
+            var pa = store.sections[a].answered ? (store.sections[a].correct / store.sections[a].answered) : 1;
+            var pb = store.sections[b].answered ? (store.sections[b].correct / store.sections[b].answered) : 1;
+            return pa - pb;
+          });
+          rowsHtml = secKeys.map(function (k) {
+            var s = store.sections[k];
+            var p = s.answered ? Math.round((s.correct / s.answered) * 100) : 0;
+            var col = p >= 70 ? 'var(--emerald)' : (p >= 50 ? 'var(--amber)' : 'var(--danger)');
+            return (
+              '<div class="radar-bar-row">' +
+                '<div class="radar-bar-head">' +
+                  '<span><strong>' + escHtml(k) + '</strong> <span class="text-muted">(' + s.correct + 'D / ' + s.wrong + 'Y / ' + s.blank + 'B)</span></span>' +
+                  '<strong style="color:' + col + ';">%' + p + '</strong>' +
+                '</div>' +
+                '<div class="radar-track"><div class="radar-fill" style="width:' + p + '%; background:' + col + ';"></div></div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        box.innerHTML =
+          '<div class="mr-v5-radar-head">' +
+            '<strong>🎓 Deneme Sınavları Bölüm Radarı' + (pctAll !== null ? ' (%' + pctAll + ')' : '') + '</strong>' +
+            '<button type="button" class="btn btn-xs btn-emerald" id="v5-sync-past-exams">🔄 Geçmiş Denemeleri İşle</button>' +
+          '</div>' +
+          rowsHtml;
+
+        radarPanel.appendChild(box);
+        var btnSync = document.getElementById('v5-sync-past-exams');
+        if (btnSync) btnSync.onclick = importPastExamHistoriesToRadar;
       }
-    } catch (e) {}
 
-    showMiniToast('✓ ' + addedRuns + ' adet geçmiş deneme karnesi Zayıf Nokta Radarına aktarıldı!');
-  }
+      /* =====================================================================
+         7. HAFIZA KOÇU: RASTGELE KART SIRASI + YENİ 4 TEKRAR SEÇENEĞİ
+            (Çok Basit: 8 gün | Basit: 4 gün | Zor: 2 gün | Çok Zor: Her gün)
+      ===================================================================== */
+      var memState = {
+        initialized: false,
+        mode: 'due', /* 'due' | 'all' | 'single' */
+        queue: [],
+        index: 0,
+        flipped: false
+      };
 
-  function enhanceHafizaKocuRadar() {
-    var radarPanel = document.querySelector('#workspace .radar-panel');
-    if (!radarPanel || radarPanel.querySelector('.mr-v5-dm-radar-card')) return;
+      function fisherYatesShuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
 
-    var radar = loadDenemeRadar();
-    var secNames = Object.keys(radar.bySection || {});
+      function getVaultArticles() {
+        var vault = readJsonLS(VAULT_KEY, { articles: [] });
+        return Array.isArray(vault.articles) ? vault.articles : [];
+      }
 
-    var box = document.createElement('div');
-    box.className = 'mr-v5-dm-radar-card';
+      function isArticleDue(a, today) {
+        return !a.sm2 || !a.sm2.nextReviewDate || a.sm2.nextReviewDate <= today;
+      }
 
-    var barsHtml = '';
-    if (secNames.length === 0) {
-      barsHtml =
-        '<p class="text-muted" style="font-size:0.8rem; margin:6px 0 10px;">' +
-          'Henüz radara işlenmiş deneme karnesi yok. Bir denemeyi bitirdiğinizde bölüm bazlı zayıf noktalarınız burada otomatik görünür.' +
-        '</p>';
-    } else {
-      secNames.sort(function (a, b) {
-        var ra = radar.bySection[a], rb = radar.bySection[b];
-        return (ra.correct / Math.max(1, ra.answered)) - (rb.correct / Math.max(1, rb.answered));
-      });
-      for (var i = 0; i < secNames.length; i++) {
-        var nm = secNames[i];
-        var st = radar.bySection[nm];
-        var pct = Math.round((st.correct / Math.max(1, st.answered)) * 100);
-        var col = pct >= 75 ? 'var(--emerald)' : (pct >= 50 ? 'var(--amber)' : 'var(--danger)');
-        barsHtml +=
-          '<div class="radar-bar-row">' +
-            '<div class="radar-bar-head">' +
-              '<span><strong>' + esc(nm) + '</strong> <span class="text-muted">(' + st.correct + 'D / ' + st.wrong + 'Y / ' + st.blank + 'B)</span></span>' +
-              '<strong style="color:' + col + ';">%' + pct + '</strong>' +
+      function rebuildMemQueue(mode, singleId) {
+        var arts = getVaultArticles();
+        var today = todayIso();
+        memState.mode = mode;
+        memState.index = 0;
+        memState.flipped = false;
+        memState.initialized = true;
+
+        if (mode === 'single' && singleId) {
+          memState.queue = [singleId];
+        } else if (mode === 'all') {
+          memState.queue = fisherYatesShuffle(arts.map(function (a) { return a.id; }));
+        } else {
+          var dueIds = arts.filter(function (a) { return isArticleDue(a, today); }).map(function (a) { return a.id; });
+          memState.queue = fisherYatesShuffle(dueIds);
+        }
+      }
+
+      function syncMemQueueWithVault() {
+        var arts = getVaultArticles();
+        var idSet = new Set(arts.map(function (a) { return a.id; }));
+        var today = todayIso();
+
+        if (!memState.initialized) {
+          rebuildMemQueue('due');
+          return;
+        }
+        if (memState.mode === 'due') {
+          var dueSet = new Set(arts.filter(function (a) { return isArticleDue(a, today); }).map(function (a) { return a.id; }));
+          memState.queue = memState.queue.filter(function (id) { return dueSet.has(id); });
+          var existing = new Set(memState.queue);
+          var newlyDue = [];
+          dueSet.forEach(function (id) { if (!existing.has(id)) newlyDue.push(id); });
+          if (newlyDue.length > 0) {
+            memState.queue = fisherYatesShuffle(newlyDue).concat(memState.queue);
+          }
+        } else if (memState.mode === 'all') {
+          memState.queue = memState.queue.filter(function (id) { return idSet.has(id); });
+        } else if (memState.mode === 'single') {
+          memState.queue = memState.queue.filter(function (id) { return idSet.has(id); });
+        }
+        if (memState.index >= memState.queue.length) memState.index = 0;
+      }
+
+      function applyCustomRating(level) {
+        var curId = memState.queue[memState.index];
+        if (!curId) return;
+        var vault = readJsonLS(VAULT_KEY, null);
+        if (!vault || !Array.isArray(vault.articles)) return;
+        var art = vault.articles.find(function (a) { return a.id === curId; });
+        if (!art) return;
+
+        var today = todayIso();
+        var sm2 = art.sm2 || { repetitions: 0, interval: 0, easeFactor: 2.5, nextReviewDate: today, lastReviewed: null, lapseCount: 0 };
+        var ef = Number(sm2.easeFactor) || 2.5;
+        var rep = Number(sm2.repetitions) || 0;
+        var lapses = Number(sm2.lapseCount) || 0;
+
+        var intervalDays = 1;
+        var labelTxt = '';
+
+        if (level === 'cok_basit') {
+          intervalDays = 8;
+          rep = rep + 1;
+          ef = Math.min(3.0, +(ef + 0.15).toFixed(2));
+          labelTxt = 'Çok Basit (8 gün)';
+        } else if (level === 'basit') {
+          intervalDays = 4;
+          rep = rep + 1;
+          ef = Math.min(2.8, +(ef + 0.05).toFixed(2));
+          labelTxt = 'Basit (4 gün)';
+        } else if (level === 'zor') {
+          intervalDays = 2;
+          rep = Math.max(1, rep);
+          ef = Math.max(1.3, +(ef - 0.10).toFixed(2));
+          labelTxt = 'Zor (2 gün)';
+        } else {
+          /* cok_zor -> Her gün (1 gün) */
+          intervalDays = 1;
+          rep = 0;
+          lapses = lapses + 1;
+          ef = Math.max(1.3, +(ef - 0.20).toFixed(2));
+          labelTxt = 'Çok Zor (Her gün)';
+        }
+
+        art.sm2 = {
+          repetitions: rep,
+          interval: intervalDays,
+          easeFactor: ef,
+          nextReviewDate: addDaysIso(today, intervalDays),
+          lastReviewed: today,
+          lapseCount: lapses
+        };
+        writeJsonLS(VAULT_KEY, vault);
+
+        memState.flipped = false;
+        if (memState.mode === 'due') {
+          memState.queue.splice(memState.index, 1);
+          if (memState.index >= memState.queue.length) memState.index = 0;
+        } else if (memState.mode === 'all') {
+          memState.index++;
+          if (memState.index >= memState.queue.length) memState.queue = [];
+        } else {
+          memState.queue = [];
+        }
+
+        toast(labelTxt + ' → Sonraki tekrar: ' + art.sm2.nextReviewDate, 'success');
+
+        if (typeof window.__MR_ON_AUTH_CHANGE === 'function') {
+          try { window.__MR_ON_AUTH_CHANGE(); } catch (e) {}
+        }
+        mountV5Memory(true);
+      }
+
+      function renderV5MemoryCard(layoutEl) {
+        var leftCol = layoutEl.firstElementChild;
+        if (!leftCol) return;
+
+        syncMemQueueWithVault();
+
+        var dueBtn = document.getElementById('mem-mode-due');
+        var allBtn = document.getElementById('mem-mode-all');
+        if (dueBtn) dueBtn.classList.toggle('active', memState.mode === 'due');
+        if (allBtn) allBtn.classList.toggle('active', memState.mode === 'all');
+
+        var arts = getVaultArticles();
+        var curId = memState.queue[memState.index];
+        var art = curId ? arts.find(function (a) { return a.id === curId; }) : null;
+
+        if (arts.length === 0) {
+          leftCol.innerHTML =
+            '<div class="empty-state"><h3>Kasada Madde Bulunmuyor</h3><p>Arşivci modülünden mevzuat ekleyerek başlayabilirsiniz.</p></div>';
+          return;
+        }
+
+        if (!art) {
+          leftCol.innerHTML =
+            '<div class="empty-state">' +
+              '<h3>🎉 ' + (memState.mode === 'due' ? 'Bugünkü Tekrarlar Tamamlandı!' : 'Kart Turu Tamamlandı!') + '</h3>' +
+              '<p class="mb-3">' + (memState.mode === 'due' ? 'Tekrar zamanı gelmiş kart kalmadı. İsterseniz tüm maddeleri rastgele sırayla tekrar edebilirsiniz.' : 'Yeni bir rastgele tur başlatabilirsiniz.') + '</p>' +
+              '<button type="button" class="btn btn-violet" id="v5-mem-restart-all">🔀 Tüm Maddeleri Rastgele Çalış (' + arts.length + ')</button>' +
+            '</div>';
+          var btnRe = document.getElementById('v5-mem-restart-all');
+          if (btnRe) btnRe.onclick = function () { rebuildMemQueue('all'); renderV5MemoryCard(layoutEl); };
+          return;
+        }
+
+        var sm2 = art.sm2 || { repetitions: 0, easeFactor: 2.5 };
+        var isAmended = Array.isArray(art.history) && art.history.length > 0;
+        var cardHtml =
+          '<div class="flashcard">' +
+            '<div>' +
+              '<div class="flex-between mb-3">' +
+                '<div class="article-badges" style="margin-bottom:0;">' +
+                  '<span class="badge badge-cat">' + escHtml(art.category || 'Not') + '</span>' +
+                  '<span class="badge badge-violet">KART ' + (memState.index + 1) + ' / ' + memState.queue.length + '</span>' +
+                  (isAmended ? '<span class="badge badge-updated">GÜNCELLENDİ</span>' : '') +
+                  '<span class="badge badge-mono" title="Rastgele sıra">🔀 Karışık</span>' +
+                '</div>' +
+                '<div class="flex-row" style="gap:6px;">' +
+                  '<button type="button" class="btn btn-xs" id="v5-mem-shuffle" title="Kalan kartları yeniden karıştır">🔀 Karıştır</button>' +
+                  '<span class="badge badge-mono">EF: ' + Number(sm2.easeFactor || 2.5).toFixed(2) + ' · Tekrar: ' + (sm2.repetitions || 0) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="article-leg mb-2">' + escHtml(art.legislation || '') + '</div>' +
+              '<h3 style="font-size:1.15rem; font-weight:800; line-height:1.45; margin-bottom:14px;">' + escHtml(art.title || '') + '</h3>' +
+              (!memState.flipped ? (
+                '<div style="text-align:center; padding:32px 12px;">' +
+                  '<p class="text-muted mb-3">Bu maddenin hükmünü, sürelerini ve püf noktasını zihninizden hatırlamaya çalışın.</p>' +
+                  '<button type="button" class="btn btn-solid-violet" id="v5-btn-flip">👁️ Cevabı / Madde Metnini Göster (Space)</button>' +
+                '</div>'
+              ) : (
+                '<div>' +
+                  (isAmended ? '<div class="badge badge-updated mb-2" style="display:inline-block;">ℹ Bu madde değişiklik geçirdi (' + escHtml(art.updatedAt || '') + '). Güncel metin gösteriliyor.</div>' : '') +
+                  '<div class="article-body">' + highlightLegalTerms(art.text || '', art.customHighlights || []) + '</div>' +
+                  (art.keyNote ? '<div class="keynote-box"><span>💡</span><div><strong>Püf Noktası:</strong> ' + escHtml(art.keyNote) + '</div></div>' : '') +
+                  (art.personalNote ? '<div class="personal-note-box"><span>📝</span><div><strong>Kişisel Notum:</strong> ' + escHtml(art.personalNote) + '</div></div>' : '') +
+                '</div>'
+              )) +
             '</div>' +
-            '<div class="radar-track"><div class="radar-fill" style="width:' + pct + '%; background:' + col + ';"></div></div>' +
+            (memState.flipped ? (
+              '<div>' +
+                '<div class="text-muted mt-3" style="font-size:0.78rem; text-align:center;">Bu kartı ne kadar kolay hatırladınız? (Klavye: 1–4)</div>' +
+                '<div class="mr-v5-sm2-grid">' +
+                  '<button type="button" class="mr-v5-sm2-btn c-cb" data-v5-rate="cok_basit">' +
+                    '<strong>1. Çok Basit</strong><span>8 gün sonra</span>' +
+                  '</button>' +
+                  '<button type="button" class="mr-v5-sm2-btn c-b" data-v5-rate="basit">' +
+                    '<strong>2. Basit</strong><span>4 gün sonra</span>' +
+                  '</button>' +
+                  '<button type="button" class="mr-v5-sm2-btn c-z" data-v5-rate="zor">' +
+                    '<strong>3. Zor</strong><span>2 gün sonra</span>' +
+                  '</button>' +
+                  '<button type="button" class="mr-v5-sm2-btn c-cz" data-v5-rate="cok_zor">' +
+                    '<strong>4. Çok Zor</strong><span>Her gün</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            ) : '') +
           '</div>';
+
+        leftCol.innerHTML = cardHtml;
+
+        var shBtn = document.getElementById('v5-mem-shuffle');
+        if (shBtn) {
+          shBtn.onclick = function () {
+            if (memState.queue.length > 1) {
+              memState.queue = fisherYatesShuffle(memState.queue);
+              memState.index = 0;
+              memState.flipped = false;
+              renderV5MemoryCard(layoutEl);
+              toast('Kart sırası yeniden karıştırıldı!', 'success');
+            }
+          };
+        }
+
+        var flipBtn = document.getElementById('v5-btn-flip');
+        if (flipBtn) {
+          flipBtn.onclick = function () {
+            memState.flipped = true;
+            renderV5MemoryCard(layoutEl);
+          };
+        }
+
+        leftCol.querySelectorAll('[data-v5-rate]').forEach(function (btn) {
+          btn.onclick = function () { applyCustomRating(btn.dataset.v5Rate); };
+        });
       }
-    }
 
-    box.innerHTML =
-      '<div class="flex-between mb-2">' +
-        '<strong style="font-size:0.9rem; color:var(--cyan);">🎓 Deneme Sınavları Bölüm Radarı</strong>' +
-        '<button type="button" class="btn btn-xs btn-cyan" id="mr-v5-sync-legacy-btn">🔄 Eski Karneleri Aktar</button>' +
-      '</div>' +
-      barsHtml;
+      function mountV5Memory(force) {
+        var layout = document.querySelector('#workspace .memory-layout');
+        if (!layout) return;
+        if (!force && layout.dataset.v5MemMounted === '1') return;
+        layout.dataset.v5MemMounted = '1';
 
-    radarPanel.appendChild(box);
-    var syncBtn = document.getElementById('mr-v5-sync-legacy-btn');
-    if (syncBtn) {
-      syncBtn.addEventListener('click', function () {
-        importLegacyDenemeHistoryToRadar();
-      });
-    }
-  }
+        /* Mod butonlarını yakala (capture) */
+        var dueBtn = document.getElementById('mem-mode-due');
+        if (dueBtn && !dueBtn.dataset.v5Bound) {
+          dueBtn.dataset.v5Bound = '1';
+          dueBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            rebuildMemQueue('due');
+            renderV5MemoryCard(layout);
+          }, true);
+        }
+        var allBtn = document.getElementById('mem-mode-all');
+        if (allBtn && !allBtn.dataset.v5Bound) {
+          allBtn.dataset.v5Bound = '1';
+          allBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            rebuildMemQueue('all');
+            renderV5MemoryCard(layout);
+          }, true);
+        }
 
-  /* =========================================================================
-     GÖZLEMCİLER & BAŞLATMA
-  ========================================================================= */
-  function attachObservers() {
-    mountThemeSwitchers();
-    syncRoleAndLockClasses();
+        /* Zayıf nokta radarındaki tekil "Çalış" butonlarını yakala */
+        layout.querySelectorAll('[data-study-single]').forEach(function (btn) {
+          if (btn.dataset.v5Bound) return;
+          btn.dataset.v5Bound = '1';
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            rebuildMemQueue('single', btn.dataset.studySingle);
+            renderV5MemoryCard(layout);
+          }, true);
+        });
 
-    if (!document.body.dataset.mrV5BodyObs) {
-      document.body.dataset.mrV5BodyObs = '1';
-      new MutationObserver(function () {
-        syncRoleAndLockClasses();
-        mountThemeSwitchers();
-      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    }
+        renderV5MemoryCard(layout);
+        renderDenemeRadarInHafiza();
+      }
 
-    var dmOverlay = document.getElementById('dm-overlay');
-    if (dmOverlay && !dmOverlay.dataset.mrV5OvObs) {
-      dmOverlay.dataset.mrV5OvObs = '1';
-      new MutationObserver(function () {
-        syncDenemeScrollLock();
-        mountThemeSwitchers();
-      }).observe(dmOverlay, { attributes: true, attributeFilter: ['class'] });
-      syncDenemeScrollLock();
-    }
+      /* Klavye kısayolları: Space (çevir), 1-4 (Çok Basit / Basit / Zor / Çok Zor) */
+      document.addEventListener('keydown', function (e) {
+        var layout = document.querySelector('#workspace .memory-layout');
+        if (!layout) return;
+        var modalOpen = document.getElementById('modal-backdrop') && document.getElementById('modal-backdrop').classList.contains('open');
+        var dmOpen = document.getElementById('dm-overlay') && document.getElementById('dm-overlay').classList.contains('open');
+        if (modalOpen || dmOpen || document.body.classList.contains('auth-locked')) return;
+        var tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (!memState.queue.length) return;
 
-    var dmBody = document.getElementById('dm-body');
-    if (dmBody && !dmBody.dataset.mrV5BodyObs) {
-      dmBody.dataset.mrV5BodyObs = '1';
-      new MutationObserver(function () {
-        enhanceDenemeView();
-      }).observe(dmBody, { childList: true, subtree: true });
-      enhanceDenemeView();
-    }
+        if (e.code === 'Space' && !memState.flipped) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          memState.flipped = true;
+          renderV5MemoryCard(layout);
+          return;
+        }
+        if (memState.flipped) {
+          var map = { '1': 'cok_basit', '2': 'basit', '3': 'zor', '4': 'cok_zor' };
+          if (map[e.key]) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            applyCustomRating(map[e.key]);
+          }
+        }
+      }, true);
 
-    var ws = document.getElementById('workspace');
-    if (ws && !ws.dataset.mrV5WsObs) {
-      ws.dataset.mrV5WsObs = '1';
-      new MutationObserver(function () {
-        enhanceHafizaKocuRadar();
-      }).observe(ws, { childList: true, subtree: true });
-      enhanceHafizaKocuRadar();
-    }
-  }
+      /* =====================================================================
+         GENEL BAŞLATICI VE GÖZLEMCİ
+      ===================================================================== */
+      var pending = false;
+      function scheduleApply() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () {
+          pending = false;
+          syncAuthAndWatermark();
+          mountThemeSelectors();
+          bindDenemeActionGuards();
+          enhanceDenemeDayanak();
+          syncCurrentDenemeResultToRadar();
+          mountV5Memory(false);
+        });
+      }
 
-  function startV5() {
-    applyTheme(localStorage.getItem(THEME_KEY) || 'midnight');
-    injectRememberMeCheckbox();
-    hookLogoutButton();
-    initDenemeConfirmInterceptor();
-    attachObservers();
-    setTimeout(attachObservers, 350);
-    setTimeout(attachObservers, 1200);
-    setInterval(syncRoleAndLockClasses, 2000);
-  }
+      function boot() {
+        applyTheme(getSavedTheme());
+        initKeepSignedInUI();
+        scheduleApply();
 
-  if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', startV5);
-  } else {
-    startV5();
-  }
-})();
-</script>
+        var obs = new MutationObserver(scheduleApply);
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+
+        setInterval(syncAuthAndWatermark, 2500);
+      }
+
+      if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
+      else boot();
+    })();
+  </script>
 <!-- MR-V5-END:JS -->
