@@ -2766,6 +2766,140 @@
   }
 </style>
 <!-- MR-V70-CSS-END -->
+
+<!-- MR-V72-CSS-START -->
+<style id="mr-v72-ux-css">
+  /* 1. Üst Çubuk Sadeleştirme: Çevrim Dışı Mod Etiketi & Deneme Merkezi Butonu Kaldırıldı */
+  .cockpit-header .status-pill.offline,
+  #dm-header-btn {
+    display: none !important;
+  }
+
+  /* Yönetici girişinde SİYİCEY etiketi gizlenir; #btn-admin-panel tek birleşik buton olarak görünür */
+  html.mr-is-admin #hdr-user-pill,
+  body.mr-is-admin #hdr-user-pill {
+    display: none !important;
+  }
+
+  /* 2. Masaüstü (PC) Kompakt Tek Satır Üst Bar — Boşluğu Kapatır */
+  @media (min-width: 921px) {
+    .cockpit-header {
+      flex-wrap: nowrap !important;
+      padding: 10px 14px !important;
+      gap: 10px !important;
+      margin-bottom: 14px !important;
+    }
+    .cockpit-header .brand-group {
+      gap: 10px !important;
+      flex-shrink: 0 !important;
+    }
+    .cockpit-header .brand-emblem {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 10px !important;
+    }
+    .cockpit-header .brand-emblem svg {
+      width: 22px !important;
+      height: 22px !important;
+    }
+    .cockpit-header .brand-title {
+      font-size: 0.98rem !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+    }
+    .cockpit-header .brand-sub {
+      font-size: 0.64rem !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+    }
+    .cockpit-header .header-status-group {
+      flex: 1 1 auto !important;
+      justify-content: flex-end !important;
+      gap: 6px !important;
+      flex-wrap: wrap !important;
+    }
+    .cockpit-header .header-status-group .btn,
+    .cockpit-header .header-status-group .v5-theme-select,
+    .cockpit-header .header-status-group .status-pill {
+      padding: 5px 9px !important;
+      font-size: 0.74rem !important;
+      min-height: 30px !important;
+    }
+    .cockpit-header .header-status-group .v5-theme-select {
+      padding-right: 24px !important;
+      max-width: 158px !important;
+    }
+  }
+  @media (min-width: 921px) and (max-width: 1260px) {
+    .cockpit-header .brand-sub {
+      display: none !important;
+    }
+  }
+
+  /* 3. Mobil 2 Sütunlu (2x3) Kompakt Robot Kartları */
+  @media (max-width: 720px) {
+    .robot-deck {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      margin-bottom: 14px !important;
+    }
+    .robot-card {
+      padding: 10px 9px !important;
+      gap: 7px !important;
+      border-radius: 12px !important;
+    }
+    .robot-card-top {
+      gap: 8px !important;
+      align-items: center !important;
+    }
+    .robot-avatar {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 9px !important;
+    }
+    .robot-avatar svg {
+      width: 22px !important;
+      height: 22px !important;
+    }
+    .robot-code {
+      font-size: 0.62rem !important;
+      letter-spacing: 0.04em !important;
+    }
+    .robot-code span:last-child {
+      display: none !important;
+    }
+    .robot-name {
+      font-size: 0.83rem !important;
+      line-height: 1.18 !important;
+      margin-top: 1px !important;
+    }
+    .robot-role {
+      font-size: 0.67rem !important;
+      line-height: 1.24 !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+    .robot-metric {
+      font-size: 0.66rem !important;
+      padding: 4px 7px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+    .robot-metric > span:first-child {
+      display: none !important;
+    }
+    .robot-metric span.val {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
+    }
+  }
+</style>
+<!-- MR-V72-CSS-END -->
+
 </head>
 <body class="auth-locked">
 <script id="mr-v5-blocklist" type="application/json">[]</script>
@@ -2856,23 +2990,41 @@
         } catch (e) {}
         return false;
       }
+      function isInvalidOrDemoSession(obj) {
+        if (!obj || typeof obj !== 'object') return true;
+        var u = normU(obj.user);
+        var d = normD(obj.device);
+        var m = String(obj.mode || '').toLowerCase();
+        var r = String(obj.role || '').toLowerCase();
+        if (!u || !r) return true;
+        if (m === 'demo' || r === 'demo' || d === 'DEMO00' || u === 'demo kullanici' || u === 'demo kullanicisi' || u === 'demo') return true;
+        if (m === 'ticket') {
+          if (!localStorage.getItem('mr_ticket_raw_v1')) return true;
+          return isTicketInvalidSync(obj);
+        }
+        if (r === 'admin') return u !== 'siyicey';
+        if (!/^tk\d{5}$/.test(u)) return true;
+        return false;
+      }
       try {
         var curDev = localStorage.getItem('mr_device_id_v1') || '';
         var sRaw = sessionStorage.getItem('mr_auth_session_v3');
         if (sRaw) {
           var sObj = JSON.parse(sRaw);
-          if (sObj && (isBlocked(sObj.user, sObj.device || curDev) || isTicketInvalidSync(sObj))) {
+          if (!sObj || isInvalidOrDemoSession(sObj) || isBlocked(sObj.user, sObj.device || curDev)) {
             sessionStorage.removeItem('mr_auth_session_v3');
-            localStorage.removeItem('mr_auth_persist_v5');
-            localStorage.removeItem('mr_ticket_raw_v1');
+            if (!sObj || String(sObj.mode || '').toLowerCase() !== 'demo') {
+              localStorage.removeItem('mr_auth_persist_v5');
+              localStorage.removeItem('mr_ticket_raw_v1');
+            }
           }
-        } else if (localStorage.getItem('mr_auth_keep_v5') === '1') {
+        }
+        if (!sessionStorage.getItem('mr_auth_session_v3') && localStorage.getItem('mr_auth_keep_v5') === '1') {
           var pRaw = localStorage.getItem('mr_auth_persist_v5');
           if (pRaw) {
             var pObj = JSON.parse(pRaw);
             var sameDev = !pObj.device || !curDev || normD(pObj.device) === normD(curDev);
-            var ticketOk = (pObj.mode !== 'ticket') || (!!localStorage.getItem('mr_ticket_raw_v1') && !isTicketInvalidSync(pObj));
-            if (pObj && pObj.user && pObj.role && sameDev && ticketOk && !isBlocked(pObj.user, pObj.device || curDev)) {
+            if (pObj && sameDev && !isInvalidOrDemoSession(pObj) && !isBlocked(pObj.user, pObj.device || curDev)) {
               sessionStorage.setItem('mr_auth_session_v3', JSON.stringify(pObj));
             } else {
               localStorage.removeItem('mr_auth_persist_v5');
@@ -2880,7 +3032,9 @@
             }
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        try { sessionStorage.removeItem('mr_auth_session_v3'); } catch (e2) {}
+      }
 
       /* Yönetici modunda filigranı ilk yüklemeden itibaren gizle */
       try {
@@ -8993,57 +9147,157 @@
     return bestI;
   }
 
-  function jumpToFulltextInArsivci(docId, secLabel, qa, sourceKind, docTitle) {
+  function jumpToFulltextInArsivci(docId, secLabel, qa, sourceKind, docTitle, secIdx) {
     var mb = document.getElementById('modal-backdrop');
     if (mb) mb.classList.remove('open');
     syncGlobalOverlayLock();
     clearArsivHighlights();
 
-    window.__MR_FORCE_SPLIT_ARSIV = Date.now() + 1400;
+    var hasSecIdx = (secIdx !== undefined && secIdx !== null && secIdx !== '' && !isNaN(Number(secIdx)));
+    var targetSecNum = hasSecIdx ? Number(secIdx) : null;
+
+    /* Kesintisiz Belge'nin araya girmesini engelle */
+    window.__MR_FORCE_SPLIT_ARSIV = Date.now() + 4500;
     var ca = document.getElementById('card-arsivci');
     if (ca) ca.click();
 
     setTimeout(function () {
-      var ftTab = document.querySelector('#workspace [data-arsiv-tab="fulltext"]');
-      if (ftTab && !ftTab.classList.contains('active')) ftTab.click();
+      /* Eğer Kesintisiz Belge görünümü açıksa önce Bölünmüş Tam Metin sekmesine dön */
+      var splitBtn = document.getElementById('v56-tab-split');
+      if (splitBtn) {
+        splitBtn.click();
+      } else {
+        var ftTab = document.querySelector('#workspace [data-arsiv-tab="fulltext"]');
+        if (ftTab && !ftTab.classList.contains('active')) ftTab.click();
+      }
+
       setTimeout(function () {
+        /* Yan menüde kategori/arama filtresi varsa hedef belge görünmüyorsa filtreyi sıfırla */
         var docBtn = document.querySelector('#workspace [data-ft-doc="' + docId + '"]');
+        if (!docBtn) {
+          var allCat = document.querySelector('#workspace [data-ft-cat="Tümü"]');
+          if (allCat) allCat.click();
+          var sbSearch = document.getElementById('ft-sidebar-search');
+          if (sbSearch && sbSearch.value) {
+            sbSearch.value = '';
+            sbSearch.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          docBtn = document.querySelector('#workspace [data-ft-doc="' + docId + '"]');
+        }
         if (docBtn) docBtn.click();
 
-        var afterDocReady = function () {
+        var highlightAndFocusTarget = function () {
           setTimeout(function () {
-            var bodies = document.querySelectorAll('#workspace .ft-sec-body');
-            var allHits = [];
-            if (qa && qa.core && qa.core.length && bodies.length) {
+            var targetCard = null;
+            if (targetSecNum !== null) {
+              targetCard =
+                document.querySelector('#workspace .ft-sec-card[data-ft-docid="' + docId + '"][data-ft-secidx="' + targetSecNum + '"]') ||
+                document.getElementById('ft-sec-' + targetSecNum);
+            }
+            if (!targetCard) {
+              targetCard = document.querySelector('#workspace .ft-sec-card.flash-target');
+            }
+
+            /* Hedef kartı görsel olarak belirginleştir */
+            if (targetCard) {
+              document.querySelectorAll('#workspace .ft-sec-card.flash-target').forEach(function (el) {
+                if (el !== targetCard) el.classList.remove('flash-target');
+              });
+              targetCard.classList.add('flash-target');
+            }
+
+            var targetHits = [];
+            var otherHits = [];
+            if (qa && qa.core && qa.core.length) {
+              if (targetCard) {
+                var tBody = targetCard.querySelector('.ft-sec-body');
+                if (tBody) targetHits = highlightDomTextNodes(tBody, qa) || [];
+              }
+              var bodies = document.querySelectorAll('#workspace .ft-sec-body');
               bodies.forEach(function (bd) {
+                if (targetCard && targetCard.contains(bd)) return;
                 var h = highlightDomTextNodes(bd, qa);
-                if (h.length) allHits = allHits.concat(h);
+                if (h && h.length) otherHits = otherHits.concat(h);
               });
             }
+
+            var allHits = targetHits.concat(otherHits);
             showReturnBar(sourceKind || 'chat', docTitle || 'Mevzuat', allHits);
-            if (allHits.length) {
+
+            if (targetHits.length) {
+              /* Daima tam hedef madde içindeki en iyi eşleşmeye odaklan */
+              var bestInTarget = findBestHitIndex(targetHits, qa);
+              focusArsivHit(bestInTarget);
+            } else if (targetCard) {
+              /* Hedef maddede birebir kelime eşleşmesi yoksa bile tam madde kartına odaklan */
+              try { targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            } else if (allHits.length) {
               var bestIdx = findBestHitIndex(allHits, qa);
               focusArsivHit(bestIdx);
             }
-          }, 160);
+          }, 220);
         };
 
-        if (secLabel && !/^tam\s+metin$/i.test(String(secLabel).trim())) {
-          setTimeout(function () {
-            var jIn = document.getElementById('ft-jump-input');
-            var jBtn = document.getElementById('ft-jump-btn');
-            if (jIn && jBtn) {
-              var numOnly = String(secLabel).replace(/^Madde\s+/i, '').trim();
-              jIn.value = numOnly;
+        var navigateToExactSection = function () {
+          /* Belge içi arama kutusu doluysa temizle ki tüm maddeler doğru sayfada listelensin */
+          var docSearch = document.getElementById('ft-doc-search');
+          if (docSearch && docSearch.value) {
+            docSearch.value = '';
+            docSearch.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+
+          /* 1. Hedef kart zaten mevcut sayfadaysa doğrudan odaklan */
+          if (targetSecNum !== null) {
+            var already =
+              document.querySelector('#workspace .ft-sec-card[data-ft-docid="' + docId + '"][data-ft-secidx="' + targetSecNum + '"]') ||
+              document.getElementById('ft-sec-' + targetSecNum);
+            if (already) {
+              highlightAndFocusTarget();
+              return;
+            }
+            /* 2. Sayfa düğmesiyle doğrudan hedef sayfaya (30 madde/sayfa) geç */
+            var targetPage = Math.floor(targetSecNum / 30) + 1;
+            var pgBtn = document.querySelector('#workspace [data-ft-page="' + targetPage + '"]');
+            if (pgBtn) {
+              pgBtn.click();
+              setTimeout(function () {
+                var foundAfterPg =
+                  document.querySelector('#workspace .ft-sec-card[data-ft-docid="' + docId + '"][data-ft-secidx="' + targetSecNum + '"]') ||
+                  document.getElementById('ft-sec-' + targetSecNum);
+                if (foundAfterPg) {
+                  highlightAndFocusTarget();
+                  return;
+                }
+                /* Yine görünmezse ft-jump ile dene */
+                tryJumpByLabel();
+              }, 130);
+              return;
+            }
+          }
+          tryJumpByLabel();
+        };
+
+        var tryJumpByLabel = function () {
+          var jIn = document.getElementById('ft-jump-input');
+          var jBtn = document.getElementById('ft-jump-btn');
+          if (jIn && jBtn) {
+            var jumpVal = '';
+            if (secLabel && !/^tam\s+metin$/i.test(String(secLabel).trim())) {
+              jumpVal = String(secLabel).replace(/^Madde\s+/i, '').trim();
+            } else if (targetSecNum !== null) {
+              jumpVal = String(targetSecNum + 1);
+            }
+            if (jumpVal) {
+              jIn.value = jumpVal;
               jIn.dispatchEvent(new Event('input', { bubbles: true }));
               jBtn.click();
             }
-            afterDocReady();
-          }, 140);
-        } else {
-          afterDocReady();
-        }
-      }, 130);
+          }
+          highlightAndFocusTarget();
+        };
+
+        setTimeout(navigateToExactSection, 140);
+      }, 140);
     }, 110);
   }
 
@@ -9158,7 +9412,7 @@
         '</div>';
 
       var jb = document.getElementById('v70-rd-jump');
-      if (jb) jb.onclick = function () { jumpToFulltextInArsivci(item.docId, item.secLabel, qa, sourceKind || 'chat', item.docTitle || item.title); };
+      if (jb) jb.onclick = function () { jumpToFulltextInArsivci(item.docId, item.secLabel, qa, sourceKind || 'chat', item.docTitle || item.title, item.secIdx); };
 
       /* Açılır açılmaz en iyi eşleşen paragrafa otomatik kaydır + gezinti butonlarını bağla */
       setTimeout(function () {
@@ -9376,7 +9630,7 @@
         b.onclick = function () {
           var rec = filtered[Number(b.dataset.v70Jump)];
           if (rec && rec.item.scope === 'ft') {
-            jumpToFulltextInArsivci(rec.item.docId, rec.item.secLabel, res.qa, 'search', rec.item.docTitle || rec.item.title);
+            jumpToFulltextInArsivci(rec.item.docId, rec.item.secLabel, res.qa, 'search', rec.item.docTitle || rec.item.title, rec.item.secIdx);
           }
         };
       });
@@ -9645,7 +9899,7 @@
         var target = parts[1] === 'primary' ? m.ans.primary : (parts[1] === 'ft' ? m.ans.bestFt : m.ans.relatedDocs[Number(parts[2])]);
         if (target && target.item.scope === 'ft') {
           chatState.active = false;
-          jumpToFulltextInArsivci(target.item.docId, target.item.secLabel, m.ans.qa, 'chat', target.item.docTitle || target.item.title);
+          jumpToFulltextInArsivci(target.item.docId, target.item.secLabel, m.ans.qa, 'chat', target.item.docTitle || target.item.title, target.item.secIdx);
         }
       };
     });
@@ -9724,6 +9978,162 @@
 })();
 </script>
 <!-- MR-V70-JS-END -->
+
+<!-- MR-V72-JS-START -->
+<script id="mr-v72-ux-js">
+(function () {
+  'use strict';
+  if (window.__MR_V72_UX_INIT) return;
+  window.__MR_V72_UX_INIT = true;
+
+  /* 1. YÖNETİCİ BUTONUNU BİRLEŞTİR (👑 SİYİCEY · Yönetici) — DÖNGÜ KORUMALI */
+  var V72_ADM_TXT = '👑 SİYİCEY · Yönetici';
+  var V72_ADM_TITLE = 'Yönetici Paneli (Şifre Üretici, Kara Liste & Dışa Aktarım)';
+  function syncHeaderV72() {
+    var admBtn = document.getElementById('btn-admin-panel');
+    if (admBtn && admBtn.style.display !== 'none') {
+      if (admBtn.textContent !== V72_ADM_TXT) {
+        admBtn.textContent = V72_ADM_TXT;
+      }
+      if (admBtn.getAttribute('title') !== V72_ADM_TITLE) {
+        admBtn.setAttribute('title', V72_ADM_TITLE);
+      }
+    }
+  }
+
+  /* 2. MODAL DIŞINA TAŞAN METİN SEÇİMİNDE PENCERE KAPANMA KORUMASI */
+  var BACKDROP_IDS = {
+    'modal-backdrop': 1,
+    'mr-v56-ai-backdrop': 1,
+    'mr-v5-confirm-backdrop': 1,
+    'v60-karma-backdrop': 1
+  };
+  var bdDownTarget = null;
+  var bdDownWasBackdrop = false;
+
+  function onPointerOrMouseDown(e) {
+    var t = e.target;
+    if (t && t.id && BACKDROP_IDS[t.id]) {
+      bdDownWasBackdrop = true;
+      bdDownTarget = t;
+    } else {
+      bdDownWasBackdrop = false;
+      bdDownTarget = null;
+    }
+  }
+  document.addEventListener('pointerdown', onPointerOrMouseDown, true);
+  document.addEventListener('mousedown', onPointerOrMouseDown, true);
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.id && BACKDROP_IDS[t.id]) {
+      if (!bdDownWasBackdrop || bdDownTarget !== t) {
+        /* Fare pencere içinde basılıp dışarı sürüklenerek bırakıldı: modalı kapatma */
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+      bdDownWasBackdrop = false;
+      bdDownTarget = null;
+    }
+  }, true);
+
+  /* 3. SHIFT + SAĞ TIK SIRASINDA SEÇİLİ CÜMLENİN KIRPILMASINI ENGELLE */
+  var savedShiftRange = null;
+  var savedShiftInput = null;
+  var savedShiftTimer = 0;
+
+  function cloneCurrentSelection() {
+    try {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') && typeof ae.selectionStart === 'number') {
+        if (ae.selectionEnd > ae.selectionStart) {
+          return { input: ae, start: ae.selectionStart, end: ae.selectionEnd };
+        }
+      }
+      var sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed && sel.toString().trim().length > 0) {
+        return { range: sel.getRangeAt(0).cloneRange() };
+      }
+    } catch (err) {}
+    return null;
+  }
+
+  function restoreSavedSelection() {
+    try {
+      if (savedShiftInput && savedShiftInput.input) {
+        savedShiftInput.input.focus();
+        savedShiftInput.input.setSelectionRange(savedShiftInput.start, savedShiftInput.end);
+        return;
+      }
+      if (savedShiftRange) {
+        var sel = window.getSelection();
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(savedShiftRange.cloneRange());
+        }
+      }
+    } catch (err) {}
+  }
+
+  document.addEventListener('mousedown', function (e) {
+    if (e.button === 2 && e.shiftKey) {
+      var snap = cloneCurrentSelection();
+      if (snap) {
+        savedShiftRange = snap.range || null;
+        savedShiftInput = snap.input ? snap : null;
+        /* Tarayıcının Shift + Sağ Tık ile seçimi tıklanan noktaya kadar daraltmasını durdur */
+        e.preventDefault();
+        clearTimeout(savedShiftTimer);
+        savedShiftTimer = setTimeout(function () {
+          savedShiftRange = null;
+          savedShiftInput = null;
+        }, 1400);
+      }
+    }
+  }, true);
+
+  document.addEventListener('contextmenu', function (e) {
+    if (e.shiftKey && (savedShiftRange || savedShiftInput)) {
+      restoreSavedSelection();
+      setTimeout(restoreSavedSelection, 0);
+    }
+  }, true);
+
+  /* 4. TAM SÜRÜMDE OTURUM SIZINTISI ANLIK KORUMASI (DEMO MODU HARİÇ) */
+  if (!document.body.classList.contains('mr-demo-mode')) {
+    try {
+      var sRaw = sessionStorage.getItem('mr_auth_session_v3');
+      if (sRaw) {
+        var sObj = JSON.parse(sRaw);
+        var uLow = String((sObj && sObj.user) || '').toLowerCase();
+        var dUp = String((sObj && sObj.device) || '').replace(/[\s_-]+/g, '').toUpperCase();
+        var uNorm = uLow.replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i').trim();
+        if (sObj && (String(sObj.mode || '').toLowerCase() === 'demo' || dUp === 'DEMO00' || uNorm === 'demo kullanici' || uNorm === 'demo kullanicisi' || uNorm === 'demo')) {
+          sessionStorage.removeItem('mr_auth_session_v3');
+          window.location.reload();
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function bootV72() {
+    syncHeaderV72();
+    setTimeout(syncHeaderV72, 250);
+    setTimeout(syncHeaderV72, 900);
+    /* Yalnızca #btn-admin-panel üzerindeki style değişimini izle; text/title değişimi gözlemciyi tetiklemez */
+    var admBtn = document.getElementById('btn-admin-panel');
+    if (admBtn && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(syncHeaderV72).observe(admBtn, { attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV72);
+  else bootV72();
+})();
+</script>
+<!-- MR-V72-JS-END -->
+
 
 </body>
 </html>
