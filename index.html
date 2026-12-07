@@ -2501,9 +2501,17 @@
       height: 100vh !important;
       padding-bottom: 0 !important;
     }
+    html.mr-dm-lock,
+    html.mr-dm-lock body,
     body.mr-dm-open,
     body.mr-ai-open {
       overflow: hidden !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      overscroll-behavior: none !important;
+    }
+    #dm-overlay {
+      overscroll-behavior: contain !important;
     }
     ::-webkit-scrollbar { width: 14px !important; height: 14px !important; }
     ::-webkit-scrollbar-track { background: var(--bg-base) !important; }
@@ -3334,6 +3342,56 @@
     background: rgba(239, 68, 68, 0.24) !important;
     border-color: #ef4444 !important;
     color: #fecaca !important;
+  }
+  html[data-mr-light="1"] .q-inspect-opt.opt-correct {
+    background: rgba(4, 120, 87, 0.18) !important;
+    border: 1.5px solid #047857 !important;
+    color: #064e3b !important;
+    font-weight: 700 !important;
+  }
+  html[data-mr-light="1"] .q-inspect-opt.opt-wrong {
+    background: rgba(185, 28, 28, 0.16) !important;
+    border: 1.5px solid #b91c1c !important;
+    color: #7f1d1d !important;
+    font-weight: 700 !important;
+  }
+
+  /* Modal z-index > #mr-search-return-bar (4500) + Soruyu İncele & Deneme Kartı Açık Tema Kontrastı */
+  #modal-backdrop {
+    z-index: 5200 !important;
+  }
+  html.mr-modal-open #mr-search-return-bar {
+    opacity: 0.12 !important;
+    pointer-events: none !important;
+  }
+  html[data-mr-light="1"] #modal-box [style*="background: rgba(15, 23, 42"],
+  html[data-mr-light="1"] #modal-box [style*="background:rgba(15, 23, 42"],
+  html[data-mr-light="1"] #modal-box [style*="background: rgba(9, 14, 26"],
+  html[data-mr-light="1"] #modal-box [style*="background:rgba(9, 14, 26"],
+  html[data-mr-light="1"] #modal-box [style*="background: #0b1120"],
+  html[data-mr-light="1"] #modal-box [style*="background:#0b1120"] {
+    background: var(--bg-panel-alt) !important;
+    border: 1.5px solid var(--border-light) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #modal-box [style*="color: #94a3b8"],
+  html[data-mr-light="1"] #modal-box [style*="color:#94a3b8"],
+  html[data-mr-light="1"] #modal-box [style*="color: #cbd5e1"],
+  html[data-mr-light="1"] #modal-box [style*="color:#cbd5e1"],
+  html[data-mr-light="1"] #modal-box [style*="color: #a7f3d0"],
+  html[data-mr-light="1"] #modal-box [style*="color:#a7f3d0"] {
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] .dm-exam-card [style*="background"] {
+    background: var(--bg-base) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] .dm-exam-card [style*="background"] * {
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] .dm-exam-card [style*="background"] strong {
+    color: var(--emerald) !important;
   }
 
   /* 8. Sadece Yönetici Modunda Filigranı Kesin Kaldır (Normal Kullanıcıda Korunur) */
@@ -4286,8 +4344,18 @@
       var bypassDenemeConfirm = false;
       function bindDenemeActionGuards() {
         var dm = document.getElementById('dm-overlay');
-        document.body.classList.toggle('mr-dm-open', !!(dm && dm.classList.contains('open')));
+        var isDmOpen = !!(dm && dm.classList.contains('open'));
+        document.body.classList.toggle('mr-dm-open', isDmOpen);
+        document.documentElement.classList.toggle('mr-dm-lock', isDmOpen);
       }
+      window.addEventListener('wheel', function (e) {
+        var dm = document.getElementById('dm-overlay');
+        if (dm && dm.classList.contains('open')) {
+          if (!e.target || !e.target.closest('#dm-overlay, #modal-backdrop, #mr-v56-ai-backdrop, #mr-v5-confirm-backdrop')) {
+            e.preventDefault();
+          }
+        }
+      }, { passive: false });
       document.addEventListener('click', function (e) {
         if (bypassDenemeConfirm) return;
         var btn = e.target && e.target.closest ? e.target.closest('#dm-btn-finish, #dm-btn-abort, #dm-close-btn') : null;
@@ -5046,6 +5114,14 @@
         if (aiB && curDoc) aiB.onclick = function () { openAiAssistantModal('Aşağıdaki mevzuatın en önemli sınav maddelerini, sürelerini ve istisnalarını özetle:\n\nMevzuat: ' + curDoc.title + '\n\n' + plainText.slice(0, 6000), true); };
       }
 
+      document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var t = (btn.textContent || '').trim();
+        if (t.indexOf('Karta Git') !== -1 || btn.id === 'srb-prev-btn' || btn.id === 'srb-next-btn' || btn.id === 'srb-back-btn') {
+          contState.active = false;
+        }
+      }, true);
       function enhanceArsivciContinuousTab() {
         var cardArsiv = document.getElementById('card-arsivci');
         if (!cardArsiv || !cardArsiv.classList.contains('active')) { contState.active = false; return; }
@@ -5068,9 +5144,9 @@
             contState.active = true; renderContinuousArsivView();
           }, true);
         }
-        /* Eğer kullanıcı Tam Metin sekmesine dönmek istemediyse ve cards sekmesindeyse kesintisiz belgeyi aç */
-        if (cardsTabBtn && cardsTabBtn.classList.contains('active') && !ws.querySelector('.flash-target') && !document.getElementById('v56-c-sheet') && !(window.__MR_FORCE_SPLIT_ARSIV && Date.now() < window.__MR_FORCE_SPLIT_ARSIV)) {
-          contState.active = true; renderContinuousArsivView();
+        /* Yalnızca kullanıcı açıkça 'Kesintisiz Belge' sekmesine bastıysa (contState.active === true) render et; 'Karta Git' ile açılan Özet Kartlar görünümünü ezme */
+        if (contState.active && cardsTabBtn && cardsTabBtn.classList.contains('active') && !ws.querySelector('.flash-target') && !document.getElementById('v56-c-sheet') && !(window.__MR_FORCE_SPLIT_ARSIV && Date.now() < window.__MR_FORCE_SPLIT_ARSIV)) {
+          renderContinuousArsivView();
         }
       }
 
@@ -7052,7 +7128,16 @@
 
   /* ---------------- ANA GÖZLEMCİ ---------------- */
   var pending = false;
+  function syncModalAndLightContrast() {
+    var mb = document.getElementById('modal-backdrop');
+    document.documentElement.classList.toggle('mr-modal-open', !!(mb && mb.classList.contains('open')));
+    var dm = document.getElementById('dm-overlay');
+    var dmOpen = !!(dm && dm.classList.contains('open'));
+    document.documentElement.classList.toggle('mr-dm-lock', dmOpen);
+    document.body.classList.toggle('mr-dm-open', dmOpen);
+  }
   function runV60() {
+    syncModalAndLightContrast();
     pending = false;
     syncAdminWatermarkV62();
     updateAuthStats();
@@ -7345,7 +7430,11 @@
       '</div>' +
       '<div id="v65-ticket-msg" class="v65-ticket-msg"></div>' +
       '<button type="button" class="auth-submit-btn" id="v65-ticket-submit">🔓 Bileti Doğrula ve Giriş Yap</button>' +
-      '<a href="https://mevzuat-aktivasyon-portali.mevzuat.workers.dev/" target="_blank" rel="noopener" id="v65-portal-link" style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(6,182,212,0.5);background:rgba(6,182,212,0.12);color:#67e8f9;font-size:0.82rem;font-weight:800;text-decoration:none;">🚀 Bilet Al / Aktivasyon Portalını Aç</a>';
+      '<a href="https://mevzuat-aktivasyon-portali.mevzuat.workers.dev/" target="_blank" rel="noopener" id="v65-portal-link" style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(6,182,212,0.5);background:rgba(6,182,212,0.12);color:#67e8f9;font-size:0.82rem;font-weight:800;text-decoration:none;">🚀 Bilet Al / Aktivasyon Portalını Aç</a>' +
+      '<div id="v65-qr-box" style="margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(16,185,129,0.5);background:rgba(16,185,129,0.08);display:flex;align-items:center;gap:12px;">' +
+      '<canvas id="v65-qr-canvas" width="123" height="123" style="width:104px;height:104px;border-radius:8px;background:#fff;padding:4px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.35);"></canvas>' +
+      '<div style="font-size:0.75rem;line-height:1.45;color:#cbd5e1;"><strong style="color:#6ee7b7;display:block;margin-bottom:3px;font-size:0.8rem;">📱 Telefondan Hızlı Aktivasyon</strong>' +
+      'İş bilgisayarı kurum ağına takılırsa telefon kameranızla bu QR kodu okutun; portal telefonunuzda mobil veriyle bu cihazın kodu (<span id="v65-qr-dev" style="color:#67e8f9;font-family:var(--font-mono);font-weight:800;">----</span>) ile açılır.</div></div>';
     form.parentNode.insertBefore(panel, form);
 
     function switchTab(which) {
@@ -7534,6 +7623,140 @@
     }
   }
 
+
+  function renderOfflineQrV4L(canvas, text) {
+    if (!canvas || !text) return;
+    var data = [];
+    for (var i = 0; i < text.length; i++) {
+      var code = text.charCodeAt(i);
+      if (code < 128) data.push(code);
+    }
+    if (data.length > 78) data = data.slice(0, 78);
+    var bits = [0, 1, 0, 0];
+    for (var b = 7; b >= 0; b--) bits.push((data.length >> b) & 1);
+    for (var i2 = 0; i2 < data.length; i2++) {
+      for (var b2 = 7; b2 >= 0; b2--) bits.push((data[i2] >> b2) & 1);
+    }
+    var term = Math.min(4, 640 - bits.length);
+    for (var t = 0; t < term; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (var i3 = 0; i3 < bits.length; i3 += 8) {
+      var v = 0;
+      for (var j = 0; j < 8; j++) v = (v << 1) | bits[i3 + j];
+      cw.push(v);
+    }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (cw.length < 80) cw.push(pad[(pi++) % 2]);
+
+    var exp = new Array(512), log = new Array(256), x = 1;
+    for (var e = 0; e < 255; e++) {
+      exp[e] = x; log[x] = e; x <<= 1; if (x & 0x100) x ^= 0x11D;
+    }
+    for (var e2 = 255; e2 < 512; e2++) exp[e2] = exp[e2 - 255];
+    function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : exp[log[a] + log[b]]; }
+    var gen = [1];
+    for (var g = 0; g < 20; g++) {
+      var ng = new Array(gen.length + 1).fill(0);
+      for (var j2 = 0; j2 < gen.length; j2++) {
+        ng[j2] ^= gen[j2];
+        ng[j2 + 1] ^= gfMul(gen[j2], exp[g]);
+      }
+      gen = ng;
+    }
+    var rem = cw.concat(new Array(20).fill(0));
+    for (var i4 = 0; i4 < 80; i4++) {
+      var coef = rem[i4];
+      if (coef !== 0) {
+        for (var j3 = 0; j3 < 21; j3++) rem[i4 + j3] ^= gfMul(gen[j3], coef);
+      }
+    }
+    var allCw = cw.concat(rem.slice(80));
+    var S = 33, mat = [], res = [];
+    for (var r = 0; r < S; r++) {
+      mat.push(new Array(S).fill(0));
+      res.push(new Array(S).fill(false));
+    }
+    function setM(r, c, val) { mat[r][c] = val ? 1 : 0; res[r][c] = true; }
+    function finder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var rr = r0 + dr, cc = c0 + dc;
+          if (rr >= 0 && rr < S && cc >= 0 && cc < S) {
+            if (dr === -1 || dr === 7 || dc === -1 || dc === 7) setM(rr, cc, 0);
+            else if (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)) setM(rr, cc, 1);
+            else setM(rr, cc, 0);
+          }
+        }
+      }
+    }
+    finder(0, 0); finder(0, S - 7); finder(S - 7, 0);
+    for (var dr2 = -2; dr2 <= 2; dr2++) {
+      for (var dc2 = -2; dc2 <= 2; dc2++) {
+        setM(26 + dr2, 26 + dc2, (Math.abs(dr2) === 2 || Math.abs(dc2) === 2 || (dr2 === 0 && dc2 === 0)) ? 1 : 0);
+      }
+    }
+    for (var k = 8; k < S - 8; k++) { setM(6, k, k % 2 === 0); setM(k, 6, k % 2 === 0); }
+    setM(25, 8, 1);
+    for (var k2 = 0; k2 < 9; k2++) { if (k2 !== 6) { res[8][k2] = true; res[k2][8] = true; } }
+    for (var k3 = 0; k3 < 8; k3++) { res[8][S - 1 - k3] = true; res[S - 1 - k3][8] = true; }
+
+    var dbits = [];
+    for (var i5 = 0; i5 < allCw.length; i5++) {
+      for (var b3 = 7; b3 >= 0; b3--) dbits.push((allCw[i5] >> b3) & 1);
+    }
+    for (var z = 0; z < 7; z++) dbits.push(0);
+    var bi = 0, up = true, col = S - 1;
+    while (col > 0) {
+      if (col === 6) col--;
+      for (var idx = 0; idx < S; idx++) {
+        var row = up ? (S - 1 - idx) : idx;
+        for (var d = 0; d < 2; d++) {
+          var cc2 = col - d;
+          if (!res[row][cc2]) {
+            var bit = bi < dbits.length ? dbits[bi++] : 0;
+            if ((row + cc2) % 2 === 0) bit ^= 1;
+            mat[row][cc2] = bit;
+          }
+        }
+      }
+      up = !up; col -= 2;
+    }
+    var fmt = 0x77C4;
+    for (var f1 = 0; f1 < 6; f1++) mat[8][f1] = (fmt >> (14 - f1)) & 1;
+    mat[8][7] = (fmt >> 8) & 1; mat[8][8] = (fmt >> 7) & 1; mat[7][8] = (fmt >> 6) & 1;
+    for (var f2 = 0; f2 < 6; f2++) mat[5 - f2][8] = (fmt >> (5 - f2)) & 1;
+    for (var f3 = 0; f3 < 8; f3++) mat[8][S - 8 + f3] = (fmt >> (7 - f3)) & 1;
+    for (var f4 = 0; f4 < 7; f4++) mat[S - 1 - f4][8] = (fmt >> (14 - f4)) & 1;
+
+    var scale = 3, quiet = 4, sz = (S + quiet * 2) * scale;
+    canvas.width = sz; canvas.height = sz;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, sz, sz);
+    ctx.fillStyle = '#0f172a';
+    for (var r2 = 0; r2 < S; r2++) {
+      for (var c2 = 0; c2 < S; c2++) {
+        if (mat[r2][c2]) ctx.fillRect((c2 + quiet) * scale, (r2 + quiet) * scale, scale, scale);
+      }
+    }
+  }
+
+  function updatePortalQr() {
+    var cv = document.getElementById('v65-qr-canvas');
+    var devEl = document.getElementById('auth-device-code');
+    var lbl = document.getElementById('v65-qr-dev');
+    var plink = document.getElementById('v65-portal-link');
+    if (!cv) return;
+    var dev = (devEl && devEl.textContent ? devEl.textContent.trim() : '');
+    if (!dev || dev.indexOf('----') !== -1) {
+      try { dev = localStorage.getItem('mr_device_id_v1') || ''; } catch (e) {}
+    }
+    var url = 'https://mevzuat-aktivasyon-portali.mevzuat.workers.dev/' + (dev ? ('?device=' + encodeURIComponent(dev)) : '');
+    if (lbl) lbl.textContent = dev || '----';
+    if (plink) plink.href = url;
+    renderOfflineQrV4L(cv, url);
+  }
+
   function bindV66Ux() {
     var cd = document.getElementById('card-deneme');
     if (cd && !cd.dataset.v66Bound) {
@@ -7562,6 +7785,8 @@
   function bootAll() {
     boot();
     bindV66Ux();
+    setTimeout(updatePortalQr, 120);
+    setTimeout(updatePortalQr, 600);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAll);
