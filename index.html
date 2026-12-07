@@ -2324,6 +2324,448 @@
 </style>
 <!-- MR-V65-TICKET-CSS-END -->
 
+<!-- MR-V70-CSS-START -->
+<style id="mr-v70-offline-css">
+  /* ---- A. 4 BÜYÜK TAKIM AÇIK TEMALARI (FB · GS · BJK · TS) ---- */
+  html[data-mr-theme="fb"] {
+    --bg-base: #f2f5fb; --bg-panel: #ffffff; --bg-panel-alt: #f6f8fd; --bg-elevated: #e5ecf8;
+    --border: #c5d3ec; --border-light: #8fa8d6;
+    --text-main: #0c1d42; --text-muted: #2f4570; --text-dim: #516896;
+    --cyan: #0b3d91; --cyan-soft: rgba(11,61,145,0.12); --cyan-glow: rgba(11,61,145,0.24);
+    --amber: #a16207; --amber-soft: rgba(250,204,21,0.24); --amber-glow: rgba(234,179,8,0.28);
+    --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
+    --violet: #1d4ed8; --violet-soft: rgba(29,78,216,0.12); --violet-glow: rgba(29,78,216,0.22);
+    --danger: #b91c1c; --danger-soft: rgba(185,28,28,0.12);
+  }
+  html[data-mr-theme="fb"] body {
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(250,204,21,0.18), transparent 42%),
+      radial-gradient(circle at 88% 10%, rgba(11,61,145,0.10), transparent 44%) !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-header {
+    border-top: 3px solid #facc15 !important;
+    box-shadow: 0 4px 16px rgba(11,61,145,0.10) !important;
+  }
+
+  html[data-mr-theme="gs"] {
+    --bg-base: #fdf6ee; --bg-panel: #fffdf9; --bg-panel-alt: #fbf1e4; --bg-elevated: #f4e1c8;
+    --border: #e4c5a3; --border-light: #cc9966;
+    --text-main: #2b110c; --text-muted: #633122; --text-dim: #854e3c;
+    --cyan: #b91c1c; --cyan-soft: rgba(185,28,28,0.12); --cyan-glow: rgba(185,28,28,0.24);
+    --amber: #b45309; --amber-soft: rgba(245,158,11,0.20); --amber-glow: rgba(245,158,11,0.26);
+    --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
+    --violet: #991b1b; --violet-soft: rgba(153,27,27,0.12); --violet-glow: rgba(153,27,27,0.22);
+    --danger: #be123c; --danger-soft: rgba(190,18,60,0.13);
+  }
+  html[data-mr-theme="gs"] body {
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(245,158,11,0.15), transparent 42%),
+      radial-gradient(circle at 88% 10%, rgba(185,28,28,0.09), transparent 44%) !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-header {
+    border-top: 3px solid #dc2626 !important;
+    box-shadow: 0 4px 16px rgba(185,28,28,0.09) !important;
+  }
+
+  html[data-mr-theme="bjk"] {
+    --bg-base: #f2f3f5; --bg-panel: #ffffff; --bg-panel-alt: #f6f7f9; --bg-elevated: #e5e7eb;
+    --border: #cfd4dc; --border-light: #9ca3af;
+    --text-main: #09090b; --text-muted: #374151; --text-dim: #525b68;
+    --cyan: #111827; --cyan-soft: rgba(17,24,39,0.10); --cyan-glow: rgba(17,24,39,0.20);
+    --amber: #b91c1c; --amber-soft: rgba(185,28,28,0.11); --amber-glow: rgba(185,28,28,0.20);
+    --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
+    --violet: #374151; --violet-soft: rgba(55,65,81,0.12); --violet-glow: rgba(55,65,81,0.22);
+    --danger: #b91c1c; --danger-soft: rgba(185,28,28,0.12);
+  }
+  html[data-mr-theme="bjk"] body {
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(17,24,39,0.06), transparent 42%),
+      radial-gradient(circle at 88% 10%, rgba(185,28,28,0.05), transparent 42%) !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-header {
+    border-top: 3px solid #111827 !important;
+    box-shadow: 0 4px 16px rgba(17,24,39,0.09) !important;
+  }
+
+  html[data-mr-theme="ts"] {
+    --bg-base: #f4eff4; --bg-panel: #fffdfe; --bg-panel-alt: #f7f0f5; --bg-elevated: #e7dae5;
+    --border: #d2bccb; --border-light: #ab8ca1;
+    --text-main: #2a0d1b; --text-muted: #5c2c42; --text-dim: #7d4a62;
+    --cyan: #8b1538; --cyan-soft: rgba(139,21,56,0.13); --cyan-glow: rgba(139,21,56,0.24);
+    --amber: #0284c7; --amber-soft: rgba(2,132,199,0.15); --amber-glow: rgba(2,132,199,0.24);
+    --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
+    --violet: #0369a1; --violet-soft: rgba(3,105,161,0.13); --violet-glow: rgba(3,105,161,0.23);
+    --danger: #be123c; --danger-soft: rgba(190,18,60,0.13);
+  }
+  html[data-mr-theme="ts"] body {
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(139,21,56,0.11), transparent 42%),
+      radial-gradient(circle at 88% 10%, rgba(14,165,233,0.13), transparent 44%) !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-header {
+    border-top: 3px solid #8b1538 !important;
+    box-shadow: 0 4px 16px rgba(139,21,56,0.10) !important;
+  }
+
+  /* ---- B. AÇIK TEMALARDA SAĞ TIK MENÜSÜ TAM UYUMU ---- */
+  html[data-mr-light="1"] #mr-context-menu {
+    background: var(--bg-panel) !important;
+    border: 1.5px solid var(--border-light) !important;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-group-lbl,
+  html[data-mr-light="1"] #mr-context-menu .ctx-hint {
+    color: var(--text-muted) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-sep {
+    background: var(--border) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-item {
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-item:hover {
+    background: var(--cyan-soft) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-item.ctx-amber:hover {
+    background: var(--amber-soft) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-item.ctx-emerald:hover {
+    background: var(--emerald-soft) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-item.ctx-violet:hover {
+    background: var(--violet-soft) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-kbd {
+    background: var(--bg-elevated) !important;
+    border-color: var(--border-light) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-robot-pill {
+    background: var(--bg-panel-alt) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-main) !important;
+  }
+  html[data-mr-light="1"] #mr-context-menu .ctx-robot-pill:hover,
+  html[data-mr-light="1"] #mr-context-menu .ctx-robot-pill.active {
+    background: var(--cyan-soft) !important;
+    border-color: var(--cyan) !important;
+    color: var(--cyan) !important;
+  }
+
+  /* ---- C. TÜM ÜST PENCERELERDE ARKA PLAN KAYMA KİLİDİ ---- */
+  html.mr-overlay-lock,
+  html.mr-overlay-lock body {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+  #modal-backdrop,
+  #mr-v56-ai-backdrop,
+  #mr-v5-confirm-backdrop,
+  #v60-karma-backdrop,
+  #dm-overlay {
+    overscroll-behavior: contain !important;
+  }
+  .modal-box,
+  .mr-ai-modal,
+  .mr-ai-body,
+  .mr-ai-chat-log,
+  .v70-reader-body,
+  .v70-chat-feed,
+  .v70-excerpt,
+  .dm-body {
+    overscroll-behavior: contain !important;
+  }
+
+  /* ---- D. 6 ROBOTLU GÜVERTE DÜZENİ ---- */
+  .robot-deck {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+  .robot-card {
+    padding: 13px 13px !important;
+  }
+  .robot-card[data-robot="sohbet"] {
+    --robot-accent: #14b8a6;
+    --robot-glow: rgba(20, 184, 166, 0.34);
+    --robot-soft: rgba(20, 184, 166, 0.16);
+  }
+  html[data-mr-light="1"] .robot-card[data-robot="sohbet"] {
+    --robot-accent: #0f766e;
+    --robot-glow: rgba(15, 118, 110, 0.24);
+    --robot-soft: rgba(15, 118, 110, 0.12);
+  }
+  @media (max-width: 1260px) {
+    .robot-deck { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 720px) {
+    .robot-deck { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 480px) {
+    .robot-deck { grid-template-columns: 1fr !important; }
+  }
+
+  /* ---- E. ROBOT 06: ÇEVRİM DIŞI SOHBET ROBOTU & DÖNÜŞ ÇUBUĞU ---- */
+  .v70-chat-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .v70-chat-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 360px;
+    max-height: 62vh;
+    overflow-y: auto;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+  }
+  .v70-msg {
+    max-width: 96%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 0.91rem;
+    line-height: 1.64;
+    word-break: break-word;
+    animation: fadeSlide 0.18s ease;
+  }
+  .v70-msg.user {
+    align-self: flex-end;
+    background: var(--cyan-soft);
+    border: 1.5px solid var(--cyan);
+    color: var(--text-main);
+    border-bottom-right-radius: 4px;
+    font-weight: 600;
+  }
+  .v70-msg.bot {
+    align-self: flex-start;
+    width: 100%;
+    max-width: 99%;
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    border-bottom-left-radius: 4px;
+  }
+  .v70-bot-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+  }
+  .v70-src-title {
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: var(--cyan);
+  }
+  .v70-excerpt {
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 9px 0;
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    max-height: 290px;
+    overflow-y: auto;
+  }
+  .v70-puf-note {
+    background: var(--amber-soft);
+    border: 1.5px solid var(--amber);
+    border-left: 4px solid var(--amber);
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin: 9px 0;
+    font-size: 0.84rem;
+    color: var(--text-main);
+  }
+  html[data-mr-light="1"] .v70-puf-note {
+    color: #5c2804 !important;
+  }
+  .v70-hit {
+    background: rgba(245, 158, 11, 0.34);
+    color: #fef08a;
+    font-weight: 800;
+    padding: 0 3px;
+    border-radius: 4px;
+    border-bottom: 2px solid var(--amber);
+  }
+  html[data-mr-light="1"] .v70-hit {
+    background: #fde047 !important;
+    color: #1e293b !important;
+    border-bottom-color: #b45309 !important;
+  }
+  .v70-hit.v70-hit-cur {
+    outline: 2.5px solid var(--cyan);
+    box-shadow: 0 0 0 3px var(--cyan-soft);
+  }
+  .v70-best-match-block {
+    display: block;
+    margin: 8px 0;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: var(--cyan-soft);
+    border: 1.5px solid var(--cyan);
+    border-left: 4px solid var(--cyan);
+  }
+  .v70-reader-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    margin-bottom: 9px;
+    border-radius: 9px;
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-light);
+    font-size: 0.8rem;
+  }
+  .v70-rel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+  .v70-rel-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .v70-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .v70-input-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.94rem;
+    padding: 11px 14px;
+  }
+  .v70-suggest-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .v70-chip-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-panel-alt);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+  }
+  .v70-chip-btn:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-soft);
+  }
+  .v70-inline-q {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: var(--bg-base);
+    border: 1.5px solid var(--emerald);
+  }
+  .v70-inline-q-exp {
+    display: none;
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-panel-alt);
+    border: 1px solid var(--border-light);
+    font-size: 0.84rem;
+    color: var(--text-main);
+  }
+  .v70-inline-q-exp.show { display: block; }
+  .v70-token-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 6px 0 10px;
+  }
+  .v70-token-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cyan-soft);
+    border: 1px solid var(--cyan);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .v70-reader-body {
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    max-height: 55vh;
+    overflow-y: auto;
+    font-size: 0.91rem;
+    line-height: 1.72;
+    color: var(--text-main);
+    white-space: pre-wrap;
+  }
+
+  /* Sabit Sohbet / Arama Dönüş & Eşleşme Gezinti Çubuğu */
+  #v70-return-bar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4600;
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: calc(100vw - 24px);
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: var(--bg-panel);
+    border: 1.5px solid var(--cyan);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    color: var(--text-main);
+    font-size: 0.81rem;
+  }
+  #v70-return-bar.show { display: flex; }
+  html.mr-modal-open #v70-return-bar { opacity: 0.12; pointer-events: none; }
+
+  @media (max-width: 640px) {
+    .v70-input-row { flex-direction: column; }
+    .v70-chat-feed { max-height: 56vh; padding: 10px; }
+    .v70-msg { max-width: 100%; padding: 11px 12px; }
+  }
+</style>
+<!-- MR-V70-CSS-END -->
 </head>
 <body class="auth-locked">
 <script id="mr-v5-blocklist" type="application/json">[]</script>
@@ -2331,7 +2773,7 @@
   <script id="mr-v5-preboot">
     (function () {
       'use strict';
-      var LIGHT_THEMES = { light: 1, sepia: 1, mint: 1, lavender: 1 };
+      var LIGHT_THEMES = { light: 1, sepia: 1, mint: 1, lavender: 1, fb: 1, gs: 1, bjk: 1, ts: 1 };
       try {
         var t = localStorage.getItem('mr_theme_v5') || 'sepia';
         if (t && t !== 'dark') {
@@ -3749,6 +4191,31 @@
           <span class="val" id="metric-hafiza">500 Bekleyen</span>
         </div>
       </button>
+    <!-- MR-V70-CARD-START -->
+      <!-- ROBOT 06: ÇEVRİM DIŞI SOHBET ROBOTU -->
+      <button class="robot-card" data-robot="sohbet" id="card-sohbet" type="button">
+        <div class="robot-card-top">
+          <div class="robot-avatar">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <rect x="6" y="8" width="24" height="19" rx="6" fill="#071e1d" stroke="#14b8a6" stroke-width="2"></rect>
+              <path d="M13 27L10 32L18 27" fill="#071e1d" stroke="#14b8a6" stroke-width="2" stroke-linejoin="round"></path>
+              <circle cx="13.5" cy="17.5" r="2" fill="#5eead4"></circle>
+              <circle cx="18" cy="17.5" r="2" fill="#2dd4bf"></circle>
+              <circle cx="22.5" cy="17.5" r="2" fill="#5eead4"></circle>
+            </svg>
+          </div>
+          <div class="robot-meta">
+            <div class="robot-code"><span>ROBOT 06</span><span>● ÇEVRİM DIŞI</span></div>
+            <div class="robot-name">SOHBET ROBOTU</div>
+            <div class="robot-role">İnternetsiz Akıllı Mevzuat Asistanı</div>
+          </div>
+        </div>
+        <div class="robot-metric">
+          <span>Yerel Zekâ</span>
+          <span class="val" id="metric-sohbet">93 Mevzuat · 500 Kart</span>
+        </div>
+      </button>
+<!-- MR-V70-CARD-END -->
     </nav>
 
     <!-- ANA ÇALIŞMA PANELİ -->
@@ -3830,7 +4297,11 @@
         { id: 'light', label: '☀️ Aydınlık (Açık)', light: true, meta: '#f1f5f9' },
         { id: 'sepia', label: '📜 Kağıt / Sepya', light: true, meta: '#efe6d5' },
         { id: 'mint', label: '🌿 Ferah Nane (Açık)', light: true, meta: '#e7f3ee' },
-        { id: 'lavender', label: '🌸 Lavanta Sis (Açık)', light: true, meta: '#eeebf7' }
+        { id: 'lavender', label: '🌸 Lavanta Sis (Açık)', light: true, meta: '#eeebf7' },
+        { id: 'fb', label: '💛💙 Sarı Lacivert (Açık)', light: true, meta: '#f2f5fb' },
+        { id: 'gs', label: '💛❤️ Sarı Kırmızı (Açık)', light: true, meta: '#fdf6ee' },
+        { id: 'bjk', label: '🖤🤍 Siyah Beyaz (Açık)', light: true, meta: '#f2f3f5' },
+        { id: 'ts', label: '❤️💙 Bordo Mavi (Açık)', light: true, meta: '#f5eff3' }
       ];
 
       /* ---------------- YARDIMCI FONKSİYONLAR ---------------- */
@@ -5141,6 +5612,10 @@
           cardsTabBtn.addEventListener('click', function (e) {
             e.preventDefault(); e.stopImmediatePropagation();
             window.__MR_FORCE_SPLIT_ARSIV = 0;
+            try {
+              var actDocBtn = document.querySelector('#workspace [data-ft-doc].active');
+              if (actDocBtn && actDocBtn.dataset.ftDoc) contState.docId = actDocBtn.dataset.ftDoc;
+            } catch (er) {}
             contState.active = true; renderContinuousArsivView();
           }, true);
         }
@@ -7794,6 +8269,1461 @@
 })();
 </script>
 <!-- MR-V65-TICKET-JS-END -->
+
+<!-- MR-V70-JS-START -->
+<script id="mr-v70-offline-js">
+(function () {
+  'use strict';
+  if (window.__MR_V70_INIT) return;
+  window.__MR_V70_INIT = true;
+
+  var VAULT_KEY = 'mevzuat_robotlari_v1';
+  var EXAMS_KEY = 'mevzuat_denemeleri_v1';
+
+  /* ==================== 0) GENEL ÜST PENCERE ARKA PLAN KAYMA KİLİDİ ==================== */
+  var OVERLAY_IDS = ['modal-backdrop', 'dm-overlay', 'mr-v56-ai-backdrop', 'mr-v5-confirm-backdrop', 'v60-karma-backdrop'];
+
+  function getActiveOverlay() {
+    for (var i = 0; i < OVERLAY_IDS.length; i++) {
+      var el = document.getElementById(OVERLAY_IDS[i]);
+      if (el && el.classList.contains('open')) return el;
+    }
+    return null;
+  }
+
+  function syncGlobalOverlayLock() {
+    var active = getActiveOverlay();
+    document.documentElement.classList.toggle('mr-overlay-lock', !!active);
+    var mb = document.getElementById('modal-backdrop');
+    document.documentElement.classList.toggle('mr-modal-open', !!(mb && mb.classList.contains('open')));
+  }
+
+  /* Fare tekerleği ile flu arka planın kaymasını tüm pencerelerde engelle */
+  window.addEventListener('wheel', function (e) {
+    var ov = getActiveOverlay();
+    if (!ov) return;
+    if (!e.target || !ov.contains(e.target)) {
+      e.preventDefault();
+      return;
+    }
+    /* Tıklanan noktanın içinde kaydırılabilir bir iç kutu bul */
+    var node = e.target;
+    var scrollable = null;
+    while (node && node !== ov && node !== document.body) {
+      var st = window.getComputedStyle(node);
+      var oy = st ? st.overflowY : '';
+      if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
+        scrollable = node;
+        break;
+      }
+      node = node.parentElement;
+    }
+    if (!scrollable) {
+      e.preventDefault();
+      return;
+    }
+    var dy = e.deltaY;
+    var atTop = scrollable.scrollTop <= 0;
+    var atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1;
+    if ((dy < 0 && atTop) || (dy > 0 && atBottom)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  /* DOM sınıf değişikliklerini izleyip kilidi anlık güncelle */
+  function startOverlayObserver() {
+    syncGlobalOverlayLock();
+    if (typeof MutationObserver === 'function') {
+      var mo = new MutationObserver(syncGlobalOverlayLock);
+      mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    setInterval(syncGlobalOverlayLock, 600);
+  }
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function trLower(str) {
+    return String(str || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+  }
+
+  function asciiFold(str) {
+    return trLower(str)
+      .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i')
+      .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
+      .replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u');
+  }
+
+  function getVaultData() {
+    try {
+      var r = localStorage.getItem(VAULT_KEY);
+      if (r) { var p = JSON.parse(r); if (p && Array.isArray(p.articles)) return p; }
+    } catch (e) {}
+    try {
+      var el = document.getElementById('mr-embedded-vault');
+      if (el && el.textContent.trim()) { var p2 = JSON.parse(el.textContent); if (p2 && Array.isArray(p2.articles)) return p2; }
+    } catch (e) {}
+    return { articles: [], questions: [] };
+  }
+
+  function getExamsData() {
+    try {
+      if (typeof window.__MR_GET_EXAMS === 'function') {
+        var e = window.__MR_GET_EXAMS();
+        if (Array.isArray(e) && e.length) return e;
+      }
+    } catch (e) {}
+    try {
+      var r = localStorage.getItem(EXAMS_KEY);
+      if (r) { var p = JSON.parse(r); if (p && Array.isArray(p.exams)) return p.exams; }
+    } catch (e) {}
+    try {
+      var el = document.getElementById('mr-embedded-exams');
+      if (el && el.textContent.trim()) { var p2 = JSON.parse(el.textContent); if (p2 && Array.isArray(p2.exams)) return p2.exams; }
+    } catch (e) {}
+    return [];
+  }
+
+  function getFulltextData() {
+    try {
+      if (typeof window.__MR_EXPORT_FULLTEXT === 'function') {
+        var ft = window.__MR_EXPORT_FULLTEXT();
+        if (ft && Array.isArray(ft.docs)) return ft.docs;
+      }
+    } catch (e) {}
+    try {
+      var el = document.getElementById('mr-embedded-fulltext');
+      if (el && el.textContent.trim()) {
+        var p = JSON.parse(el.textContent);
+        if (p && Array.isArray(p.docs)) return p.docs;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  /* ==================== TÜRKÇE KÖKLEYİCİ + DURAK KELİMELER + EŞ ANLAMLILAR ==================== */
+  var STOP_WORDS = {};
+  [
+    'bu','su','o','bir','ve','veya','ya','da','de','ile','icin','gibi','kadar','olan','olarak',
+    'nerede','geciyor','gecer','konu','konusu','konuda','nedir','ne','nasil','hangi','hangisi',
+    'hangileri','olabiliyordu','olabilir','olur','oluyor','oldu','olmus','mi','mu','midir','mudur',
+    'var','yok','bana','soyle','bul','getir','anlat','acikla','kac','kim','kime','kimin','sekilde',
+    'hakkinda','ilgili','dair','gore','uzere','ben','sen','biz','siz','onlar','ama','fakat','lakin',
+    'ise','diye','bunu','bunun','buna','bundan','sadece','yalnizca','tum','her','daha','cok','az',
+    'en','sonra','once','icinde','uzerinde','lazim','gerekir','gerekiyor','miydi','nelerdir','neler',
+    'yapilir','edilir','edilebilir','ediliyor','alabilir','alinir','verilir','ornek','olarak',
+    'bilgi','ver','lutfen','acaba','peki','sey','yani','bile','hemen','simdi','bize','sana',
+    'zaman','sahip','olduklari','oldugu'
+  ].forEach(function (w) { STOP_WORDS[w] = 1; });
+
+  var SUFFIXES = [
+    'larindan','lerinden','larina','lerine','larini','lerini','larin','lerin','larda','lerde',
+    'lardan','lerden','larca','lerce','lari','leri','lar','ler',
+    'sindan','sinden','sina','sine','sini','sinin','sinda','sinde',
+    'undan','unden','una','une','unu','unun','unda','unde',
+    'ndan','nden','nin','nun','dan','den','tan','ten','nda','nde',
+    'lik','luk','ligi','lugu','ci','cu','si','su','yi','yı','yu','ya','ye','da','de','ta','te',
+    'in','un','na','ne','ni','nu','i','u','a','e'
+  ];
+
+  function stemTr(w) {
+    var f = asciiFold(w);
+    if (f.length <= 4 || /^\d+$/.test(f) || f.indexOf('/') !== -1) return f;
+    for (var i = 0; i < SUFFIXES.length; i++) {
+      var suf = SUFFIXES[i];
+      if (f.length - suf.length >= 4 && f.slice(-suf.length) === suf) {
+        return f.slice(0, -suf.length);
+      }
+    }
+    return f;
+  }
+
+  var SYN_GROUPS = [
+    ['ipotek', 'rehin', 'rehni', 'rehnin', 'tasinmaz rehni', 'alacakli'],
+    ['yabanci', 'ecnebi', 'yabanci uyruklu', '2012/12'],
+    ['tuzel', 'sirket', 'ticaret sirketi', 'dernek', 'vakif'],
+    ['miras', 'intikal', 'veraset', 'tereke', 'muris', 'mirasci', 'elbirligi', 'istirak'],
+    ['vekalet', 'vekaletname', 'temsil', 'tevkil', 'azil', '2010/7'],
+    ['kat karsiligi', 'arsa payi karsiligi insaat', 'yuklenici', 'muteahhit'],
+    ['satis vaadi', 'vaat', 'vaadi'],
+    ['aile konutu', 'esin rizasi', 'malik olmayan es', '194', '2014/4'],
+    ['kamulastirma', 'istimlak', '2942', 'acele', 'el koyma', 'geri alma'],
+    ['kadastro', '3402', 'aski', 'tutanak', 'zilyetlik', 'komisyon'],
+    ['kat mulkiyeti', 'kat irtifaki', 'bagimsiz bolum', '634', 'yonetim plani', 'arsa payi', 'ortak yer', 'iskan', 'yapi kullanma'],
+    ['onalim', 'sufa', 'paydas', '733'],
+    ['ust hakki', 'insaat hakki', 'bagimsiz ve surekli', '826', '836'],
+    ['arabuluculuk', 'icra edilebilirlik', 'arabulucu', '6325', '2024/5'],
+    ['cins degisikligi', 'tashih', 'maks', 'yapi kullanma', '2021/2'],
+    ['ret', 'red', 'itiraz', 'bolge mudurlugu', '2013/1'],
+    ['haciz', 'icra', 'ihtiyati tedbir', 'takyidat', '2015/4'],
+    ['olunceye kadar bakma', 'bakim borclusu', 'bakim alacaklisi', '2022/3'],
+    ['duzeltme', 'tashih', 'hisse hatasi', 'kimlik hatasi', 'teknik hata', '2016/2', '2019/7', '2019/14', '2022/7'],
+    ['vatandaslik', 'ttb', '400000', 'degerleme', '2024/4'],
+    ['kefalet', 'kefil', 'muteselsil', '584', '598'],
+    ['tarim', 'tarla', '5403', 'ifraz', 'toprak koruma'],
+    ['vakif', 'mazbut', 'mulhak', '5737', '2008/9'],
+    ['dernek', '5253', 'mulki idare', 'bildirim', 'bildirmek', '2006/3'],
+    ['sirket', 'ticaret sicil', 'yetki belgesi', 'ttk', '6102', 'ayni sermaye', '2020/4', '2022/5'],
+    ['disiplin', 'uyarma', 'kinama', 'ayliktan kesme', 'kademe', '657'],
+    ['resmi senet', 'akit', 'yevmiye', 'parmak izi', 'muhur', 'tst'],
+    ['terkin', 'silinir', 'silinme', 'sildirebilir', 'kaldirilir', 'kaldirilma'],
+    ['serh', 'belirtme', 'kisitlama', 'takyidat'],
+    ['avukat', 'vekil', 'ornek', 'inceleme', '1136'],
+    ['boya', 'badana', 'dis cephe', 'insaat', 'onarim'],
+    ['cogunluk', 'nisap', 'oybirligi', 'beste dort', 'salt cogunluk', '4/5'],
+    ['yetki alani disi', 'farkli birim', '2019/16'],
+    ['doviz', 'dab', '2022/1', 'tcmb'],
+    ['lihkab', 'aplikasyon', 'yer gosterme', '2023/5'],
+    ['veli', 'vasi', 'vesayet', 'kayyim', 'yasal danisman', '2023/1']
+  ];
+
+  var SYN_MAP = {};
+  SYN_GROUPS.forEach(function (grp) {
+    var stems = [];
+    grp.forEach(function (phrase) {
+      var toks = asciiFold(phrase).match(/[a-z0-9]+(?:\/[a-z0-9]+)?/g) || [];
+      toks.forEach(function (t) {
+        if (t.length >= 2) {
+          var st = stemTr(t);
+          if (stems.indexOf(st) === -1) stems.push(st);
+        }
+      });
+    });
+    stems.forEach(function (st) {
+      if (!SYN_MAP[st]) SYN_MAP[st] = [];
+      stems.forEach(function (other) {
+        if (other !== st && SYN_MAP[st].indexOf(other) === -1) SYN_MAP[st].push(other);
+      });
+    });
+  });
+
+  function tokenize(text) {
+    var raw = asciiFold(text).match(/[a-z0-9]+(?:\/[a-z0-9]+)?/g) || [];
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      if (raw[i].length >= 2) out.push(stemTr(raw[i]));
+    }
+    return out;
+  }
+
+  /* ==================== BM25 YEREL İNDEKS ==================== */
+  var INDEX_CACHE = null;
+  var INDEX_SIG = '';
+
+  function ensureIndex() {
+    var ftDocs = getFulltextData();
+    var vault = getVaultData();
+    var exams = getExamsData();
+    var sig = ftDocs.length + '|' + (vault.articles ? vault.articles.length : 0) + '|' +
+              (vault.questions ? vault.questions.length : 0) + '|' + exams.length;
+    if (INDEX_CACHE && INDEX_SIG === sig) return INDEX_CACHE;
+
+    var items = [];
+    var df = Object.create(null);
+    var totalLen = 0;
+
+    function addItem(obj, titleStr, bodyStr) {
+      var titleToks = tokenize(titleStr);
+      var bodyToks = tokenize(bodyStr);
+      var tf = Object.create(null);
+      var titleSet = Object.create(null);
+      var i, t;
+      for (i = 0; i < bodyToks.length; i++) {
+        t = bodyToks[i];
+        tf[t] = (tf[t] || 0) + 1;
+      }
+      for (i = 0; i < titleToks.length; i++) {
+        t = titleToks[i];
+        titleSet[t] = 1;
+        tf[t] = (tf[t] || 0) + 2;
+      }
+      var keys = Object.keys(tf);
+      for (i = 0; i < keys.length; i++) {
+        df[keys[i]] = (df[keys[i]] || 0) + 1;
+      }
+      obj.tf = tf;
+      obj.titleSet = titleSet;
+      obj.len = bodyToks.length + 1;
+      obj.foldAll = asciiFold(titleStr + ' ' + bodyStr);
+      totalLen += obj.len;
+      items.push(obj);
+    }
+
+    ftDocs.forEach(function (doc) {
+      (doc.sections || []).forEach(function (sec, si) {
+        var txt = String(sec.text || '').trim();
+        if (!txt) return;
+        var title = (doc.title || '') + ' · ' + (sec.label || ('Bölüm ' + (si + 1))) + (sec.title ? ' — ' + sec.title : '');
+        addItem({
+          scope: 'ft',
+          docId: doc.id,
+          secIdx: si,
+          docTitle: doc.title || '',
+          secLabel: sec.label || '',
+          secTitle: sec.title || '',
+          secCount: (doc.sections || []).length,
+          cat: doc.cat || 'Mevzuat',
+          title: title,
+          text: txt,
+          keyNote: ''
+        }, title, txt);
+      });
+    });
+
+    (vault.articles || []).forEach(function (a) {
+      var title = (a.legislation || '') + ' — ' + (a.title || '');
+      var body = (a.text || '') + (a.keyNote ? '\n' + a.keyNote : '');
+      addItem({
+        scope: 'card',
+        artId: a.id,
+        code: a.code || '',
+        cat: a.category || 'Özet Kart',
+        legislation: a.legislation || '',
+        artTitle: a.title || '',
+        title: title,
+        text: a.text || '',
+        keyNote: a.keyNote || ''
+      }, title + ' ' + (a.code || ''), body);
+    });
+
+    var artMap = {};
+    (vault.articles || []).forEach(function (a) { artMap[a.id] = a; });
+    (vault.questions || []).forEach(function (q, qi) {
+      var refArt = artMap[q.articleId];
+      var leg = (refArt && refArt.legislation) || q.category || 'Soru Havuzu';
+      var title = leg + ' · Kayıtlı Soru #' + (qi + 1);
+      var optsStr = (q.options || []).join(' ');
+      var body = (q.question || '') + '\n' + optsStr + '\n' + (q.explanation || '');
+      addItem({
+        scope: 'q',
+        qObj: q,
+        refArt: refArt || null,
+        cat: q.category || 'Soru',
+        title: title,
+        text: q.question || '',
+        explanation: q.explanation || '',
+        keyNote: (refArt && refArt.keyNote) || ''
+      }, title, body);
+    });
+
+    exams.forEach(function (ex) {
+      (ex.questions || []).forEach(function (q, qi) {
+        var title = (ex.title || 'Deneme') + ' · Soru #' + (q.no || (qi + 1)) + (q.section ? ' (' + q.section + ')' : '');
+        var optsStr = (q.options || []).join(' ');
+        var body = (q.question || '') + '\n' + optsStr + '\n' + (q.explanation || '');
+        addItem({
+          scope: 'dm',
+          examId: ex.id,
+          examTitle: ex.title || 'Deneme',
+          qObj: q,
+          cat: q.section || 'Deneme',
+          title: title,
+          text: q.question || '',
+          explanation: q.explanation || '',
+          keyNote: ''
+        }, title + ' ' + (q.articleCode || ''), body);
+      });
+    });
+
+    INDEX_SIG = sig;
+    INDEX_CACHE = {
+      items: items,
+      df: df,
+      N: items.length,
+      avgdl: totalLen / Math.max(1, items.length),
+      counts: {
+        ftDocs: ftDocs.length,
+        cards: (vault.articles || []).length,
+        qs: (vault.questions || []).length,
+        exams: exams.length
+      }
+    };
+    return INDEX_CACHE;
+  }
+
+  function analyzeQuery(query) {
+    var fold = asciiFold(query).trim();
+    var rawToks = fold.match(/[a-z0-9]+(?:\/[a-z0-9]+)?/g) || [];
+    var core = [];
+    var coreDisplay = [];
+    var seen = {};
+    for (var i = 0; i < rawToks.length; i++) {
+      var rw = rawToks[i];
+      if (rw.length < 2) continue;
+      if (STOP_WORDS[rw]) continue;
+      var st = stemTr(rw);
+      if (!seen[st]) {
+        seen[st] = 1;
+        core.push(st);
+        coreDisplay.push(rw);
+      }
+    }
+    if (!core.length) {
+      for (var j = 0; j < rawToks.length; j++) {
+        var rw2 = rawToks[j];
+        if (rw2.length < 2) continue;
+        var st2 = stemTr(rw2);
+        if (!seen[st2]) { seen[st2] = 1; core.push(st2); coreDisplay.push(rw2); }
+      }
+    }
+    var expanded = [];
+    var expSet = {};
+    core.forEach(function (st) {
+      expSet[st] = 1;
+      (SYN_MAP[st] || []).forEach(function (sy) {
+        if (!expSet[sy]) { expSet[sy] = 1; expanded.push(sy); }
+      });
+    });
+    return {
+      raw: String(query || '').trim(),
+      fold: fold,
+      core: core,
+      coreDisplay: coreDisplay,
+      expanded: expanded,
+      isNaturalQuestion: rawToks.length >= 3 || /\?/.test(query)
+    };
+  }
+
+  function smartSearch(query, opts) {
+    opts = opts || {};
+    var idx = ensureIndex();
+    var qa = analyzeQuery(query);
+    if (!qa.core.length) return { qa: qa, results: [], byScope: { ft: 0, card: 0, q: 0, dm: 0 } };
+
+    var N = idx.N, avgdl = idx.avgdl, df = idx.df;
+    var k1 = 1.4, b = 0.65;
+    var scored = [];
+    var exactRx = qa.fold.length >= 2 ? qa.fold : '';
+
+    for (var i = 0; i < idx.items.length; i++) {
+      var item = idx.items[i];
+      if (opts.scope && opts.scope !== 'all' && item.scope !== opts.scope) continue;
+      var score = 0;
+      var matchedCore = 0;
+      var exactHit = exactRx && item.foldAll.indexOf(exactRx) !== -1;
+
+      for (var c = 0; c < qa.core.length; c++) {
+        var ct = qa.core[c];
+        var tf = item.tf[ct] || 0;
+        if (tf > 0) {
+          matchedCore += 1;
+          var dfv = df[ct] || 1;
+          var idf = Math.log((N - dfv + 0.5) / (dfv + 0.5) + 1);
+          score += idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * item.len / avgdl));
+          if (item.titleSet[ct]) score += idf * 1.25;
+        } else {
+          var syns = SYN_MAP[ct] || [];
+          var bestSyn = 0;
+          for (var sIdx = 0; sIdx < syns.length; sIdx++) {
+            var sy = syns[sIdx];
+            var stf = item.tf[sy] || 0;
+            if (stf > 0) {
+              var sdf = df[sy] || 1;
+              var sidf = Math.log((N - sdf + 0.5) / (sdf + 0.5) + 1);
+              var sv = 0.58 * sidf * (stf * (k1 + 1)) / (stf + k1 * (1 - b + b * item.len / avgdl));
+              if (sv > bestSyn) bestSyn = sv;
+            }
+          }
+          if (bestSyn > 0) {
+            matchedCore += 0.72;
+            score += bestSyn;
+          }
+        }
+      }
+
+      if (score <= 0 && !exactHit) continue;
+      var cov = matchedCore / Math.max(1, qa.core.length);
+      score = score * (0.38 + 1.45 * cov);
+      if (exactHit) score += 12.0;
+      if (item.scope === 'card') score *= 1.1;
+
+      scored.push({ score: score, exact: !!exactHit, cov: cov, item: item });
+    }
+
+    scored.sort(function (a, b2) { return b2.score - a.score; });
+
+    var byScope = { ft: 0, card: 0, q: 0, dm: 0 };
+    scored.forEach(function (r) { byScope[r.item.scope]++; });
+
+    var maxScore = scored.length ? scored[0].score : 1;
+    scored.forEach(function (r) {
+      r.pct = Math.max(15, Math.min(99, Math.round((r.score / maxScore) * 99)));
+    });
+
+    return {
+      qa: qa,
+      results: scored.slice(0, opts.limit || 80),
+      total: scored.length,
+      byScope: byScope
+    };
+  }
+
+  function buildStemSet(qa) {
+    var stems = {};
+    if (!qa) return stems;
+    (qa.core || []).forEach(function (st) { stems[st] = 1; });
+    (qa.expanded || []).forEach(function (sy) { stems[sy] = 1; });
+    return stems;
+  }
+
+  function highlightSmartHtml(rawText, qa) {
+    var safe = escHtml(rawText || '');
+    if (!qa || !qa.core.length) return safe;
+    var stems = buildStemSet(qa);
+    return safe.replace(/[A-Za-zÇĞİÖŞÜçğıöşü0-9]+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü0-9]+)?/g, function (word) {
+      if (word.length < 2) return word;
+      var st = stemTr(word);
+      if (stems[st]) return '<mark class="v70-hit">' + word + '</mark>';
+      return word;
+    });
+  }
+
+  function scoreBlock(blockText, qa) {
+    var sf = asciiFold(blockText);
+    var sToks = tokenize(blockText);
+    var sc = 0;
+    var wantSure = /sure|yil|ay|gun|saat|hafta|kac|oran|yuzde|hektar|nisap|cogunluk|sinir|zaman/.test(qa.fold);
+    if (qa.fold.length >= 3 && sf.indexOf(qa.fold) !== -1) sc += 12;
+    var distinctHits = 0;
+    qa.core.forEach(function (ct) {
+      if (sToks.indexOf(ct) !== -1) { sc += 3.5; distinctHits++; }
+      else {
+        var syns = SYN_MAP[ct] || [];
+        for (var i = 0; i < syns.length; i++) {
+          if (sToks.indexOf(syns[i]) !== -1) { sc += 1.6; distinctHits += 0.6; break; }
+        }
+      }
+    });
+    if (distinctHits >= 2) sc += distinctHits * 2.2;
+    if (wantSure && /(?:\d+\s*(?:gun|ay|yil|saat|hafta|hektar|%|donum)|bir\s+ay|iki\s+ay|uc\s+ay|alti\s+ay|bes\s+yil|on\s+yil|otuz\s+gun|on\s+bes\s+gun|yuzde|beste\s+dort|oybirligi|salt\s+cogunluk)/.test(sf)) {
+      sc += 3.2;
+    }
+    return sc;
+  }
+
+  /* Geniş bağlamlı (üst + eşleşen + alt cümle/paragraf) özet çıkarıcı */
+  function extractBestSnippet(rawText, qa, maxChars) {
+    maxChars = maxChars || 960;
+    var clean = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!clean) return '';
+    if (clean.length <= maxChars) return clean;
+
+    /* Anlamlı paragraf/satır bloklarına böl */
+    var paras = clean.split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var units = [];
+    if (paras.length >= 3) {
+      units = paras;
+    } else {
+      /* Tek blok veya tek satır kırılımlı genelge ise cümle/satır bazlı böl */
+      units = clean.replace(/([.!?])\s+/g, '$1\n').split(/\n+/).map(function (p) { return p.trim(); }).filter(function (p) { return p.length >= 8; });
+    }
+    if (!units.length) return clean.slice(0, maxChars);
+
+    var bestIdx = 0, bestSc = -1;
+    for (var i = 0; i < units.length; i++) {
+      var sc = scoreBlock(units[i], qa);
+      if (sc > bestSc) { bestSc = sc; bestIdx = i; }
+    }
+
+    /* En iyi bloğun üstünden ve altından bağlam ekle */
+    var start = Math.max(0, bestIdx - 1);
+    var end = Math.min(units.length - 1, bestIdx + 2);
+    var out = units.slice(start, end + 1).join('\n\n');
+
+    /* Hâlâ kısaysa biraz daha genişlet */
+    while (out.length < 480 && (start > 0 || end < units.length - 1)) {
+      if (end < units.length - 1) end++;
+      else if (start > 0) start--;
+      out = units.slice(start, end + 1).join('\n\n');
+    }
+
+    if (out.length > maxChars) {
+      /* En iyi eşleşen bloğu kaybetmeden kırp */
+      var focus = units[bestIdx];
+      var prev = bestIdx > 0 ? units[bestIdx - 1] : '';
+      var next = bestIdx + 1 < units.length ? units[bestIdx + 1] : '';
+      if (focus.length >= maxChars) {
+        out = focus.slice(0, maxChars - 1) + '…';
+      } else {
+        var rem = maxChars - focus.length - 8;
+        var pPart = prev ? (prev.length > rem * 0.45 ? '…' + prev.slice(-Math.floor(rem * 0.45)) : prev) : '';
+        var nBudget = Math.max(80, rem - pPart.length);
+        var nPart = next ? (next.length > nBudget ? next.slice(0, nBudget) + '…' : next) : '';
+        out = [pPart, focus, nPart].filter(Boolean).join('\n\n');
+      }
+    }
+    return (start > 0 ? '… ' : '') + out + (end < units.length - 1 ? ' …' : '');
+  }
+
+  /* ==================== ARŞİVCİDE REFERANS VURGULAMA & SABİT DÖNÜŞ ÇUBUĞU ==================== */
+  var returnBarState = {
+    source: 'chat', /* 'chat' | 'search' */
+    hits: [],
+    curIdx: 0
+  };
+
+  function clearArsivHighlights() {
+    document.querySelectorAll('mark.v70-arsiv-hit').forEach(function (mk) {
+      var parent = mk.parentNode;
+      if (parent) {
+        parent.replaceChild(document.createTextNode(mk.textContent), mk);
+        parent.normalize();
+      }
+    });
+    returnBarState.hits = [];
+    returnBarState.curIdx = 0;
+  }
+
+  function hideReturnBar() {
+    var bar = document.getElementById('v70-return-bar');
+    if (bar) bar.classList.remove('show');
+    clearArsivHighlights();
+  }
+
+  function highlightDomTextNodes(rootEl, qa) {
+    if (!rootEl || !qa || !qa.core.length) return [];
+    var stems = buildStemSet(qa);
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+    var textNodes = [];
+    var n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || n.nodeValue.trim().length < 2) continue;
+      var pTag = n.parentElement ? n.parentElement.tagName : '';
+      if (pTag === 'SCRIPT' || pTag === 'STYLE' || pTag === 'BUTTON' || pTag === 'INPUT' || pTag === 'TEXTAREA') continue;
+      if (n.parentElement && n.parentElement.classList.contains('v70-arsiv-hit')) continue;
+      textNodes.push(n);
+    }
+
+    var rx = /[A-Za-zÇĞİÖŞÜçğıöşü0-9]+(?:\/[A-Za-zÇĞİÖŞÜçğıöşü0-9]+)?/g;
+    textNodes.forEach(function (tn) {
+      var txt = tn.nodeValue;
+      rx.lastIndex = 0;
+      var m, last = 0, frag = null;
+      while ((m = rx.exec(txt)) !== null) {
+        var w = m[0];
+        if (w.length < 2) continue;
+        if (!stems[stemTr(w)]) continue;
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var mk = document.createElement('mark');
+        mk.className = 'v70-hit v70-arsiv-hit';
+        mk.textContent = w;
+        frag.appendChild(mk);
+        last = m.index + w.length;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+      }
+    });
+
+    return Array.prototype.slice.call(rootEl.querySelectorAll('mark.v70-arsiv-hit'));
+  }
+
+  function focusArsivHit(idx) {
+    var hits = returnBarState.hits;
+    if (!hits.length) return;
+    hits.forEach(function (h) { h.classList.remove('v70-hit-cur'); });
+    returnBarState.curIdx = ((idx % hits.length) + hits.length) % hits.length;
+    var target = hits[returnBarState.curIdx];
+    if (target) {
+      target.classList.add('v70-hit-cur');
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { target.scrollIntoView(); }
+    }
+    var cntEl = document.getElementById('v70-rb-cnt');
+    if (cntEl) cntEl.textContent = 'Eşleşme ' + (returnBarState.curIdx + 1) + ' / ' + hits.length;
+  }
+
+  function showReturnBar(sourceKind, docTitle, hits) {
+    returnBarState.source = sourceKind || 'chat';
+    returnBarState.hits = hits || [];
+    returnBarState.curIdx = 0;
+
+    var bar = document.getElementById('v70-return-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v70-return-bar';
+      document.body.appendChild(bar);
+    }
+
+    var backLabel = sourceKind === 'search' ? '← Kavram Aramaya Dön' : '← Sohbet Robotuna Dön';
+    bar.innerHTML =
+      '<button type="button" class="btn btn-xs btn-solid-cyan" id="v70-rb-back">' + backLabel + '</button>' +
+      '<span style="font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escHtml(docTitle) + '">' + escHtml(docTitle) + '</span>' +
+      (hits.length
+        ? '<span class="badge badge-amber" id="v70-rb-cnt">Eşleşme 1 / ' + hits.length + '</span>' +
+          '<button type="button" class="btn btn-xs" id="v70-rb-prev" title="Önceki eşleşme">▲</button>' +
+          '<button type="button" class="btn btn-xs" id="v70-rb-next" title="Sonraki eşleşme">▼</button>'
+        : '') +
+      '<button type="button" class="btn btn-xs" id="v70-rb-close" title="Çubuğu Kapat">✕</button>';
+
+    bar.classList.add('show');
+
+    document.getElementById('v70-rb-back').onclick = function () {
+      var src = returnBarState.source;
+      hideReturnBar();
+      if (src === 'search') {
+        openSmartConceptSearch();
+      } else {
+        var cs = document.getElementById('card-sohbet');
+        if (cs) cs.click();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      }
+    };
+    document.getElementById('v70-rb-close').onclick = hideReturnBar;
+    var pBtn = document.getElementById('v70-rb-prev');
+    var nBtn = document.getElementById('v70-rb-next');
+    if (pBtn) pBtn.onclick = function () { focusArsivHit(returnBarState.curIdx - 1); };
+    if (nBtn) nBtn.onclick = function () { focusArsivHit(returnBarState.curIdx + 1); };
+  }
+
+  /* En yoğun eşleşmenin olduğu bloğu (Arşivci veya Okuyucu içinde) bul */
+  function findBestHitIndex(hits, qa) {
+    if (!hits || !hits.length) return 0;
+    var bestI = 0, bestSc = -1;
+    for (var i = 0; i < hits.length; i++) {
+      var p = hits[i].parentElement;
+      var txt = p ? (p.textContent || '') : '';
+      var sc = scoreBlock(txt, qa);
+      if (sc > bestSc) { bestSc = sc; bestI = i; }
+    }
+    return bestI;
+  }
+
+  function jumpToFulltextInArsivci(docId, secLabel, qa, sourceKind, docTitle) {
+    var mb = document.getElementById('modal-backdrop');
+    if (mb) mb.classList.remove('open');
+    syncGlobalOverlayLock();
+    clearArsivHighlights();
+
+    window.__MR_FORCE_SPLIT_ARSIV = Date.now() + 1400;
+    var ca = document.getElementById('card-arsivci');
+    if (ca) ca.click();
+
+    setTimeout(function () {
+      var ftTab = document.querySelector('#workspace [data-arsiv-tab="fulltext"]');
+      if (ftTab && !ftTab.classList.contains('active')) ftTab.click();
+      setTimeout(function () {
+        var docBtn = document.querySelector('#workspace [data-ft-doc="' + docId + '"]');
+        if (docBtn) docBtn.click();
+
+        var afterDocReady = function () {
+          setTimeout(function () {
+            var bodies = document.querySelectorAll('#workspace .ft-sec-body');
+            var allHits = [];
+            if (qa && qa.core && qa.core.length && bodies.length) {
+              bodies.forEach(function (bd) {
+                var h = highlightDomTextNodes(bd, qa);
+                if (h.length) allHits = allHits.concat(h);
+              });
+            }
+            showReturnBar(sourceKind || 'chat', docTitle || 'Mevzuat', allHits);
+            if (allHits.length) {
+              var bestIdx = findBestHitIndex(allHits, qa);
+              focusArsivHit(bestIdx);
+            }
+          }, 160);
+        };
+
+        if (secLabel && !/^tam\s+metin$/i.test(String(secLabel).trim())) {
+          setTimeout(function () {
+            var jIn = document.getElementById('ft-jump-input');
+            var jBtn = document.getElementById('ft-jump-btn');
+            if (jIn && jBtn) {
+              var numOnly = String(secLabel).replace(/^Madde\s+/i, '').trim();
+              jIn.value = numOnly;
+              jIn.dispatchEvent(new Event('input', { bubbles: true }));
+              jBtn.click();
+            }
+            afterDocReady();
+          }, 140);
+        } else {
+          afterDocReady();
+        }
+      }, 130);
+    }, 110);
+  }
+
+  /* ==================== TAM METİN / SORU OKUYUCU MODALI (OTOMATİK EŞLEŞMEYE KAYDIRMA) ==================== */
+  function buildAnchoredReaderHtml(rawText, qa) {
+    var clean = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!clean || !qa || !qa.core.length) return highlightSmartHtml(clean, qa);
+
+    var paras = clean.split(/\n{2,}/);
+    var useDouble = paras.length >= 3;
+    var blocks = useDouble ? paras : clean.split(/\n/);
+
+    var bestIdx = -1, bestSc = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      var sc = scoreBlock(blocks[i], qa);
+      if (sc > bestSc) { bestSc = sc; bestIdx = i; }
+    }
+
+    var sep = useDouble ? '\n\n' : '\n';
+    return blocks.map(function (blk, idx) {
+      var h = highlightSmartHtml(blk, qa);
+      if (idx === bestIdx && bestSc > 0) {
+        return '<span id="v70-best-anchor" class="v70-best-match-block">' + h + '</span>';
+      }
+      return h;
+    }).join(sep);
+  }
+
+  function openItemReaderModal(item, qa, onBack, sourceKind) {
+    var mb = document.getElementById('modal-backdrop');
+    var mbox = document.getElementById('modal-box');
+    if (!mb || !mbox) return;
+
+    if (item.scope === 'q' || item.scope === 'dm') {
+      var q = item.qObj;
+      var letters = ['A', 'B', 'C', 'D', 'E'];
+      var solved = false;
+      mbox.innerHTML =
+        '<div class="modal-header">' +
+          '<h3>' + (item.scope === 'dm' ? '🎓 Deneme Sorusu İnceleme' : '🎯 Kayıtlı Soru İnceleme') + '</h3>' +
+          '<div class="flex-row" style="gap:6px;">' +
+            (onBack ? '<button type="button" class="btn btn-xs btn-cyan" id="v70-rd-back">← Geri Dön</button>' : '') +
+            '<button type="button" class="btn btn-xs" id="v70-rd-x">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="article-badges mb-2">' +
+          '<span class="badge ' + (item.scope === 'dm' ? 'concept-badge-dm' : 'concept-badge-q') + '">' + escHtml(item.cat) + '</span>' +
+          '<span class="badge badge-mono">' + escHtml(item.title) + '</span>' +
+        '</div>' +
+        '<div class="quiz-q-text" style="margin-top:8px;">' + highlightSmartHtml(q.question || '', qa) + '</div>' +
+        '<div id="v70-rd-opts">' +
+          (q.options || []).map(function (opt, oi) {
+            return '<div class="q-inspect-opt" data-v70-opt="' + oi + '"><strong>' + (letters[oi] || (oi + 1)) + ')</strong> ' + escHtml(opt) + '</div>';
+          }).join('') +
+        '</div>' +
+        '<div id="v70-rd-exp" class="v70-inline-q-exp">' +
+          '<strong style="color:var(--emerald);">✓ Doğru Cevap: ' + (letters[q.correctIndex] || '') + '</strong>' +
+          (q.explanation ? '<div class="mt-2">' + highlightSmartHtml(q.explanation, qa) + '</div>' : '') +
+          (item.keyNote ? '<div class="v70-puf-note mt-2"><strong>⚡ Püf Noktası:</strong> ' + escHtml(item.keyNote) + '</div>' : '') +
+        '</div>' +
+        '<div class="modal-footer">' +
+          '<button type="button" class="btn btn-sm btn-emerald" id="v70-rd-reveal">👁 Cevabı Göster</button>' +
+          '<button type="button" class="btn btn-sm btn-cyan" id="v70-rd-close">Kapat</button>' +
+        '</div>';
+
+      function revealAns(chosenIdx) {
+        if (solved) return;
+        solved = true;
+        mbox.querySelectorAll('[data-v70-opt]').forEach(function (el) {
+          var oi = Number(el.dataset.v70Opt);
+          if (oi === q.correctIndex) el.classList.add('opt-correct');
+          else if (chosenIdx !== null && oi === chosenIdx) el.classList.add('opt-wrong');
+        });
+        var expEl = document.getElementById('v70-rd-exp');
+        if (expEl) expEl.classList.add('show');
+      }
+
+      mbox.querySelectorAll('[data-v70-opt]').forEach(function (el) {
+        el.onclick = function () { revealAns(Number(el.dataset.v70Opt)); };
+      });
+      var revBtn = document.getElementById('v70-rd-reveal');
+      if (revBtn) revBtn.onclick = function () { revealAns(null); };
+    } else {
+      var bodyHtml = buildAnchoredReaderHtml(item.text || '', qa);
+      mbox.innerHTML =
+        '<div class="modal-header">' +
+          '<h3>' + (item.scope === 'ft' ? '📚 Tam Metin Mevzuat' : '🗂 Özet Kart & Sınav Tuzağı') + '</h3>' +
+          '<div class="flex-row" style="gap:6px;">' +
+            (onBack ? '<button type="button" class="btn btn-xs btn-cyan" id="v70-rd-back">← Geri Dön</button>' : '') +
+            '<button type="button" class="btn btn-xs" id="v70-rd-x">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="article-badges mb-2">' +
+          '<span class="badge ' + (item.scope === 'ft' ? 'concept-badge-ft' : 'concept-badge-card') + '">' + escHtml(item.cat) + '</span>' +
+          (item.code ? '<span class="badge badge-mono">' + escHtml(item.code) + '</span>' : '') +
+          (item.scope === 'ft' && item.secCount === 1 ? '<span class="badge badge-mono">Tek Parça Genelge / Duyuru</span>' : '') +
+        '</div>' +
+        '<div style="font-weight:800;font-size:1rem;color:var(--cyan);margin-bottom:8px;">' + escHtml(item.title) + '</div>' +
+        '<div class="v70-reader-nav" id="v70-rd-nav" style="display:none;">' +
+          '<span id="v70-rd-cnt" style="font-weight:700;">🎯 Eşleşme</span>' +
+          '<div class="flex-row" style="gap:5px;">' +
+            '<button type="button" class="btn btn-xs" id="v70-rd-prev">▲ Önceki</button>' +
+            '<button type="button" class="btn btn-xs" id="v70-rd-next">▼ Sonraki</button>' +
+            '<button type="button" class="btn btn-xs btn-cyan" id="v70-rd-best">★ En İyi Yer</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v70-reader-body" id="v70-rd-body">' + bodyHtml + '</div>' +
+        (item.keyNote ? '<div class="v70-puf-note mt-2"><strong>⚡ Sınav Tuzağı / Püf Noktası:</strong> ' + highlightSmartHtml(item.keyNote, qa) + '</div>' : '') +
+        '<div class="modal-footer">' +
+          (item.scope === 'ft' ? '<button type="button" class="btn btn-sm btn-emerald" id="v70-rd-jump">↗ Arşivcide Aç</button>' : '') +
+          '<button type="button" class="btn btn-sm btn-cyan" id="v70-rd-close">Kapat</button>' +
+        '</div>';
+
+      var jb = document.getElementById('v70-rd-jump');
+      if (jb) jb.onclick = function () { jumpToFulltextInArsivci(item.docId, item.secLabel, qa, sourceKind || 'chat', item.docTitle || item.title); };
+
+      /* Açılır açılmaz en iyi eşleşen paragrafa otomatik kaydır + gezinti butonlarını bağla */
+      setTimeout(function () {
+        var rBody = document.getElementById('v70-rd-body');
+        if (!rBody) return;
+        var hits = Array.prototype.slice.call(rBody.querySelectorAll('mark.v70-hit'));
+        var anchor = document.getElementById('v70-best-anchor');
+        var curH = 0;
+
+        function scrollToElInsideBox(box, el) {
+          if (!box || !el) return;
+          var bRect = box.getBoundingClientRect();
+          var eRect = el.getBoundingClientRect();
+          var targetTop = box.scrollTop + (eRect.top - bRect.top) - Math.max(24, box.clientHeight * 0.28);
+          box.scrollTop = Math.max(0, targetTop);
+        }
+
+        function focusReaderHit(idx) {
+          if (!hits.length) return;
+          hits.forEach(function (h) { h.classList.remove('v70-hit-cur'); });
+          curH = ((idx % hits.length) + hits.length) % hits.length;
+          hits[curH].classList.add('v70-hit-cur');
+          scrollToElInsideBox(rBody, hits[curH]);
+          var cEl = document.getElementById('v70-rd-cnt');
+          if (cEl) cEl.textContent = '🎯 Eşleşme ' + (curH + 1) + ' / ' + hits.length;
+        }
+
+        if (hits.length) {
+          var nav = document.getElementById('v70-rd-nav');
+          if (nav) nav.style.display = 'flex';
+          document.getElementById('v70-rd-prev').onclick = function () { focusReaderHit(curH - 1); };
+          document.getElementById('v70-rd-next').onclick = function () { focusReaderHit(curH + 1); };
+          document.getElementById('v70-rd-best').onclick = function () {
+            if (anchor) {
+              var firstInA = anchor.querySelector('mark.v70-hit');
+              var fi = firstInA ? hits.indexOf(firstInA) : -1;
+              if (fi !== -1) focusReaderHit(fi);
+              scrollToElInsideBox(rBody, anchor);
+            } else {
+              focusReaderHit(0);
+            }
+          };
+          /* İlk açılışta doğrudan en iyi paragrafa kaydır */
+          if (anchor) {
+            var fa = anchor.querySelector('mark.v70-hit');
+            var fai = fa ? hits.indexOf(fa) : 0;
+            if (fai >= 0) {
+              curH = fai;
+              hits[curH].classList.add('v70-hit-cur');
+              var cEl2 = document.getElementById('v70-rd-cnt');
+              if (cEl2) cEl2.textContent = '🎯 Eşleşme ' + (curH + 1) + ' / ' + hits.length;
+            }
+            scrollToElInsideBox(rBody, anchor);
+          } else {
+            focusReaderHit(0);
+          }
+        }
+      }, 45);
+    }
+
+    var closeAll = function () {
+      mb.classList.remove('open');
+      syncGlobalOverlayLock();
+    };
+    var xBtn = document.getElementById('v70-rd-x'); if (xBtn) xBtn.onclick = closeAll;
+    var cBtn = document.getElementById('v70-rd-close'); if (cBtn) cBtn.onclick = closeAll;
+    var bBtn = document.getElementById('v70-rd-back'); if (bBtn && onBack) bBtn.onclick = onBack;
+    mb.classList.add('open');
+    syncGlobalOverlayLock();
+  }
+
+  /* ==================== 1) AKILLI KAVRAM & SORU ARAMA (CTRL+K) ==================== */
+  var searchState = {
+    query: '',
+    scope: 'all'
+  };
+
+  function openSmartConceptSearch(prefillQuery) {
+    var mb = document.getElementById('modal-backdrop');
+    var mbox = document.getElementById('modal-box');
+    if (!mb || !mbox) return;
+    if (typeof prefillQuery === 'string' && prefillQuery.trim()) {
+      searchState.query = prefillQuery.trim();
+      searchState.scope = 'all';
+    }
+
+    var idxInfo = ensureIndex().counts;
+
+    function renderModal() {
+      var qStr = searchState.query;
+      var res = qStr.trim().length >= 2 ? smartSearch(qStr, { limit: 70 }) : null;
+      var filtered = res ? res.results.filter(function (r) { return searchState.scope === 'all' || r.item.scope === searchState.scope; }) : [];
+
+      var scopeBtns = [
+        { k: 'all', lbl: 'Tümü', cnt: res ? res.total : (idxInfo.ftDocs + idxInfo.cards) },
+        { k: 'ft', lbl: '📚 Tam Metin', cnt: res ? res.byScope.ft : idxInfo.ftDocs },
+        { k: 'card', lbl: '🗂 Özet Kartlar', cnt: res ? res.byScope.card : idxInfo.cards },
+        { k: 'q', lbl: '🎯 Sorular', cnt: res ? res.byScope.q : idxInfo.qs },
+        { k: 'dm', lbl: '🎓 Denemeler', cnt: res ? res.byScope.dm : (idxInfo.exams + ' Deneme') }
+      ];
+
+      var examples = [
+        'yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?',
+        'derneklerin sahip oldukları taşınmaz mallarını ne zaman bildirirler?',
+        'satış vaadi şerhi kaç yıl sonra silinir?',
+        'aile konutu şerhi terkini',
+        'kat mülkiyeti dış cephe boyası çoğunluk',
+        'arabuluculuk icra edilebilirlik şerhi'
+      ];
+
+      var bodyHtml = '';
+      if (!res) {
+        bodyHtml =
+          '<div class="text-muted mb-2" style="font-size:0.83rem;">' +
+            '💡 <strong>Akıllı Türkçe Arama Aktif:</strong> İster tek kavram (<code>şerh terkin</code>), ister doğal soru cümlesi (<code>yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?</code>) yazın. Ek soyma ve eş anlamlı taraması çevrim dışı çalışır.' +
+          '</div>' +
+          '<div class="v70-suggest-wrap mb-3">' +
+            examples.map(function (ex) {
+              return '<button type="button" class="v70-chip-btn" data-v70-ex="' + escHtml(ex) + '">🔍 ' + escHtml(ex) + '</button>';
+            }).join('') +
+          '</div>';
+      } else {
+        bodyHtml +=
+          '<div class="v70-token-bar">' +
+            '<span>🧠 Algılanan kavramlar:</span>' +
+            res.qa.coreDisplay.map(function (w) { return '<span class="v70-token-pill">' + escHtml(w) + '</span>'; }).join('') +
+            (res.qa.expanded.length ? '<span class="text-muted" style="font-size:0.73rem;">(+ ' + res.qa.expanded.slice(0, 6).join(', ') + ' eş anlamlıları tarandı)</span>' : '') +
+          '</div>';
+
+        if (!filtered.length) {
+          bodyHtml += '<div class="empty-state"><h3>Sonuç bulunamadı</h3><p>Farklı kelimelerle veya daha kısa anahtar sözcüklerle tekrar deneyin.</p></div>';
+        } else {
+          bodyHtml += '<div style="max-height:52vh;overflow-y:auto;padding-right:4px;overscroll-behavior:contain;">' +
+            filtered.slice(0, 40).map(function (r, ri) {
+              var it = r.item;
+              var badgeCls = it.scope === 'ft' ? 'concept-badge-ft' : (it.scope === 'card' ? 'concept-badge-card' : (it.scope === 'q' ? 'concept-badge-q' : 'concept-badge-dm'));
+              var badgeLbl = it.scope === 'ft' ? '📚 TAM METİN' : (it.scope === 'card' ? '🗂 ÖZET KART' : (it.scope === 'q' ? '🎯 SORU' : '🎓 DENEME'));
+              var snip = extractBestSnippet(it.text + (it.explanation ? '\n\n' + it.explanation : ''), res.qa, 520);
+              return '<div class="concept-result-card">' +
+                '<div class="flex-between mb-2" style="gap:6px;">' +
+                  '<div class="flex-row" style="gap:6px;">' +
+                    '<span class="badge ' + badgeCls + '">' + badgeLbl + '</span>' +
+                    '<span class="badge badge-mono">' + (r.exact ? '★ Birebir Eşleşme' : '%' + r.pct + ' Alaka') + '</span>' +
+                  '</div>' +
+                  '<div class="flex-row" style="gap:6px;">' +
+                    '<button type="button" class="btn btn-xs btn-cyan" data-v70-open="' + ri + '">' + (it.scope === 'q' || it.scope === 'dm' ? '🔍 Soruyu İncele' : '📖 Tam Metni Gör') + '</button>' +
+                    (it.scope === 'ft' ? '<button type="button" class="btn btn-xs btn-emerald" data-v70-jump="' + ri + '">↗ Arşivcide Aç</button>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="concept-title" style="font-weight:800;font-size:0.9rem;margin-bottom:5px;color:var(--cyan);">' + escHtml(it.title) + '</div>' +
+                '<div class="concept-snippet" style="font-size:0.84rem;line-height:1.62;white-space:pre-wrap;">' + highlightSmartHtml(snip, res.qa) + '</div>' +
+                (it.keyNote ? '<div class="v70-puf-note" style="margin-top:6px;padding:6px 10px;font-size:0.79rem;"><strong>⚡ Püf Noktası:</strong> ' + highlightSmartHtml(it.keyNote, res.qa) + '</div>' : '') +
+              '</div>';
+            }).join('') +
+          '</div>';
+        }
+      }
+
+      mbox.innerHTML =
+        '<div class="modal-header">' +
+          '<h3>🔍 Akıllı Kavram &amp; Soru Arama (Çevrim Dışı)</h3>' +
+          '<button type="button" class="btn btn-xs" id="v70-cs-close">✕</button>' +
+        '</div>' +
+        '<div class="concept-input-wrap mb-2">' +
+          '<input type="text" class="input" id="v70-cs-input" style="width:100%;padding-right:68px;font-size:0.95rem;" placeholder="Kavram veya doğal soru yazın (örn: yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?)" value="' + escHtml(qStr) + '">' +
+          (qStr ? '<button type="button" class="concept-clear-btn" id="v70-cs-clear">Temizle</button>' : '') +
+        '</div>' +
+        '<div class="concept-scope-bar">' +
+          scopeBtns.map(function (sb) {
+            return '<button type="button" class="concept-scope-btn ' + (searchState.scope === sb.k ? 'active' : '') + '" data-v70-sc="' + sb.k + '">' +
+              sb.lbl + ' <span class="cnt">' + sb.cnt + '</span></button>';
+          }).join('') +
+        '</div>' +
+        bodyHtml;
+
+      mb.classList.add('open');
+      syncGlobalOverlayLock();
+
+      var closeFn = function () {
+        mb.classList.remove('open');
+        syncGlobalOverlayLock();
+      };
+      document.getElementById('v70-cs-close').onclick = closeFn;
+
+      var inp = document.getElementById('v70-cs-input');
+      var timer = null;
+      if (inp) {
+        inp.focus();
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+        inp.oninput = function () {
+          searchState.query = inp.value;
+          clearTimeout(timer);
+          timer = setTimeout(renderModal, 180);
+        };
+        inp.onkeydown = function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); clearTimeout(timer); searchState.query = inp.value; renderModal(); }
+        };
+      }
+      var clr = document.getElementById('v70-cs-clear');
+      if (clr) clr.onclick = function () { searchState.query = ''; searchState.scope = 'all'; renderModal(); };
+
+      mbox.querySelectorAll('[data-v70-sc]').forEach(function (b) {
+        b.onclick = function () { searchState.scope = b.dataset.v70Sc; renderModal(); };
+      });
+      mbox.querySelectorAll('[data-v70-ex]').forEach(function (b) {
+        b.onclick = function () { searchState.query = b.dataset.v70Ex; searchState.scope = 'all'; renderModal(); };
+      });
+      mbox.querySelectorAll('[data-v70-open]').forEach(function (b) {
+        b.onclick = function () {
+          var rec = filtered[Number(b.dataset.v70Open)];
+          if (rec) openItemReaderModal(rec.item, res.qa, renderModal, 'search');
+        };
+      });
+      mbox.querySelectorAll('[data-v70-jump]').forEach(function (b) {
+        b.onclick = function () {
+          var rec = filtered[Number(b.dataset.v70Jump)];
+          if (rec && rec.item.scope === 'ft') {
+            jumpToFulltextInArsivci(rec.item.docId, rec.item.secLabel, res.qa, 'search', rec.item.docTitle || rec.item.title);
+          }
+        };
+      });
+    }
+
+    renderModal();
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#btn-global-concept-search') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openSmartConceptSearch();
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+      if (document.body.classList.contains('auth-locked')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openSmartConceptSearch();
+    }
+  }, true);
+
+  /* ==================== 2) ROBOT 06: ÇEVRİM DIŞI SOHBET ROBOTU ==================== */
+  var chatState = {
+    active: false,
+    lastCoreQuery: '',
+    messages: []
+  };
+
+  function detectIntent(qFold) {
+    if (/(?:soru\s+getir|ornek\s+soru|soru\s+sor|test\s+getir|sorusu\s+var|sorulari\s+getir|soru\s+bul)/.test(qFold)) return 'question';
+    if (/(?:puf\s+nokta|sinav\s+tuzag|tuzagi|dikkat\s+et|kisaca\s+ozet|ozetle)/.test(qFold)) return 'puf';
+    if (/(?:kac\s+gun|kac\s+yil|kac\s+ay|kac\s+hafta|ne\s+zaman|suresi\s+ne|suresi\s+kac|hangi\s+oran|yuzde\s+kac|kac\s+hektar|nisap|cogunluk)/.test(qFold)) return 'sure';
+    return 'general';
+  }
+
+  function buildOfflineAnswer(userText) {
+    var raw = String(userText || '').trim();
+    var qa0 = analyzeQuery(raw);
+    var intent = detectIntent(qa0.fold);
+
+    var effectiveQuery = raw;
+    if (chatState.lastCoreQuery && (qa0.core.length <= 1 || /^(?:bunun|buna|bununla|peki|ayni|ilgili|soru|puf|sure)/.test(qa0.fold))) {
+      effectiveQuery = chatState.lastCoreQuery + ' ' + raw;
+    } else if (qa0.coreDisplay.length >= 2) {
+      chatState.lastCoreQuery = qa0.coreDisplay.join(' ');
+    }
+
+    var res = smartSearch(effectiveQuery, { limit: 30 });
+    var docsAndCards = res.results.filter(function (r) { return r.item.scope === 'card' || r.item.scope === 'ft'; });
+    var qsAndDm = res.results.filter(function (r) { return r.item.scope === 'q' || r.item.scope === 'dm'; });
+
+    if (!res.results.length) {
+      return {
+        type: 'empty',
+        query: raw,
+        text: 'Mevzuat kasasında bu ifadeyle doğrudan eşleşen bir kayıt bulamadım. Soruyu temel hukuki kavramlarla (örneğin "yabancı tüzel kişi ipotek", "satış vaadi şerhi 5 yıl", "aile konutu terkini") tekrar sorabilirsiniz.'
+      };
+    }
+
+    var primary = (intent === 'question' && qsAndDm.length) ? qsAndDm[0] : (docsAndCards[0] || res.results[0]);
+    var relatedDocs = docsAndCards.filter(function (r) { return r !== primary; }).slice(0, 3);
+    var relatedQ = qsAndDm[0] || null;
+
+    var bestFt = null;
+    if (primary.item.scope === 'card') {
+      bestFt = docsAndCards.find(function (r) { return r.item.scope === 'ft'; }) || null;
+    }
+
+    var introLine = '';
+    if (intent === 'question' && relatedQ) {
+      introLine = '🎯 Konuyla en ilgili sınav sorusunu kasadan çıkardım — aşağıdan hemen çözebilirsiniz:';
+    } else if (intent === 'sure') {
+      introLine = '⏱ Aradığınız süre / oran / sınır hükmü şu kaynakta yer alıyor:';
+    } else if (intent === 'puf') {
+      introLine = '⚡ Bu konudaki sınav tuzağı ve püf noktası şu kaynakta öne çıkıyor:';
+    } else {
+      introLine = '📌 Aradığınız konu kasadaki şu mevzuat / genelgede geçiyor:';
+    }
+
+    var snippet = extractBestSnippet(primary.item.text, res.qa, 980);
+    var pufNote = primary.item.keyNote || '';
+    if (!pufNote && relatedDocs.length && relatedDocs[0].item.keyNote) {
+      pufNote = relatedDocs[0].item.keyNote;
+    }
+
+    return {
+      type: 'answer',
+      intent: intent,
+      introLine: introLine,
+      qa: res.qa,
+      primary: primary,
+      snippet: snippet,
+      pufNote: pufNote,
+      bestFt: bestFt,
+      relatedDocs: relatedDocs,
+      relatedQ: relatedQ
+    };
+  }
+
+  function renderSohbetWorkspace() {
+    var ws = document.getElementById('workspace');
+    if (!ws) return;
+    var info = ensureIndex().counts;
+    var metricEl = document.getElementById('metric-sohbet');
+    if (metricEl) metricEl.textContent = info.ftDocs + ' Mevzuat · ' + info.cards + ' Kart';
+
+    var suggestions = [
+      'Yabancı tüzel kişiler ipotek alacaklısı olabiliyordu, bu konu nerede geçiyor?',
+      'Derneklerin sahip oldukları taşınmaz mallarını ne zaman bildirirler?',
+      'Satış vaadi şerhi kaç yıl sonra silinir?',
+      'Aile konutu şerhini malik eş tek başına sildirebilir mi?',
+      'Kat mülkiyetinde dış cephe boyası için kaç çoğunluk lazım?',
+      'Kamulaştırma şerhi ile ilgili soru getir'
+    ];
+
+    var feedHtml = '';
+    if (!chatState.messages.length) {
+      feedHtml =
+        '<div class="v70-msg bot">' +
+          '<div class="v70-bot-head">' +
+            '<span class="v70-src-title">💬 Merhaba! Ben Çevrim Dışı Mevzuat Sohbet Robotuyum.</span>' +
+            '<span class="badge badge-updated">● %100 ÇEVRİM DIŞI</span>' +
+          '</div>' +
+          '<div>İnternet bağlantısı veya API anahtarı olmadan <strong>' + info.ftDocs + ' tam metin mevzuat</strong>, <strong>' + info.cards + ' özet kart</strong>, <strong>' + info.qs + ' kayıtlı soru</strong> ve <strong>' + info.exams + ' deneme</strong> içinde doğal cümlelerle arama yapıp ilgili maddeyi, genelgeyi ve sınav tuzağını anında bulurum.</div>' +
+          '<div class="mt-2 text-muted" style="font-size:0.8rem;">Örnek sorulardan birine tıklayın veya aşağıya kendi sorunuzu yazın:</div>' +
+          '<div class="v70-suggest-wrap mt-2">' +
+            suggestions.map(function (sq) {
+              return '<button type="button" class="v70-chip-btn" data-v70-ask="' + escHtml(sq) + '">' + escHtml(sq) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    } else {
+      feedHtml = chatState.messages.map(function (m, mi) {
+        if (m.role === 'user') {
+          return '<div class="v70-msg user">' + escHtml(m.text) + '</div>';
+        }
+        var a = m.ans;
+        if (a.type === 'empty') {
+          return '<div class="v70-msg bot"><div>' + escHtml(a.text) + '</div></div>';
+        }
+        var pItem = a.primary.item;
+        var letters = ['A', 'B', 'C', 'D', 'E'];
+        var html = '<div class="v70-msg bot">' +
+          '<div class="v70-bot-head">' +
+            '<span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">' + escHtml(a.introLine) + '</span>' +
+            '<span class="badge badge-mono">' + (a.primary.exact ? '★ Birebir Eşleşme' : '%' + a.primary.pct + ' Eşleşme') + '</span>' +
+          '</div>';
+
+        if (a.intent === 'question' && a.relatedQ) {
+          var rq = a.relatedQ.item.qObj;
+          html +=
+            '<div class="v70-inline-q" data-v70-iq="' + mi + '">' +
+              '<div style="font-weight:800;font-size:0.86rem;color:var(--emerald);margin-bottom:6px;">' + escHtml(a.relatedQ.item.title) + '</div>' +
+              '<div style="font-weight:700;margin-bottom:10px;">' + highlightSmartHtml(rq.question || '', a.qa) + '</div>' +
+              (rq.options || []).map(function (opt, oi) {
+                return '<div class="q-inspect-opt" data-v70-iq-opt="' + mi + ':' + oi + '"><strong>' + (letters[oi] || (oi + 1)) + ')</strong> ' + escHtml(opt) + '</div>';
+              }).join('') +
+              '<div class="v70-inline-q-exp" id="v70-iq-exp-' + mi + '">' +
+                '<strong style="color:var(--emerald);">✓ Doğru Cevap: ' + (letters[rq.correctIndex] || '') + '</strong>' +
+                (rq.explanation ? '<div class="mt-2">' + escHtml(rq.explanation) + '</div>' : '') +
+              '</div>' +
+            '</div>';
+        } else {
+          html +=
+            '<div class="v70-src-title">' + escHtml(pItem.title) + '</div>' +
+            '<div class="v70-excerpt">' + highlightSmartHtml(a.snippet, a.qa) + '</div>' +
+            (a.pufNote ? '<div class="v70-puf-note"><strong>⚡ Sınav Tuzağı / Püf Noktası:</strong> ' + highlightSmartHtml(a.pufNote, a.qa) + '</div>' : '') +
+            '<div class="flex-row mt-2" style="gap:7px;">' +
+              '<button type="button" class="btn btn-xs btn-cyan" data-v70-bot-read="' + mi + ':primary">📖 Tam Metni Oku (İlgili Yerden)</button>' +
+              (pItem.scope === 'ft'
+                ? '<button type="button" class="btn btn-xs btn-emerald" data-v70-bot-jump="' + mi + ':primary">↗ Arşivcide Vurgulu Aç</button>'
+                : (a.bestFt ? '<button type="button" class="btn btn-xs btn-emerald" data-v70-bot-jump="' + mi + ':ft">↗ Tam Metnini Arşivcide Aç</button>' : '')) +
+              (a.relatedQ ? '<button type="button" class="btn btn-xs btn-amber" data-v70-bot-q="' + mi + '">🎯 İlgili Soruyu Çöz</button>' : '') +
+            '</div>';
+        }
+
+        if (a.relatedDocs && a.relatedDocs.length) {
+          html += '<div class="v70-rel-list">' +
+            '<div class="text-muted" style="font-size:0.75rem;font-weight:700;">📚 İlgili Diğer Mevzuat &amp; Kartlar:</div>' +
+            a.relatedDocs.map(function (rd, rdi) {
+              var badge = rd.item.scope === 'ft' ? 'Tam Metin' : 'Özet Kart';
+              return '<div class="v70-rel-item">' +
+                '<span style="flex:1;min-width:180px;"><strong>[' + badge + ']</strong> ' + escHtml(rd.item.title) + '</span>' +
+                '<div class="flex-row" style="gap:5px;">' +
+                  '<button type="button" class="btn btn-xs" data-v70-bot-read="' + mi + ':rel:' + rdi + '">📖 Oku</button>' +
+                  (rd.item.scope === 'ft' ? '<button type="button" class="btn btn-xs btn-cyan" data-v70-bot-jump="' + mi + ':rel:' + rdi + '">↗ Arşivcide Aç</button>' : '') +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+        }
+
+        html += '</div>';
+        return html;
+      }).join('');
+    }
+
+    ws.innerHTML =
+      '<div class="section-header">' +
+        '<div class="section-title-wrap">' +
+          '<h2>💬 ROBOT 06 — ÇEVRİM DIŞI SOHBET ROBOTU</h2>' +
+          '<p>İnternetsiz doğal soru-cevap asistanı · Türkçe kök eşleştirme, tapu-kadastro eş anlamlı sözlüğü ve anında kaynak gösterimi</p>' +
+        '</div>' +
+        '<div class="flex-row" style="gap:8px;">' +
+          '<button type="button" class="btn btn-sm btn-amber" id="v70-open-search-btn">🔍 Kavram Ara (Ctrl+K)</button>' +
+          '<button type="button" class="btn btn-sm" id="v70-chat-clear">🗑 Sohbeti Temizle</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="v70-chat-wrap">' +
+        '<div class="v70-chat-feed" id="v70-chat-feed">' + feedHtml + '</div>' +
+        '<div class="v70-input-row">' +
+          '<input type="text" class="input" id="v70-chat-input" placeholder="Doğal cümleyle sorun (örn: derneklerin sahip oldukları taşınmaz mallarını ne zaman bildirirler?)">' +
+          '<button type="button" class="btn btn-solid-emerald" id="v70-chat-send">💬 Çevrim Dışı Sor</button>' +
+        '</div>' +
+      '</div>';
+
+    var feed = document.getElementById('v70-chat-feed');
+    if (feed) feed.scrollTop = feed.scrollHeight;
+
+    function sendQuestion(text) {
+      var q = String(text || '').trim();
+      if (!q) return;
+      chatState.messages.push({ role: 'user', text: q });
+      var ans = buildOfflineAnswer(q);
+      chatState.messages.push({ role: 'bot', ans: ans });
+      if (chatState.messages.length > 40) chatState.messages = chatState.messages.slice(-40);
+      renderSohbetWorkspace();
+      var inp2 = document.getElementById('v70-chat-input');
+      if (inp2) inp2.focus();
+    }
+
+    var sendBtn = document.getElementById('v70-chat-send');
+    var cInp = document.getElementById('v70-chat-input');
+    if (sendBtn && cInp) {
+      sendBtn.onclick = function () { sendQuestion(cInp.value); };
+      cInp.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); sendQuestion(cInp.value); } };
+    }
+    var clrBtn = document.getElementById('v70-chat-clear');
+    if (clrBtn) clrBtn.onclick = function () { chatState.messages = []; chatState.lastCoreQuery = ''; renderSohbetWorkspace(); };
+    var osBtn = document.getElementById('v70-open-search-btn');
+    if (osBtn) osBtn.onclick = function () { openSmartConceptSearch(); };
+
+    ws.querySelectorAll('[data-v70-ask]').forEach(function (b) {
+      b.onclick = function () { sendQuestion(b.dataset.v70Ask); };
+    });
+
+    ws.querySelectorAll('[data-v70-bot-read]').forEach(function (b) {
+      b.onclick = function () {
+        var parts = b.dataset.v70BotRead.split(':');
+        var m = chatState.messages[Number(parts[0])];
+        if (!m || !m.ans) return;
+        var target = parts[1] === 'primary' ? m.ans.primary : m.ans.relatedDocs[Number(parts[2])];
+        if (target) openItemReaderModal(target.item, m.ans.qa, null, 'chat');
+      };
+    });
+
+    ws.querySelectorAll('[data-v70-bot-jump]').forEach(function (b) {
+      b.onclick = function () {
+        var parts = b.dataset.v70BotJump.split(':');
+        var m = chatState.messages[Number(parts[0])];
+        if (!m || !m.ans) return;
+        var target = parts[1] === 'primary' ? m.ans.primary : (parts[1] === 'ft' ? m.ans.bestFt : m.ans.relatedDocs[Number(parts[2])]);
+        if (target && target.item.scope === 'ft') {
+          chatState.active = false;
+          jumpToFulltextInArsivci(target.item.docId, target.item.secLabel, m.ans.qa, 'chat', target.item.docTitle || target.item.title);
+        }
+      };
+    });
+
+    ws.querySelectorAll('[data-v70-bot-q]').forEach(function (b) {
+      b.onclick = function () {
+        var m = chatState.messages[Number(b.dataset.v70BotQ)];
+        if (m && m.ans && m.ans.relatedQ) {
+          openItemReaderModal(m.ans.relatedQ.item, m.ans.qa, null, 'chat');
+        }
+      };
+    });
+
+    ws.querySelectorAll('[data-v70-iq-opt]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.v70IqOpt.split(':');
+        var mi = Number(parts[0]), oi = Number(parts[1]);
+        var m = chatState.messages[mi];
+        if (!m || !m.ans || !m.ans.relatedQ) return;
+        var rq = m.ans.relatedQ.item.qObj;
+        var box = el.closest('[data-v70-iq]');
+        if (!box || box.dataset.solved === '1') return;
+        box.dataset.solved = '1';
+        box.querySelectorAll('[data-v70-iq-opt]').forEach(function (optEl) {
+          var idxOpt = Number(optEl.dataset.v70IqOpt.split(':')[1]);
+          if (idxOpt === rq.correctIndex) optEl.classList.add('opt-correct');
+          else if (idxOpt === oi) optEl.classList.add('opt-wrong');
+        });
+        var exp = document.getElementById('v70-iq-exp-' + mi);
+        if (exp) exp.classList.add('show');
+      };
+    });
+  }
+
+  function bindRobot06() {
+    var cs = document.getElementById('card-sohbet');
+    if (cs && !cs.dataset.v70Bound) {
+      cs.dataset.v70Bound = '1';
+      cs.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        hideReturnBar();
+        document.querySelectorAll('.robot-deck .robot-card').forEach(function (c) { c.classList.remove('active'); });
+        cs.classList.add('active');
+        chatState.active = true;
+        renderSohbetWorkspace();
+      });
+    }
+    ['card-arsivci', 'card-puf', 'card-sinavci', 'card-hafiza'].forEach(function (cid) {
+      var el = document.getElementById(cid);
+      if (el && !el.dataset.v70Deact) {
+        el.dataset.v70Deact = '1';
+        el.addEventListener('click', function () {
+          chatState.active = false;
+          var sCard = document.getElementById('card-sohbet');
+          if (sCard) sCard.classList.remove('active');
+        }, true);
+      }
+    });
+    try {
+      var info = ensureIndex().counts;
+      var mEl = document.getElementById('metric-sohbet');
+      if (mEl) mEl.textContent = info.ftDocs + ' Mevzuat · ' + info.cards + ' Kart';
+    } catch (e) {}
+    startOverlayObserver();
+  }
+
+  window.__MR_SMART_SEARCH = {
+    search: smartSearch,
+    openSearch: openSmartConceptSearch,
+    openChat: function () { var c = document.getElementById('card-sohbet'); if (c) c.click(); }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindRobot06);
+  else bindRobot06();
+})();
+</script>
+<!-- MR-V70-JS-END -->
 
 </body>
 </html>
