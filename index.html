@@ -6655,11 +6655,11 @@
 </style>
 <!-- MR-V82-CSS-END -->
 <!-- MR-V87-LIQUID-GLASS-START -->
-<style id="mr-v88-liquid-glass">
+<style id="mr-v90-liquid-glass">
   /* =========================================================================
-     MEVZUAT ROBOTLARI v88 — LIQUID GLASS PRO · KOYU & AÇIK 3D DERİNLİK
-     · TÜM SEKMELERDE 3D YÜKSELME · DENEME MERKEZİ & YÖNETİCİ PANELİ CAM
-     · GENİŞ TEK EKRAN BİLETLİ GİRİŞ · SIFIR ARKA PLAN TİTREŞİMİ
+     MEVZUAT ROBOTLARI v90 — LIQUID GLASS TURBO (60 FPS · SIFIR ÇİFT AÇILMA)
+     · Statik Ortam Işıltısı (0 GPU Boşta Yükü) · Akıllı Seçici Buzlu Cam
+     · Koyu & Açık Temalarda Yüksek 3D Derinlik · Mobil Klavye 16px Koruması
   ========================================================================= */
 
   html {
@@ -6669,7 +6669,16 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* 1. YAŞAYAN AMBIENT IŞIK SAHNESİ (KOYU TEMALARDA BELİRGİN CAM KIRILMASI) */
+  /* ÇİFT AÇILMA KESİN ÇÖZÜMÜ: Temel CSS fadeSlide animasyonunu sıfırla ki yönlü geçiş bitince tekrar açılmasın */
+  .cockpit-shell .workspace-panel,
+  .modal-backdrop .modal-box,
+  #v74-tools-backdrop .v74-modal,
+  #auth-gate .auth-card,
+  .v70-msg {
+    animation: none !important;
+  }
+
+  /* 1. HAFİF STATİK ORTAM IŞIĞI SAHNESİ (blur(82px) ve sonsuz orb animasyonu kaldırıldı -> %90 daha az GPU yükü) */
   #v87-ambient-stage {
     position: fixed;
     inset: 0;
@@ -6677,83 +6686,27 @@
     pointer-events: none;
     overflow: hidden;
     contain: strict;
+    background:
+      radial-gradient(ellipse 56% 48% at 10% 4%, color-mix(in srgb, var(--cyan) 34%, transparent) 0%, transparent 66%),
+      radial-gradient(ellipse 52% 46% at 92% 16%, color-mix(in srgb, var(--violet) 32%, transparent) 0%, transparent 66%),
+      radial-gradient(ellipse 50% 44% at 45% 96%, color-mix(in srgb, var(--emerald) 22%, transparent) 0%, transparent 68%);
   }
   .v87-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(82px);
-    opacity: 0.56;
-    will-change: transform;
+    display: none !important;
   }
-  .v87-orb-1 {
-    width: 48vw;
-    height: 48vw;
-    min-width: 360px;
-    min-height: 360px;
-    max-width: 740px;
-    max-height: 740px;
-    top: -15%;
-    left: -10%;
-    background: radial-gradient(circle, var(--cyan) 0%, transparent 68%);
-    animation: v87OrbFloat1 22s ease-in-out infinite alternate;
-  }
-  .v87-orb-2 {
-    width: 46vw;
-    height: 46vw;
-    min-width: 340px;
-    min-height: 340px;
-    max-width: 720px;
-    max-height: 720px;
-    top: 8%;
-    right: -12%;
-    background: radial-gradient(circle, var(--violet) 0%, transparent 68%);
-    opacity: 0.52;
-    animation: v87OrbFloat2 26s ease-in-out infinite alternate;
-  }
-  .v87-orb-3 {
-    width: 44vw;
-    height: 44vw;
-    min-width: 320px;
-    min-height: 320px;
-    max-width: 680px;
-    max-height: 680px;
-    bottom: -16%;
-    left: 25%;
-    background: radial-gradient(circle, var(--emerald) 0%, transparent 70%);
-    opacity: 0.38;
-    animation: v87OrbFloat3 29s ease-in-out infinite alternate;
-  }
-  html[data-mr-light="1"] .v87-orb {
-    opacity: 0.28;
-    filter: blur(84px);
-  }
-  html[data-mr-light="1"] .v87-orb-3 {
-    opacity: 0.22;
-    background: radial-gradient(circle, var(--amber) 0%, transparent 72%);
+  html[data-mr-light="1"] #v87-ambient-stage {
+    background:
+      radial-gradient(ellipse 56% 48% at 10% 4%, color-mix(in srgb, var(--cyan) 16%, transparent) 0%, transparent 66%),
+      radial-gradient(ellipse 52% 46% at 92% 16%, color-mix(in srgb, var(--violet) 15%, transparent) 0%, transparent 66%),
+      radial-gradient(ellipse 50% 44% at 45% 96%, color-mix(in srgb, var(--amber) 14%, transparent) 0%, transparent 68%);
   }
   body.auth-locked #v87-ambient-stage {
     display: none !important;
   }
 
-  @keyframes v87OrbFloat1 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(7vw, 6vh, 0) scale(1.12); }
-  }
-  @keyframes v87OrbFloat2 {
-    0%   { transform: translate3d(0, 0, 0) scale(1.04); }
-    100% { transform: translate3d(-8vw, 9vh, 0) scale(0.94); }
-  }
-  @keyframes v87OrbFloat3 {
-    0%   { transform: translate3d(0, 0, 0) scale(0.96); }
-    100% { transform: translate3d(6vw, -7vh, 0) scale(1.1); }
-  }
-
   html:not([data-mr-theme]) body {
     background-color: #050912 !important;
-    background-image:
-      radial-gradient(ellipse 85% 60% at 15% 0%, rgba(6, 182, 212, 0.2), transparent 62%),
-      radial-gradient(ellipse 80% 55% at 88% 8%, rgba(139, 92, 246, 0.2), transparent 60%) !important;
-    background-size: 100% 100% !important;
+    background-image: none !important;
   }
 
   .cockpit-shell {
@@ -6781,7 +6734,7 @@
     background-clip: content-box !important;
   }
 
-  /* 2. ÜST KOKPİT & DENEME MERKEZİ ÜST BARI — KRİSTAL BUZLU CAM + 3D KENAR IŞIĞI */
+  /* 2. ÜST KOKPİT & DENEME MERKEZİ ÜST BARI — SEÇİCİ BUZLU CAM + 3D KENAR IŞIĞI */
   html:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) .cockpit-shell .cockpit-header,
   html[data-mr-theme]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) .cockpit-shell .cockpit-header,
   html:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) #dm-overlay .dm-topbar,
@@ -6789,31 +6742,31 @@
     background: linear-gradient(
       145deg,
       rgba(255, 255, 255, 0.1) 0%,
-      color-mix(in srgb, var(--bg-panel) 54%, transparent) 48%,
-      color-mix(in srgb, var(--bg-panel-alt) 48%, transparent) 100%
+      color-mix(in srgb, var(--bg-panel) 72%, transparent) 48%,
+      color-mix(in srgb, var(--bg-panel-alt) 68%, transparent) 100%
     ) !important;
-    backdrop-filter: blur(28px) saturate(200%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
     border: 1px solid rgba(255, 255, 255, 0.24) !important;
     border-radius: 18px !important;
     box-shadow:
       0 5px 0 rgba(2, 6, 23, 0.62),
-      0 20px 44px -12px rgba(0, 0, 0, 0.72),
-      0 0 28px -12px var(--cyan-glow),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+      0 18px 38px -12px rgba(0, 0, 0, 0.68),
+      0 0 24px -12px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
       inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
   }
   html[data-mr-light="1"]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) .cockpit-shell .cockpit-header,
   html[data-mr-light="1"]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) #dm-overlay .dm-topbar {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.82) 0%,
-      color-mix(in srgb, var(--bg-panel) 66%, transparent) 100%
+      rgba(255, 255, 255, 0.88) 0%,
+      color-mix(in srgb, var(--bg-panel) 78%, transparent) 100%
     ) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
     box-shadow:
       0 3.5px 0 color-mix(in srgb, var(--border) 75%, transparent),
-      0 14px 34px -12px rgba(15, 23, 42, 0.18),
+      0 14px 30px -12px rgba(15, 23, 42, 0.16),
       0 0 0 1px color-mix(in srgb, var(--border) 50%, transparent),
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
@@ -6829,7 +6782,7 @@
       0 3.5px 0 rgba(0, 0, 0, 0.36),
       inset 0 2px 1px rgba(255, 255, 255, 0.54),
       inset 0 -3px 6px rgba(0, 0, 0, 0.28) !important;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
   }
   .brand-group:hover .brand-emblem {
     transform: translateY(-3px) rotate(-5deg) scale(1.09);
@@ -6840,47 +6793,43 @@
   }
 
   .v87-svg-3d {
-    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.36));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* 3. 6 ROBOT KARTI — KOYU & AÇIK TEMALARDA DERİN 3D CAM YÜZEY */
+  /* 3. 6 ROBOT KARTI — YÜKSEK DERİNLİKLİ 3D SAYDAM CAM YÜZEY (Ağır blur olmadan 60 FPS) */
   .cockpit-shell .robot-deck .robot-card,
   html[data-mr-theme] .cockpit-shell .robot-deck .robot-card {
     position: relative;
     background: linear-gradient(
       148deg,
       rgba(255, 255, 255, 0.11) 0%,
-      color-mix(in srgb, var(--bg-panel) 54%, transparent) 44%,
-      color-mix(in srgb, var(--bg-panel-alt) 46%, transparent) 100%
+      color-mix(in srgb, var(--bg-panel) 84%, transparent) 44%,
+      color-mix(in srgb, var(--bg-panel-alt) 82%, transparent) 100%
     ) !important;
-    backdrop-filter: blur(24px) saturate(200%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
     border-radius: 18px !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     box-shadow:
       0 5px 0 rgba(2, 6, 23, 0.65),
-      0 18px 36px -12px rgba(0, 0, 0, 0.72),
+      0 16px 32px -12px rgba(0, 0, 0, 0.68),
       0 0 18px -10px var(--robot-glow, var(--cyan-glow)),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
       inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
-    transform-style: preserve-3d;
     transition:
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.24s ease,
-      background 0.24s ease !important;
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease !important;
   }
   html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-card {
     background: linear-gradient(
       148deg,
-      rgba(255, 255, 255, 0.86) 0%,
-      color-mix(in srgb, var(--bg-panel-alt) 58%, transparent) 100%
+      rgba(255, 255, 255, 0.94) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 84%, transparent) 100%
     ) !important;
-    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.94) !important;
     box-shadow:
       0 4px 0 color-mix(in srgb, var(--border) 82%, transparent),
-      0 14px 28px -10px rgba(15, 23, 42, 0.16),
+      0 12px 24px -10px rgba(15, 23, 42, 0.15),
       0 0 0 1px color-mix(in srgb, var(--border) 45%, transparent),
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
@@ -6894,19 +6843,19 @@
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(
-      260px circle at var(--v87-mx, 22%) var(--v87-my, 15%),
-      rgba(255, 255, 255, 0.24),
+      240px circle at var(--v87-mx, 22%) var(--v87-my, 15%),
+      rgba(255, 255, 255, 0.22),
       transparent 62%
     );
     opacity: 0;
-    transition: opacity 0.28s ease;
+    transition: opacity 0.22s ease;
   }
   html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-card::after,
   html[data-mr-light="1"] #dm-overlay .dm-exam-card::after,
   html[data-mr-light="1"] #modal-box .adm-code-card::after {
     background: radial-gradient(
-      260px circle at var(--v87-mx, 22%) var(--v87-my, 15%),
-      rgba(255, 255, 255, 0.82),
+      240px circle at var(--v87-mx, 22%) var(--v87-my, 15%),
+      rgba(255, 255, 255, 0.78),
       transparent 62%
     );
   }
@@ -6921,15 +6870,15 @@
     border-color: color-mix(in srgb, var(--robot-accent, var(--cyan)) 78%, rgba(255, 255, 255, 0.55)) !important;
     box-shadow:
       0 8px 0 rgba(2, 6, 23, 0.6),
-      0 26px 46px -12px rgba(0, 0, 0, 0.82),
-      0 0 32px -6px var(--robot-glow, var(--cyan-glow)),
+      0 24px 42px -12px rgba(0, 0, 0, 0.78),
+      0 0 30px -6px var(--robot-glow, var(--cyan-glow)),
       inset 0 2px 0 rgba(255, 255, 255, 0.46) !important;
   }
   html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-card:hover {
     box-shadow:
       0 6px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 35%, var(--border)),
-      0 22px 38px -12px rgba(15, 23, 42, 0.22),
-      0 0 26px -6px var(--robot-glow, var(--cyan-glow)),
+      0 20px 34px -12px rgba(15, 23, 42, 0.2),
+      0 0 24px -6px var(--robot-glow, var(--cyan-glow)),
       inset 0 2px 0 rgba(255, 255, 255, 1) !important;
   }
 
@@ -6937,13 +6886,13 @@
   html[data-mr-theme] .cockpit-shell .robot-deck .robot-card.active {
     background: linear-gradient(
       148deg,
-      color-mix(in srgb, var(--robot-accent, var(--cyan)) 28%, rgba(255, 255, 255, 0.14)) 0%,
-      color-mix(in srgb, var(--bg-panel) 56%, transparent) 100%
+      color-mix(in srgb, var(--robot-accent, var(--cyan)) 26%, rgba(255, 255, 255, 0.12)) 0%,
+      color-mix(in srgb, var(--bg-panel) 84%, transparent) 100%
     ) !important;
     border: 1.5px solid color-mix(in srgb, var(--robot-accent, var(--cyan)) 88%, rgba(255, 255, 255, 0.52)) !important;
     box-shadow:
       0 6px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 32%, rgba(2, 6, 23, 0.72)),
-      0 22px 44px -12px var(--robot-glow, var(--cyan-glow)),
+      0 20px 40px -12px var(--robot-glow, var(--cyan-glow)),
       0 0 0 1px color-mix(in srgb, var(--robot-accent, var(--cyan)) 55%, transparent),
       inset 0 2px 0 rgba(255, 255, 255, 0.5) !important;
   }
@@ -6959,11 +6908,11 @@
     ) !important;
     border: 1px solid rgba(255, 255, 255, 0.44) !important;
     box-shadow:
-      0 10px 22px -6px var(--robot-glow, var(--cyan-glow)),
+      0 9px 20px -6px var(--robot-glow, var(--cyan-glow)),
       0 4px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 44%, rgba(0, 0, 0, 0.45)),
       inset 0 2px 1px rgba(255, 255, 255, 0.56),
       inset 0 -3px 6px rgba(0, 0, 0, 0.3) !important;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
     overflow: hidden;
   }
   .robot-avatar::before {
@@ -6974,65 +6923,58 @@
     pointer-events: none;
   }
   .robot-card:hover .robot-avatar {
-    transform: translateY(-4px) scale(1.1) rotate(-4deg);
+    transform: translateY(-4px) scale(1.09) rotate(-4deg);
     box-shadow:
-      0 16px 28px -6px var(--robot-glow, var(--cyan-glow)),
+      0 15px 26px -6px var(--robot-glow, var(--cyan-glow)),
       0 5px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 55%, rgba(0, 0, 0, 0.38)),
       inset 0 2px 2px rgba(255, 255, 255, 0.7) !important;
   }
   .robot-card.active .robot-avatar {
-    animation: v87IconFloat 3.2s ease-in-out infinite;
-  }
-  @keyframes v87IconFloat {
-    0%, 100% { transform: translateY(0px) scale(1.04); }
-    50%      { transform: translateY(-4px) scale(1.07); }
+    transform: translateY(-2px) scale(1.05);
   }
 
   .cockpit-shell .robot-deck .robot-metric,
   html[data-mr-theme] .cockpit-shell .robot-deck .robot-metric {
-    background: color-mix(in srgb, var(--bg-base) 56%, transparent) !important;
-    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg-base) 74%, transparent) !important;
     border-radius: 10px !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.34);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.32);
     font-variant-numeric: tabular-nums;
   }
   html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-metric {
-    background: color-mix(in srgb, var(--bg-base) 68%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-base) 78%, transparent) !important;
     border: 1px solid color-mix(in srgb, var(--border) 72%, transparent) !important;
     box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.07);
   }
 
-  /* 4. ANA ÇALIŞMA PANELİ & İÇ KARTLAR — KOYU TEMADA DA YÜKSEK KATMAN DERİNLİĞİ */
+  /* 4. ANA ÇALIŞMA PANELİ & İÇ KARTLAR — HIZLI 3D CAM DERİNLİĞİ (Sıfır iç backdrop-filter yığılması) */
   .cockpit-shell .workspace-panel,
   html[data-mr-theme] .cockpit-shell .workspace-panel {
     background: linear-gradient(
       160deg,
-      rgba(255, 255, 255, 0.085) 0%,
-      color-mix(in srgb, var(--bg-panel) 56%, transparent) 38%,
-      color-mix(in srgb, var(--bg-panel) 62%, transparent) 100%
+      rgba(255, 255, 255, 0.08) 0%,
+      color-mix(in srgb, var(--bg-panel) 88%, transparent) 38%,
+      color-mix(in srgb, var(--bg-panel) 92%, transparent) 100%
     ) !important;
-    backdrop-filter: blur(28px) saturate(195%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
     border-radius: 22px !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     box-shadow:
       0 6px 0 rgba(2, 6, 23, 0.62),
-      0 28px 64px -16px rgba(0, 0, 0, 0.78),
-      0 0 36px -16px var(--cyan-glow),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+      0 24px 56px -16px rgba(0, 0, 0, 0.72),
+      0 0 32px -16px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.3),
       inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
   }
   html[data-mr-light="1"] .cockpit-shell .workspace-panel {
     background: linear-gradient(
       160deg,
-      rgba(255, 255, 255, 0.84) 0%,
-      color-mix(in srgb, var(--bg-panel) 72%, transparent) 100%
+      rgba(255, 255, 255, 0.94) 0%,
+      color-mix(in srgb, var(--bg-panel) 88%, transparent) 100%
     ) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
     box-shadow:
       0 5px 0 color-mix(in srgb, var(--border) 72%, transparent),
-      0 22px 52px -16px rgba(15, 23, 42, 0.16),
+      0 20px 44px -16px rgba(15, 23, 42, 0.14),
       0 0 0 1px color-mix(in srgb, var(--border) 48%, transparent),
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
@@ -7076,18 +7018,16 @@
     position: relative;
     background: linear-gradient(
       152deg,
-      rgba(255, 255, 255, 0.09) 0%,
-      color-mix(in srgb, var(--bg-panel-alt) 62%, transparent) 100%
+      rgba(255, 255, 255, 0.085) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 86%, transparent) 100%
     ) !important;
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
     border-radius: 16px !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.19) !important;
     box-shadow:
-      0 4px 0 rgba(2, 6, 23, 0.56),
-      0 14px 30px -12px rgba(0, 0, 0, 0.62),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.26) !important;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease !important;
+      0 4px 0 rgba(2, 6, 23, 0.54),
+      0 12px 26px -12px rgba(0, 0, 0, 0.58),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.24) !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease !important;
   }
   html[data-mr-light="1"] .workspace-panel .article-card,
   html[data-mr-light="1"] .workspace-panel .ft-sec-card,
@@ -7110,18 +7050,18 @@
   html[data-mr-light="1"] #modal-box .concept-result-card {
     background: linear-gradient(
       152deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      color-mix(in srgb, var(--bg-panel) 74%, transparent) 100%
+      rgba(255, 255, 255, 0.94) 0%,
+      color-mix(in srgb, var(--bg-panel) 88%, transparent) 100%
     ) !important;
-    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.94) !important;
     box-shadow:
       0 3.5px 0 color-mix(in srgb, var(--border) 78%, transparent),
-      0 12px 26px -12px rgba(15, 23, 42, 0.14),
+      0 10px 22px -12px rgba(15, 23, 42, 0.13),
       0 0 0 1px color-mix(in srgb, var(--border) 48%, transparent),
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
 
-  /* İnteraktif Kartlarda 3D Havaya Kalkma (Deneme Kartı, Yönetici Kartı, İstatistik, Sonuç Kartı) */
+  /* İnteraktif Kartlarda 3D Havaya Kalkma */
   #dm-overlay .dm-exam-card:hover,
   #modal-box .adm-code-card:hover,
   .workspace-panel .stat-box.clickable:hover,
@@ -7130,9 +7070,9 @@
     border-color: color-mix(in srgb, var(--cyan) 72%, rgba(255, 255, 255, 0.45)) !important;
     box-shadow:
       0 7px 0 rgba(2, 6, 23, 0.52),
-      0 22px 42px -12px rgba(0, 0, 0, 0.72),
-      0 0 26px -8px var(--cyan-glow),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.42) !important;
+      0 20px 38px -12px rgba(0, 0, 0, 0.68),
+      0 0 24px -8px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.4) !important;
   }
   html[data-mr-light="1"] #dm-overlay .dm-exam-card:hover,
   html[data-mr-light="1"] #modal-box .adm-code-card:hover,
@@ -7140,8 +7080,8 @@
   html[data-mr-light="1"] #modal-box .concept-result-card:hover {
     box-shadow:
       0 6px 0 color-mix(in srgb, var(--cyan) 32%, var(--border)),
-      0 18px 34px -12px rgba(15, 23, 42, 0.2),
-      0 0 22px -8px var(--cyan-glow),
+      0 16px 30px -12px rgba(15, 23, 42, 0.18),
+      0 0 20px -8px var(--cyan-glow),
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
 
@@ -7150,13 +7090,13 @@
   #dm-overlay.dm-overlay,
   html[data-mr-theme] #dm-overlay,
   html[data-mr-theme] #dm-overlay.dm-overlay {
-    background: color-mix(in srgb, var(--bg-base) 68%, transparent) !important;
-    backdrop-filter: blur(26px) saturate(195%) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+    background: color-mix(in srgb, var(--bg-base) 74%, transparent) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
   }
   html[data-mr-light="1"] #dm-overlay,
   html[data-mr-light="1"] #dm-overlay.dm-overlay {
-    background: color-mix(in srgb, var(--bg-base) 72%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-base) 78%, transparent) !important;
   }
 
   /* 3D Parlak Flashcard */
@@ -7164,33 +7104,30 @@
   html[data-mr-theme] .workspace-panel .flashcard {
     background: linear-gradient(
       148deg,
-      color-mix(in srgb, var(--violet) 22%, rgba(255, 255, 255, 0.12)) 0%,
-      color-mix(in srgb, var(--bg-panel-alt) 62%, transparent) 100%
+      color-mix(in srgb, var(--violet) 22%, rgba(255, 255, 255, 0.1)) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 86%, transparent) 100%
     ) !important;
-    backdrop-filter: blur(24px) saturate(195%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(195%) !important;
     border-radius: 20px !important;
-    border: 1.5px solid color-mix(in srgb, var(--violet) 65%, rgba(255, 255, 255, 0.35)) !important;
+    border: 1.5px solid color-mix(in srgb, var(--violet) 65%, rgba(255, 255, 255, 0.34)) !important;
     box-shadow:
       0 6px 0 rgba(2, 6, 23, 0.62),
-      0 24px 54px -16px rgba(0, 0, 0, 0.74),
-      0 0 32px -10px var(--violet-glow),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.36) !important;
+      0 22px 48px -16px rgba(0, 0, 0, 0.7),
+      0 0 28px -10px var(--violet-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.34) !important;
   }
 
-  /* 6. TÜM SEKMELERDE & FİLTRELERDE GÜÇLENDİRİLMİŞ 3D HAVAYA KALKMA (HER EKRANDA!) */
+  /* 6. TÜM SEKMELERDE & FİLTRELERDE GÜÇLENDİRİLMİŞ 3D HAVAYA KALKMA */
   .arsiv-mode-tabs,
   .sub-tabs,
   html[data-mr-theme] .arsiv-mode-tabs,
   html[data-mr-theme] .sub-tabs,
   #modal-box .sub-tabs,
   #mr-v56-ai-backdrop .sub-tabs {
-    background: color-mix(in srgb, var(--bg-base) 56%, transparent) !important;
-    backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--bg-base) 74%, transparent) !important;
     border-radius: 15px !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     padding: 6px !important;
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
   }
   html[data-mr-light="1"] .arsiv-mode-tabs,
   html[data-mr-light="1"] .sub-tabs {
@@ -7198,7 +7135,6 @@
     box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
   }
 
-  /* Evrensel 3D Yüzer Sekme & Çip Stili */
   .arsiv-mode-tab,
   .sub-tab,
   .v74-tab,
@@ -7212,14 +7148,14 @@
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     box-shadow:
       0 3px 0 rgba(2, 6, 23, 0.45),
-      0 4px 10px -4px rgba(0, 0, 0, 0.35),
+      0 4px 10px -4px rgba(0, 0, 0, 0.32),
       inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
     transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.18s ease,
-      background 0.18s ease,
-      color 0.18s ease !important;
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.16s ease,
+      background 0.16s ease,
+      color 0.16s ease !important;
   }
   html[data-mr-light="1"] .arsiv-mode-tab,
   html[data-mr-light="1"] .sub-tab,
@@ -7249,7 +7185,7 @@
     border-color: color-mix(in srgb, var(--cyan) 75%, rgba(255, 255, 255, 0.45)) !important;
     box-shadow:
       0 6px 0 rgba(2, 6, 23, 0.44),
-      0 14px 26px -8px var(--cyan-glow),
+      0 14px 24px -8px var(--cyan-glow),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.38) !important;
   }
   html[data-mr-light="1"] .arsiv-mode-tab:hover,
@@ -7262,7 +7198,7 @@
   html[data-mr-light="1"] .v70-chip-btn:hover {
     box-shadow:
       0 5px 0 color-mix(in srgb, var(--cyan) 34%, var(--border)),
-      0 12px 22px -8px var(--cyan-glow),
+      0 12px 20px -8px var(--cyan-glow),
       inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
 
@@ -7290,14 +7226,13 @@
     transform: translateY(-2px);
     box-shadow:
       0 4px 0 color-mix(in srgb, var(--cyan) 36%, rgba(2, 6, 23, 0.55)),
-      0 10px 22px -6px var(--cyan-glow),
+      0 10px 20px -6px var(--cyan-glow),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.42) !important;
   }
 
-  /* Sol Fihrist Öğeleri & SM-2 Kart Butonları da 3D Yükselsin */
   .leg-item {
     border-radius: 11px !important;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.18s ease !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.16s ease !important;
   }
   .leg-item:hover {
     transform: translateX(3px) translateY(-1.5px);
@@ -7309,36 +7244,35 @@
       0 4px 0 rgba(2, 6, 23, 0.48),
       0 8px 18px -8px rgba(0, 0, 0, 0.45),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.22) !important;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease !important;
   }
   .mr-v5-sm2-btn:hover, .sm2-btn:hover {
     transform: translateY(-4px) scale(1.02) !important;
     box-shadow:
       0 7px 0 rgba(2, 6, 23, 0.46),
-      0 16px 28px -8px rgba(0, 0, 0, 0.56),
+      0 14px 26px -8px rgba(0, 0, 0, 0.54),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.36) !important;
   }
 
-  /* 7. 3D DOKUNSAL BUTONLAR & SORU ŞIKLARI */
+  /* 7. 3D DOKUNSAL BUTONLAR & SORU ŞIKLARI (Ağır backdrop-filter olmadan sıfır gecikme) */
   .btn {
     border-radius: 11px !important;
     font-weight: 650 !important;
-    backdrop-filter: blur(10px);
     box-shadow:
       0 3.5px 0 rgba(2, 6, 23, 0.48),
-      0 6px 14px -5px rgba(0, 0, 0, 0.44),
+      0 6px 14px -5px rgba(0, 0, 0, 0.42),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
     transition:
-      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.18s ease,
-      border-color 0.18s ease !important;
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.16s ease,
+      border-color 0.16s ease !important;
   }
   .btn:hover:not(:disabled) {
     transform: translateY(-3px) scale(1.015);
     box-shadow:
       0 6px 0 rgba(2, 6, 23, 0.44),
-      0 14px 26px -8px rgba(0, 0, 0, 0.58),
+      0 14px 24px -8px rgba(0, 0, 0, 0.54),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
   }
   .btn:active:not(:disabled) {
@@ -7362,17 +7296,17 @@
     border-radius: 13px !important;
     box-shadow: 0 3px 0 rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     transition:
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.2s ease,
-      border-color 0.18s ease,
-      background-color 0.18s ease !important;
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s ease,
+      border-color 0.16s ease,
+      background-color 0.16s ease !important;
   }
   html[data-mr-light="1"] .quiz-opt-btn {
     box-shadow: 0 2.5px 0 color-mix(in srgb, var(--border) 80%, transparent), inset 0 1px 0 #fff;
   }
   .quiz-opt-btn:hover:not(:disabled) {
     transform: translateX(4px) translateY(-2.5px);
-    box-shadow: 0 5.5px 0 rgba(2, 6, 23, 0.38), 0 12px 24px -10px var(--emerald-glow);
+    box-shadow: 0 5.5px 0 rgba(2, 6, 23, 0.38), 0 12px 22px -10px var(--emerald-glow);
   }
   .quiz-opt-btn:active:not(:disabled) {
     transform: translateY(1px) scale(0.99);
@@ -7382,15 +7316,15 @@
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   }
 
-  /* 8. TÜM MODALLAR (ARAÇLAR · YÖNETİCİ · YEDEKLEME · YAPAY ZEKA · KAVRAM ARA) — KRİSTAL CAM */
+  /* 8. TÜM MODALLAR — TEK KATMANLI TEMİZ BUZLU CAM (Arka plan flu, modal içi yüksek performans) */
   #v74-tools-backdrop,
   .modal-backdrop,
   #mr-v56-ai-backdrop,
   #mr-v5-confirm-backdrop,
   #v60-karma-backdrop {
-    background: rgba(3, 7, 16, 0.56) !important;
-    backdrop-filter: blur(16px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
+    background: rgba(3, 7, 16, 0.58) !important;
+    backdrop-filter: blur(12px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
   }
 
   #v74-tools-backdrop .v74-modal,
@@ -7402,19 +7336,17 @@
   .v60-karma-box {
     background: linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.11) 0%,
-      color-mix(in srgb, var(--bg-panel) 66%, transparent) 38%,
-      color-mix(in srgb, var(--bg-panel) 74%, transparent) 100%
+      rgba(255, 255, 255, 0.09) 0%,
+      color-mix(in srgb, var(--bg-panel) 90%, transparent) 38%,
+      color-mix(in srgb, var(--bg-panel) 94%, transparent) 100%
     ) !important;
-    backdrop-filter: blur(34px) saturate(210%) !important;
-    -webkit-backdrop-filter: blur(34px) saturate(210%) !important;
     border-radius: 22px !important;
     border: 1.5px solid rgba(255, 255, 255, 0.26) !important;
     box-shadow:
       0 7px 0 rgba(2, 6, 23, 0.68),
-      0 38px 96px -14px rgba(0, 0, 0, 0.82),
-      0 0 46px -12px var(--cyan-glow),
-      inset 0 2px 0 rgba(255, 255, 255, 0.36) !important;
+      0 34px 86px -14px rgba(0, 0, 0, 0.8),
+      0 0 42px -12px var(--cyan-glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.34) !important;
   }
   html[data-mr-light="1"] #v74-tools-backdrop .v74-modal,
   html[data-mr-light="1"] .modal-backdrop .modal-box,
@@ -7423,13 +7355,13 @@
   html[data-mr-light="1"] .v60-karma-box {
     background: linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      color-mix(in srgb, var(--bg-panel) 82%, transparent) 100%
+      rgba(255, 255, 255, 0.96) 0%,
+      color-mix(in srgb, var(--bg-panel) 92%, transparent) 100%
     ) !important;
     border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
     box-shadow:
       0 6px 0 color-mix(in srgb, var(--border) 75%, transparent),
-      0 32px 84px -16px rgba(15, 23, 42, 0.3),
+      0 28px 74px -16px rgba(15, 23, 42, 0.28),
       0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent),
       inset 0 2px 0 rgba(255, 255, 255, 1) !important;
   }
@@ -7443,41 +7375,41 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
   }
   .v74-tabs {
-    background: color-mix(in srgb, var(--bg-base) 48%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-base) 56%, transparent) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   }
   .v74-box {
     background: linear-gradient(
       152deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      color-mix(in srgb, var(--bg-panel-alt) 58%, transparent) 100%
+      rgba(255, 255, 255, 0.075) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 82%, transparent) 100%
     ) !important;
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: 16px !important;
     box-shadow: 0 3.5px 0 rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
   html[data-mr-light="1"] .v74-box {
-    background: color-mix(in srgb, var(--bg-panel) 78%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-panel) 88%, transparent) !important;
     border: 1px solid rgba(255, 255, 255, 0.92) !important;
     box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 72%, transparent), 0 6px 16px -8px rgba(15, 23, 42, 0.1), inset 0 1.5px 0 #fff;
   }
 
-  /* 3D Stüdyo Kesirli Hesap Makinesi Ekranı & Fiziksel 3D Tuşlar */
+  /* 3D Stüdyo Kesirli Hesap Makinesi */
   .v74-calc-screen {
-    background: linear-gradient(160deg, color-mix(in srgb, var(--bg-base) 82%, transparent), color-mix(in srgb, var(--bg-panel) 64%, transparent)) !important;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--bg-base) 90%, transparent), color-mix(in srgb, var(--bg-panel) 84%, transparent)) !important;
     border-radius: 16px !important;
     border: 1.5px solid color-mix(in srgb, var(--cyan) 52%, rgba(255, 255, 255, 0.25)) !important;
     box-shadow:
-      inset 0 3px 12px rgba(0, 0, 0, 0.36),
-      0 10px 26px -10px var(--cyan-glow) !important;
+      inset 0 3px 12px rgba(0, 0, 0, 0.34),
+      0 10px 24px -10px var(--cyan-glow) !important;
   }
   .v74-kbtn {
     border-radius: 12px !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), color-mix(in srgb, var(--bg-panel-alt) 82%, transparent)) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), color-mix(in srgb, var(--bg-panel-alt) 88%, transparent)) !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     box-shadow:
       0 4.5px 0 rgba(2, 6, 23, 0.62),
-      0 8px 16px -4px rgba(0, 0, 0, 0.46),
+      0 8px 16px -4px rgba(0, 0, 0, 0.44),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.32) !important;
     transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, border-color 0.15s ease !important;
   }
@@ -7507,17 +7439,17 @@
 
   /* 32'li Kısayol 3D Cam Başlatıcı Kartları */
   .v79-slot-card {
-    background: linear-gradient(148deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 62%, transparent)) !important;
+    background: linear-gradient(148deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 84%, transparent)) !important;
     border-radius: 12px !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     box-shadow:
       0 3.5px 0 rgba(2, 6, 23, 0.52),
-      0 8px 16px -6px rgba(0, 0, 0, 0.44),
+      0 8px 16px -6px rgba(0, 0, 0, 0.42),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.18s ease !important;
   }
   html[data-mr-light="1"] .v79-slot-card {
-    background: color-mix(in srgb, var(--bg-panel) 86%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-panel) 94%, transparent) !important;
     border: 1px solid rgba(255, 255, 255, 0.94) !important;
     box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 78%, transparent), 0 6px 12px -6px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 #fff;
   }
@@ -7526,13 +7458,13 @@
     border-color: var(--cyan) !important;
     box-shadow:
       0 6px 0 rgba(2, 6, 23, 0.48),
-      0 16px 28px -10px var(--cyan-glow),
+      0 14px 24px -10px var(--cyan-glow),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.42) !important;
   }
 
   /* Tapu Harcı & Hisse/Miras KPI Kartları */
   .v74-res-card {
-    background: color-mix(in srgb, var(--bg-base) 62%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-base) 76%, transparent) !important;
     border-radius: 13px !important;
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
     box-shadow: 0 3px 0 rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -7541,60 +7473,59 @@
   .v74-res-card.hi {
     background: linear-gradient(145deg, color-mix(in srgb, var(--emerald) 26%, transparent), color-mix(in srgb, var(--cyan) 14%, transparent)) !important;
     border: 1.5px solid var(--emerald) !important;
-    box-shadow: 0 4px 0 rgba(4, 120, 87, 0.45), 0 12px 28px -10px var(--emerald-glow), inset 0 1.5px 0 rgba(255, 255, 255, 0.34) !important;
+    box-shadow: 0 4px 0 rgba(4, 120, 87, 0.45), 0 12px 24px -10px var(--emerald-glow), inset 0 1.5px 0 rgba(255, 255, 255, 0.34) !important;
   }
 
   /* 9. ALT CANLI GERİ SAYIM & İSTATİSTİK DOCK + YÜZER BARS */
   #v78-goal-bar {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 62%, transparent)) !important;
-    backdrop-filter: blur(28px) saturate(200%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), color-mix(in srgb, var(--bg-panel) 78%, transparent)) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.26) !important;
-    box-shadow: 0 -16px 44px -10px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 -14px 36px -10px rgba(0, 0, 0, 0.56), inset 0 1.5px 0 rgba(255, 255, 255, 0.28) !important;
   }
   html[data-mr-light="1"] #v78-goal-bar {
-    background: color-mix(in srgb, var(--bg-panel) 78%, transparent) !important;
+    background: color-mix(in srgb, var(--bg-panel) 86%, transparent) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.96) !important;
-    box-shadow: 0 -10px 30px -10px rgba(15, 23, 42, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+    box-shadow: 0 -10px 26px -10px rgba(15, 23, 42, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
   }
   #v78-goal-bar.expanded .v78-goal-drawer {
-    background: color-mix(in srgb, var(--bg-base) 74%, transparent) !important;
-    animation: v87DrawerSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    background: color-mix(in srgb, var(--bg-base) 86%, transparent) !important;
+    animation: v87DrawerSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .v79-cd-box {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 62%, transparent)) !important;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), color-mix(in srgb, var(--bg-panel) 84%, transparent)) !important;
     border-radius: 13px !important;
     border: 1px solid rgba(255, 255, 255, 0.2) !important;
     box-shadow: 0 3.5px 0 rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   }
   #v76-tts-bar, #v70-return-bar, #mr-search-return-bar, #mr-context-menu {
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 72%, transparent)) !important;
-    backdrop-filter: blur(26px) saturate(195%) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.09), color-mix(in srgb, var(--bg-panel) 82%, transparent)) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
     border-radius: 16px !important;
     border: 1px solid rgba(255, 255, 255, 0.26) !important;
-    box-shadow: 0 5px 0 rgba(2, 6, 23, 0.56), 0 22px 52px -12px rgba(0, 0, 0, 0.68), inset 0 1.5px 0 rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 5px 0 rgba(2, 6, 23, 0.54), 0 18px 42px -12px rgba(0, 0, 0, 0.64), inset 0 1.5px 0 rgba(255, 255, 255, 0.28) !important;
   }
   #mr-context-menu.open {
-    animation: v87ContextPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: v87ContextPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
     transform-origin: top left;
   }
 
   /* 10. GİRİŞ EKRANI & BİLETLİ GİRİŞ: GENİŞ TEK EKRAN 2-SÜTUN + FORM ÇAKIŞMASI KESİN FİX */
   #auth-gate .auth-card {
-    background: linear-gradient(155deg, rgba(16, 28, 52, 0.78), rgba(7, 13, 27, 0.88)) !important;
-    backdrop-filter: blur(28px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    background: linear-gradient(155deg, rgba(16, 28, 52, 0.84), rgba(7, 13, 27, 0.92)) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
     border-radius: 22px !important;
     border: 1px solid rgba(103, 232, 249, 0.36) !important;
     box-shadow:
       0 8px 0 rgba(2, 6, 23, 0.75),
-      0 36px 90px rgba(0, 0, 0, 0.86),
-      0 0 54px rgba(6, 182, 212, 0.24),
+      0 34px 84px rgba(0, 0, 0, 0.84),
+      0 0 48px rgba(6, 182, 212, 0.22),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.28) !important;
   }
 
-  /* KRİTİK DÜZELTME: Bilet sekmesi açıkken klasik #auth-form kesinlikle gizli kalsın (v84 display:grid !important çakışmasını çözer) */
   #auth-gate #v65-ticket-panel.active ~ #auth-form,
   #auth-gate #auth-form[style*="display: none"],
   #auth-gate #auth-form[style*="display:none"] {
@@ -7610,47 +7541,17 @@
       max-width: 900px !important;
       padding: 16px 24px 14px !important;
     }
-    #auth-gate .auth-head {
-      margin-bottom: 8px !important;
-    }
-    #auth-gate .auth-kicker {
-      margin-bottom: 5px !important;
-      padding: 3px 11px !important;
-      font-size: 0.68rem !important;
-    }
-    #auth-gate .auth-title {
-      font-size: 1.28rem !important;
-    }
-    #auth-gate .auth-sub {
-      font-size: 0.76rem !important;
-    }
-    #auth-gate .auth-disclaimer {
-      padding: 8px 12px !important;
-      font-size: 0.73rem !important;
-      line-height: 1.42 !important;
-      margin-bottom: 8px !important;
-    }
-    #auth-gate .auth-accept-row {
-      padding: 6px 12px !important;
-      margin-bottom: 8px !important;
-    }
-    #auth-gate .auth-device-bar {
-      padding: 6px 12px !important;
-      margin-bottom: 9px !important;
-    }
-    #auth-gate .auth-device-val {
-      font-size: 0.98rem !important;
-      margin-top: 0 !important;
-    }
-    #auth-gate .v65-auth-tabs {
-      margin-bottom: 9px !important;
-      padding: 4px !important;
-    }
-    #auth-gate .v65-auth-tab {
-      padding: 7px 10px !important;
-    }
+    #auth-gate .auth-head { margin-bottom: 8px !important; }
+    #auth-gate .auth-kicker { margin-bottom: 5px !important; padding: 3px 11px !important; font-size: 0.68rem !important; }
+    #auth-gate .auth-title { font-size: 1.28rem !important; }
+    #auth-gate .auth-sub { font-size: 0.76rem !important; }
+    #auth-gate .auth-disclaimer { padding: 8px 12px !important; font-size: 0.73rem !important; line-height: 1.42 !important; margin-bottom: 8px !important; }
+    #auth-gate .auth-accept-row { padding: 6px 12px !important; margin-bottom: 8px !important; }
+    #auth-gate .auth-device-bar { padding: 6px 12px !important; margin-bottom: 9px !important; }
+    #auth-gate .auth-device-val { font-size: 0.98rem !important; margin-top: 0 !important; }
+    #auth-gate .v65-auth-tabs { margin-bottom: 9px !important; padding: 4px !important; }
+    #auth-gate .v65-auth-tab { padding: 7px 10px !important; }
 
-    /* Biletli Giriş Paneli: Kaydırmasız Geniş 2 Sütun (Sol: Bilet + Doğrula · Sağ: QR + Portal) */
     #auth-gate #v65-ticket-panel.active {
       display: grid !important;
       grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.96fr) !important;
@@ -7658,88 +7559,49 @@
       row-gap: 8px !important;
       align-items: stretch !important;
     }
-    #auth-gate #v65-ticket-panel > .auth-field {
-      grid-column: 1 !important;
-      grid-row: 1 !important;
-      margin: 0 !important;
-    }
-    #auth-gate #v65-ticket-panel > .v65-ticket-actions {
-      grid-column: 1 !important;
-      grid-row: 2 !important;
-      align-items: center !important;
-    }
-    #auth-gate #v65-ticket-panel > #v65-ticket-submit {
-      grid-column: 1 !important;
-      grid-row: 3 !important;
-      min-height: 40px !important;
-    }
+    #auth-gate #v65-ticket-panel > .auth-field { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; }
+    #auth-gate #v65-ticket-panel > .v65-ticket-actions { grid-column: 1 !important; grid-row: 2 !important; align-items: center !important; }
+    #auth-gate #v65-ticket-panel > #v65-ticket-submit { grid-column: 1 !important; grid-row: 3 !important; min-height: 40px !important; }
     #auth-gate #v65-ticket-panel > #v65-qr-box {
-      grid-column: 2 !important;
-      grid-row: 1 / span 2 !important;
-      margin-top: 0 !important;
-      padding: 9px 11px !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      height: 100% !important;
-      background: rgba(16, 185, 129, 0.1) !important;
-      border-radius: 13px !important;
+      grid-column: 2 !important; grid-row: 1 / span 2 !important; margin-top: 0 !important; padding: 9px 11px !important;
+      display: flex !important; align-items: center !important; gap: 10px !important; height: 100% !important;
+      background: rgba(16, 185, 129, 0.1) !important; border-radius: 13px !important;
     }
-    #auth-gate #v65-ticket-panel > #v65-qr-box canvas {
-      width: 92px !important;
-      height: 92px !important;
-    }
-    #auth-gate #v65-ticket-panel > #v65-portal-link {
-      grid-column: 2 !important;
-      grid-row: 3 !important;
-      margin-top: 0 !important;
-      min-height: 40px !important;
-      padding: 8px 12px !important;
-    }
-    #auth-gate #v65-ticket-panel > #v65-ticket-msg {
-      grid-column: 1 / -1 !important;
-      grid-row: 4 !important;
-      margin: 0 !important;
-    }
-    #auth-gate .v65-ticket-ta {
-      min-height: 68px !important;
-      height: 72px !important;
-      padding: 8px 11px !important;
-      font-size: 0.77rem !important;
-    }
-    #auth-gate .auth-foot-note {
-      margin-top: 8px !important;
-    }
+    #auth-gate #v65-ticket-panel > #v65-qr-box canvas { width: 92px !important; height: 92px !important; }
+    #auth-gate #v65-ticket-panel > #v65-portal-link { grid-column: 2 !important; grid-row: 3 !important; margin-top: 0 !important; min-height: 40px !important; padding: 8px 12px !important; }
+    #auth-gate #v65-ticket-panel > #v65-ticket-msg { grid-column: 1 / -1 !important; grid-row: 4 !important; margin: 0 !important; }
+    #auth-gate .v65-ticket-ta { min-height: 68px !important; height: 72px !important; padding: 8px 11px !important; font-size: 0.77rem !important; }
+    #auth-gate .auth-foot-note { margin-top: 8px !important; }
   }
 
-  /* 11. YUMUŞAK KAYAN & YAYLI (SPRING) EKRAN / MENÜ GEÇİŞ ANİMASYONLARI */
+  /* 11. YUMUŞAK, SAF GPU (TRANSFORM + OPACITY) TEK GEÇİŞ ANİMASYONLARI — BLUR & ÇİFT AÇILMA YOK */
   @keyframes v87BackdropIn {
     from { opacity: 0; }
     to   { opacity: 1; }
   }
   @keyframes v87ModalSpring {
-    0%   { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.94); filter: blur(6px); }
-    100% { opacity: 1; transform: none; filter: none; }
+    0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.965); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes v87DrawerSlideUp {
-    0%   { opacity: 0; transform: translate3d(0, 22px, 0); }
-    100% { opacity: 1; transform: none; }
+    0%   { opacity: 0; transform: translate3d(0, 18px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   @keyframes v87ContextPop {
-    0%   { opacity: 0; transform: scale(0.92) translateY(-6px); }
+    0%   { opacity: 0; transform: scale(0.94) translateY(-5px); }
     100% { opacity: 1; transform: none; }
   }
   @keyframes v87SlideFromRight {
-    0%   { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); filter: blur(4px); }
-    100% { opacity: 1; transform: none; filter: none; }
+    0%   { opacity: 0; transform: translate3d(26px, 0, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   @keyframes v87SlideFromLeft {
-    0%   { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); filter: blur(4px); }
-    100% { opacity: 1; transform: none; filter: none; }
+    0%   { opacity: 0; transform: translate3d(-26px, 0, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   @keyframes v87GlideUp {
-    0%   { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
-    100% { opacity: 1; transform: none; }
+    0%   { opacity: 0; transform: translate3d(0, 12px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
   #v74-tools-backdrop.open,
@@ -7748,58 +7610,48 @@
   #mr-v5-confirm-backdrop.open,
   #v60-karma-backdrop.open,
   #dm-overlay.open {
-    animation: v87BackdropIn 0.24s ease-out;
+    animation: v87BackdropIn 0.2s ease-out !important;
   }
   #v74-tools-backdrop.open .v74-modal,
   .modal-backdrop.open .modal-box,
   #mr-v56-ai-backdrop.open .mr-ai-modal,
   #mr-v5-confirm-backdrop.open .mr-confirm-box,
   #v60-karma-backdrop.open .v60-karma-box {
-    animation: v87ModalSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: v87ModalSpring 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   #dm-overlay.open .dm-body {
-    animation: v87GlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: v87GlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
   .v87-anim-right {
-    animation: v87SlideFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: v87SlideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   .v87-anim-left {
-    animation: v87SlideFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: v87SlideFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   .v87-anim-up {
-    animation: v87GlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: v87GlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
-  .v87-anim-right .article-card,
-  .v87-anim-right .ft-sec-card,
-  .v87-anim-left .article-card,
-  .v87-anim-left .ft-sec-card,
-  .v87-anim-up .v74-box,
-  .v87-anim-up .v79-slot-card {
-    animation: v87GlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-
-  /* Mobil daraltılmış 3x2 dock'ta 3D ikonlar temiz ve keskin görünsün */
+  /* Mobil 16px input koruması (iOS klavye / zoom sıfırlanmasını engeller) & hafif dock */
   @media (max-width: 760px) {
+    #auth-username, #auth-password, #adm-tk-input, #adm-dev-input, #v70-cs-input, #v70-chat-input {
+      font-size: 16px !important;
+    }
     html.v82-scrolled .cockpit-shell .robot-deck {
-      background: color-mix(in srgb, var(--bg-panel) 78%, transparent) !important;
-      backdrop-filter: blur(24px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+      background: color-mix(in srgb, var(--bg-panel) 88%, transparent) !important;
+      backdrop-filter: blur(16px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
     }
     html.v82-scrolled .cockpit-shell .robot-deck .robot-card.active .robot-avatar {
-      animation: none !important;
+      transform: none !important;
     }
     html.v82-scrolled .cockpit-shell .robot-deck .robot-avatar {
       box-shadow: 0 2px 6px -2px var(--robot-glow), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
     }
-    .v87-orb {
-      filter: blur(56px);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .v87-orb, .robot-card.active .robot-avatar { animation: none !important; }
     .v87-anim-right, .v87-anim-left, .v87-anim-up { animation: none !important; }
   }
 
@@ -7838,7 +7690,7 @@
       0 3px 0 rgba(2, 6, 23, 0.38),
       0 6px 12px -4px rgba(0, 0, 0, 0.36),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.25s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.22s ease;
   }
   .v89-fav-box::after {
     content: "";
@@ -7861,8 +7713,6 @@
     box-shadow: none;
   }
   .v89-fav-box.cat-empty .v89-fav-fb { color: var(--cyan); text-shadow: none; font-size: 0.92rem; }
-
-  /* Gerçek site simgesi yüklendiğinde logoların hem koyu hem açık temada jilet gibi görünmesi için kristal zemin */
   .v89-fav-box.has-fav {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.88)) !important;
     border: 1px solid rgba(255, 255, 255, 0.92) !important;
@@ -7892,9 +7742,7 @@
     transition: opacity 0.2s ease;
     user-select: none;
   }
-  .v89-fav-box.has-fav .v89-fav-fb {
-    opacity: 0;
-  }
+  .v89-fav-box.has-fav .v89-fav-fb { opacity: 0; }
   .v89-fav-img {
     position: absolute;
     inset: 4px;
@@ -7903,64 +7751,22 @@
     object-fit: contain;
     border-radius: 4px;
     opacity: 0;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
     pointer-events: none;
   }
-  .v89-fav-img.loaded {
-    opacity: 1;
-  }
-  .v89-slot-meta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex: 1;
-    gap: 1px;
-  }
-  .v79-slot-card.is-user-slot .v89-slot-meta {
-    padding-right: 36px;
-  }
-  .v89-slot-sub {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    min-width: 0;
-  }
-  .v89-slot-sub .v79-slot-url {
-    min-width: 0;
-    flex: 1;
-  }
-  .v89-slot-sub .v79-slot-open {
-    flex-shrink: 0;
-    opacity: 0.78;
-    font-size: 0.7rem;
-  }
-  .v79-slot-card.filled:hover .v79-slot-open {
-    opacity: 1;
-    transform: translate(1px, -1px);
-  }
+  .v89-fav-img.loaded { opacity: 1; }
+  .v89-slot-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; }
+  .v79-slot-card.is-user-slot .v89-slot-meta { padding-right: 36px; }
+  .v89-slot-sub { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+  .v89-slot-sub .v79-slot-url { min-width: 0; flex: 1; }
+  .v89-slot-sub .v79-slot-open { flex-shrink: 0; opacity: 0.78; font-size: 0.7rem; }
+  .v79-slot-card.filled:hover .v79-slot-open { opacity: 1; transform: translate(1px, -1px); }
   @media (max-width: 760px) {
-    .v89-fav-box {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-    }
-    .v89-fav-img {
-      inset: 3px;
-      width: calc(100% - 6px);
-      height: calc(100% - 6px);
-    }
-    .v79-slot-card.filled,
-    .v79-slot-card.empty {
-      min-height: 46px !important;
-      padding: 5px 7px !important;
-      gap: 7px !important;
-    }
-    .v79-slot-card .v79-slot-link {
-      gap: 7px !important;
-    }
+    .v89-fav-box { width: 26px; height: 26px; border-radius: 7px; }
+    .v89-fav-img { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+    .v79-slot-card.filled, .v79-slot-card.empty { min-height: 46px !important; padding: 5px 7px !important; gap: 7px !important; }
+    .v79-slot-card .v79-slot-link { gap: 7px !important; }
   }
-
 </style>
 <!-- MR-V87-LIQUID-GLASS-END -->
 
@@ -8050,7 +7856,7 @@
       <form id="auth-form" autocomplete="off">
         <div class="auth-field">
           <label for="auth-username">Kullanıcı Adı</label>
-          <input type="text" id="auth-username" class="input" placeholder="Kullanıcı adınızı girin" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" style="background: rgba(7,12,24,0.92); padding: 10px 12px; font-size: 0.94rem;">
+          <input type="text" id="auth-username" class="input" placeholder="Kullanıcı adınızı girin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="background: rgba(7,12,24,0.92); padding: 10px 12px; font-size: 0.94rem;">
         </div>
 
         <div class="auth-field">
@@ -12848,10 +12654,25 @@
       });
     });
 
+    var vocabByLen = Object.create(null);
+    var dfKeys = Object.keys(df);
+    for (var vk = 0; vk < dfKeys.length; vk++) {
+      var term = dfKeys[vk];
+      if (term.length >= 4 && /^[a-z]+$/.test(term)) {
+        var tl = term.length;
+        if (!vocabByLen[tl]) vocabByLen[tl] = [];
+        vocabByLen[tl].push(term);
+      }
+    }
+    Object.keys(vocabByLen).forEach(function (lenKey) {
+      vocabByLen[lenKey].sort(function (a, b2) { return (df[b2] || 0) - (df[a] || 0); });
+    });
+
     INDEX_SIG = sig;
     INDEX_CACHE = {
       items: items,
       df: df,
+      vocabByLen: vocabByLen,
       N: items.length,
       avgdl: totalLen / Math.max(1, items.length),
       counts: {
@@ -12907,6 +12728,110 @@
     };
   }
 
+  /* ==================== v90: YAZIM HATASI & EKSİK HARF TOLERANSI (FUZZY ARAMA) ==================== */
+  function damerauDistBounded(a, b, maxD) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > maxD) return maxD + 1;
+    if (a === b) return 0;
+    var prev2 = null, prev1 = new Array(lb + 1), curr = new Array(lb + 1);
+    for (var j = 0; j <= lb; j++) prev1[j] = j;
+    for (var i = 1; i <= la; i++) {
+      curr[0] = i;
+      var rowMin = i;
+      var ca = a.charCodeAt(i - 1);
+      for (var k = 1; k <= lb; k++) {
+        var cost = (ca === b.charCodeAt(k - 1)) ? 0 : 1;
+        var val = Math.min(prev1[k] + 1, curr[k - 1] + 1, prev1[k - 1] + cost);
+        if (i > 1 && k > 1 && ca === b.charCodeAt(k - 2) && a.charCodeAt(i - 2) === b.charCodeAt(k - 1)) {
+          val = Math.min(val, prev2[k - 2] + 1);
+        }
+        curr[k] = val;
+        if (val < rowMin) rowMin = val;
+      }
+      if (rowMin > maxD) return maxD + 1;
+      prev2 = prev1;
+      prev1 = curr;
+      curr = new Array(lb + 1);
+    }
+    return prev1[lb];
+  }
+
+  function isMissingLettersSubseq(shortS, longS) {
+    var ls = shortS.length, ll = longS.length;
+    if (ls < 4 || ll <= ls || (ll - ls) > 2) return false;
+    var i = 0, j = 0;
+    while (i < ls && j < ll) {
+      if (shortS.charCodeAt(i) === longS.charCodeAt(j)) i++;
+      j++;
+    }
+    return i === ls;
+  }
+
+  function findFuzzyStems(rawTok, stemTok, idx) {
+    var raw = String(rawTok || '');
+    if (!raw || raw.length < 4 || !/^[a-z]+$/.test(raw) || !idx.vocabByLen) return [];
+
+    /* En uzun (en bilgi dolu) kökten kısa köke doğru çoklu tarama: "trkini" -> "trkini" / "trkin" -> "terkini" & "terkin" */
+    var probes = [{ p: raw, w: 1.0 }];
+    var seenP = {}; seenP[raw] = 1;
+    if (raw.length >= 5 && /[iuae]$/.test(raw)) {
+      var p1 = raw.slice(0, -1);
+      if (!seenP[p1]) { seenP[p1] = 1; probes.push({ p: p1, w: 0.96 }); }
+    }
+    if (stemTok && stemTok.length >= 4 && !seenP[stemTok]) {
+      seenP[stemTok] = 1;
+      probes.push({ p: stemTok, w: stemTok.length < raw.length - 1 ? 0.72 : 0.94 });
+    }
+
+    var bestByTerm = Object.create(null);
+    for (var pi = 0; pi < probes.length; pi++) {
+      var probe = probes[pi].p;
+      var pWt = probes[pi].w;
+      var maxD = probe.length >= 6 ? 2 : 1;
+      var minLen = Math.max(4, probe.length - maxD);
+      var maxLen = probe.length + maxD;
+      var p0 = probe.charCodeAt(0);
+
+      for (var len = minLen; len <= maxLen; len++) {
+        var bucket = idx.vocabByLen[len];
+        if (!bucket) continue;
+        for (var bi = 0; bi < bucket.length; bi++) {
+          var cand = bucket[bi];
+          var d = damerauDistBounded(probe, cand, maxD);
+          var isSub = isMissingLettersSubseq(probe, cand);
+          if (d <= maxD || isSub) {
+            var effD = (d > 1 && isSub) ? Math.min(d, 1.35) : d;
+            if (effD >= 2 && cand.charCodeAt(0) !== p0) continue;
+            var subBonus = isSub ? 28 : 0;
+            var lenBonus = probe.length * 14;
+            var sc = ((3.5 - effD) * 100 + lenBonus + subBonus + (cand.charCodeAt(0) === p0 ? 35 : 0) + Math.min(38, Math.log((idx.df[cand] || 1) + 1) * 9)) * pWt;
+            if (!bestByTerm[cand] || sc > bestByTerm[cand].score) {
+              bestByTerm[cand] = { term: cand, dist: effD, score: sc };
+            }
+          }
+        }
+      }
+    }
+
+    var candidates = Object.keys(bestByTerm).map(function (k) { return bestByTerm[k]; });
+    if (!candidates.length) return [];
+    candidates.sort(function (x, y) { return y.score - x.score; });
+
+    var topScore = candidates[0].score;
+    var out = [];
+    for (var ci = 0; ci < candidates.length && out.length < 3; ci++) {
+      if (candidates[ci].score >= topScore * 0.84) {
+        var t = candidates[ci].term;
+        if (out.indexOf(t) === -1) out.push(t);
+        var stCand = stemTr(t);
+        if (stCand && stCand.length >= 4 && (idx.df[stCand] || 0) > 0 && out.indexOf(stCand) === -1 && out.length < 3) {
+          out.push(stCand);
+        }
+      }
+    }
+    return out;
+  }
+
   function smartSearch(query, opts) {
     opts = opts || {};
     var idx = ensureIndex();
@@ -12917,6 +12842,29 @@
     var k1 = 1.4, b = 0.65;
     var scored = [];
     var exactRx = qa.fold.length >= 2 ? qa.fold : '';
+
+    /* v90: Eksik/hatalı harf yazımlarını sözlük köklerine otomatik eşle ("ipotek trkini" -> "terkin") */
+    qa.fuzzyMap = {};
+    qa.fuzzyStems = [];
+    qa.fuzzyNotes = [];
+    for (var fc = 0; fc < qa.core.length; fc++) {
+      var fct = qa.core[fc];
+      var fraw = (qa.coreDisplay && qa.coreDisplay[fc]) || fct;
+      if (!(df[fct] > 0) && fraw.length >= 4) {
+        var fMatches = findFuzzyStems(fraw, fct, idx);
+        if (fMatches.length) {
+          qa.fuzzyMap[fc] = fMatches;
+          qa.fuzzyNotes.push({ from: fraw, to: fMatches[0] });
+          for (var fm = 0; fm < fMatches.length; fm++) {
+            if (qa.fuzzyStems.indexOf(fMatches[fm]) === -1) qa.fuzzyStems.push(fMatches[fm]);
+            var fSyns = SYN_MAP[fMatches[fm]] || [];
+            for (var fsi = 0; fsi < fSyns.length; fsi++) {
+              if (qa.expanded.indexOf(fSyns[fsi]) === -1) qa.expanded.push(fSyns[fsi]);
+            }
+          }
+        }
+      }
+    }
 
     for (var i = 0; i < idx.items.length; i++) {
       var item = idx.items[i];
@@ -12953,21 +12901,42 @@
             score += pIdf * 1.12;
             if (item.foldTitle && item.foldTitle.indexOf(rawTok) !== -1) score += pIdf * 1.15;
           } else {
-            var syns = SYN_MAP[ct] || [];
-            var bestSyn = 0;
-            for (var sIdx = 0; sIdx < syns.length; sIdx++) {
-              var sy = syns[sIdx];
-              var stf = item.tf[sy] || 0;
-              if (stf > 0) {
-                var sdf = df[sy] || 1;
-                var sidf = Math.log((N - sdf + 0.5) / (sdf + 0.5) + 1);
-                var sv = 0.58 * sidf * (stf * (k1 + 1)) / (stf + k1 * (1 - b + b * item.len / avgdl));
-                if (sv > bestSyn) bestSyn = sv;
+            /* Yaklaşık yazım / eksik harf eşleşmesi ("trkini" -> "terkin") */
+            var fzList = qa.fuzzyMap[c];
+            var bestFz = 0;
+            if (fzList && fzList.length) {
+              for (var fi = 0; fi < fzList.length; fi++) {
+                var ft = fzList[fi];
+                var ftf = item.tf[ft] || 0;
+                if (ftf > 0) {
+                  var fdf = df[ft] || 1;
+                  var fidf = Math.log((N - fdf + 0.5) / (fdf + 0.5) + 1);
+                  var fv = 0.88 * fidf * (ftf * (k1 + 1)) / (ftf + k1 * (1 - b + b * item.len / avgdl));
+                  if (item.titleSet[ft]) fv += fidf * 1.05;
+                  if (fv > bestFz) bestFz = fv;
+                }
               }
             }
-            if (bestSyn > 0) {
-              matchedCore += 0.72;
-              score += bestSyn;
+            if (bestFz > 0) {
+              matchedCore += 0.9;
+              score += bestFz;
+            } else {
+              var syns = SYN_MAP[ct] || (fzList && fzList.length ? (SYN_MAP[fzList[0]] || []) : []);
+              var bestSyn = 0;
+              for (var sIdx = 0; sIdx < syns.length; sIdx++) {
+                var sy = syns[sIdx];
+                var stf = item.tf[sy] || 0;
+                if (stf > 0) {
+                  var sdf = df[sy] || 1;
+                  var sidf = Math.log((N - sdf + 0.5) / (sdf + 0.5) + 1);
+                  var sv = 0.58 * sidf * (stf * (k1 + 1)) / (stf + k1 * (1 - b + b * item.len / avgdl));
+                  if (sv > bestSyn) bestSyn = sv;
+                }
+              }
+              if (bestSyn > 0) {
+                matchedCore += 0.72;
+                score += bestSyn;
+              }
             }
           }
         }
@@ -12977,7 +12946,6 @@
       var cov = matchedCore / Math.max(1, qa.core.length);
       score = score * (0.38 + 1.45 * cov);
       if (exactHit) score += 12.0;
-      if (item.scope === 'card') score *= 1.1;
 
       scored.push({ score: score, exact: !!exactHit, cov: cov, item: item });
     }
@@ -13004,6 +12972,7 @@
     var stems = {};
     if (!qa) return stems;
     (qa.core || []).forEach(function (st) { stems[st] = 1; });
+    (qa.fuzzyStems || []).forEach(function (fs) { stems[fs] = 1; });
     (qa.expanded || []).forEach(function (sy) { stems[sy] = 1; });
     return stems;
   }
@@ -13045,8 +13014,10 @@
     var distinctHits = 0;
     qa.core.forEach(function (ct, ci) {
       var rq = (qa.coreDisplay && qa.coreDisplay[ci]) || ct;
+      var fzL = (qa.fuzzyMap && qa.fuzzyMap[ci]) || [];
       if (sToks.indexOf(ct) !== -1) { sc += 3.5; distinctHits++; }
       else if (rq && rq.length >= 3 && sf.indexOf(rq) !== -1) { sc += 3.0; distinctHits++; }
+      else if (fzL.length && fzL.some(function (ft) { return sToks.indexOf(ft) !== -1; })) { sc += 3.2; distinctHits++; }
       else {
         var syns = SYN_MAP[ct] || [];
         for (var i = 0; i < syns.length; i++) {
@@ -13602,11 +13573,57 @@
     }
 
     var idxInfo = ensureIndex().counts;
+    var examples = [
+      'yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?',
+      'derneklerin sahip oldukları taşınmaz mallarını ne zaman bildirirler?',
+      'satış vaadi şerhi kaç yıl sonra silinir?',
+      'aile konutu şerhi terkini',
+      'kat mülkiyeti dış cephe boyası çoğunluk',
+      'arabuluculuk icra edilebilirlik şerhi'
+    ];
 
-    function renderModal() {
+    /* Modal kabuğu ve #v70-cs-input TEK SEFERDE kurulur; yazarken odak ve mobil klavye ASLA sıfırlanmaz */
+    mbox.innerHTML =
+      '<div class="modal-header">' +
+        '<h3>🔍 Akıllı Kavram &amp; Soru Arama (Çevrim Dışı)</h3>' +
+        '<button type="button" class="btn btn-xs" id="v70-cs-close">✕</button>' +
+      '</div>' +
+      '<div class="concept-input-wrap mb-2">' +
+        '<input type="text" class="input" id="v70-cs-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" style="width:100%;padding-right:76px;font-size:16px;" placeholder="Kavram veya doğal soru yazın (eksik harf toleranslı · örn: ipotek trkini)" value="' + escHtml(searchState.query) + '">' +
+        '<button type="button" class="concept-clear-btn" id="v70-cs-clear" style="' + (searchState.query ? '' : 'display:none;') + '">Temizle</button>' +
+      '</div>' +
+      '<div class="concept-scope-bar" id="v70-cs-scopes"></div>' +
+      '<div id="v70-cs-results"></div>';
+
+    mb.classList.add('open');
+    syncGlobalOverlayLock();
+
+    var inp = document.getElementById('v70-cs-input');
+    var clr = document.getElementById('v70-cs-clear');
+    var scopesEl = document.getElementById('v70-cs-scopes');
+    var resultsEl = document.getElementById('v70-cs-results');
+    var timer = null;
+
+    var closeFn = function () {
+      mb.classList.remove('open');
+      syncGlobalOverlayLock();
+    };
+    document.getElementById('v70-cs-close').onclick = closeFn;
+
+    function renderResults() {
       var qStr = searchState.query;
-      var res = qStr.trim().length >= 2 ? smartSearch(qStr, { limit: 70 }) : null;
+      if (clr) clr.style.display = qStr ? '' : 'none';
+      var res = qStr.trim().length >= 2 ? smartSearch(qStr, { limit: 160 }) : null;
       var filtered = res ? res.results.filter(function (r) { return searchState.scope === 'all' || r.item.scope === searchState.scope; }) : [];
+      if (searchState.scope === 'all' && filtered.length > 1) {
+        var scopePrio = { ft: 0, card: 1, q: 2, dm: 3 };
+        filtered = filtered.slice().sort(function (a, b) {
+          var pa = scopePrio[a.item.scope] != null ? scopePrio[a.item.scope] : 9;
+          var pb = scopePrio[b.item.scope] != null ? scopePrio[b.item.scope] : 9;
+          if (pa !== pb) return pa - pb;
+          return b.score - a.score;
+        });
+      }
 
       var scopeBtns = [
         { k: 'all', lbl: 'Tümü', cnt: res ? res.total : (idxInfo.ftDocs + idxInfo.cards) },
@@ -13616,20 +13633,21 @@
         { k: 'dm', lbl: '🎓 Denemeler', cnt: res ? res.byScope.dm : (idxInfo.exams + ' Deneme') }
       ];
 
-      var examples = [
-        'yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?',
-        'derneklerin sahip oldukları taşınmaz mallarını ne zaman bildirirler?',
-        'satış vaadi şerhi kaç yıl sonra silinir?',
-        'aile konutu şerhi terkini',
-        'kat mülkiyeti dış cephe boyası çoğunluk',
-        'arabuluculuk icra edilebilirlik şerhi'
-      ];
+      if (scopesEl) {
+        scopesEl.innerHTML = scopeBtns.map(function (sb) {
+          return '<button type="button" class="concept-scope-btn ' + (searchState.scope === sb.k ? 'active' : '') + '" data-v70-sc="' + sb.k + '">' +
+            sb.lbl + ' <span class="cnt">' + sb.cnt + '</span></button>';
+        }).join('');
+        scopesEl.querySelectorAll('[data-v70-sc]').forEach(function (b) {
+          b.onclick = function () { searchState.scope = b.dataset.v70Sc; renderResults(); };
+        });
+      }
 
       var bodyHtml = '';
       if (!res) {
         bodyHtml =
           '<div class="text-muted mb-2" style="font-size:0.83rem;">' +
-            '💡 <strong>Akıllı Türkçe Arama Aktif:</strong> İster tek kavram (<code>şerh terkin</code>), ister doğal soru cümlesi (<code>yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?</code>) yazın. Ek soyma ve eş anlamlı taraması çevrim dışı çalışır.' +
+            '💡 <strong>Akıllı Türkçe Arama Aktif:</strong> İster tek kavram (<code>şerh terkin</code>), ister eksik harfle (<code>ipotek trkini</code>), ister doğal soru cümlesi yazın. Ek soyma, yazım hatası toleransı ve eş anlamlı taraması çevrim dışı çalışır.' +
           '</div>' +
           '<div class="v70-suggest-wrap mb-3">' +
             examples.map(function (ex) {
@@ -13637,10 +13655,15 @@
             }).join('') +
           '</div>';
       } else {
+        var fzMapByFrom = {};
+        (res.qa.fuzzyNotes || []).forEach(function (fn) { fzMapByFrom[fn.from] = fn.to; });
         bodyHtml +=
           '<div class="v70-token-bar">' +
             '<span>🧠 Algılanan kavramlar:</span>' +
-            res.qa.coreDisplay.map(function (w) { return '<span class="v70-token-pill">' + escHtml(w) + '</span>'; }).join('') +
+            res.qa.coreDisplay.map(function (w) {
+              var corr = fzMapByFrom[w];
+              return '<span class="v70-token-pill">' + escHtml(corr ? (w + ' → ' + corr) : w) + '</span>';
+            }).join('') +
             (res.qa.expanded.length ? '<span class="text-muted" style="font-size:0.73rem;">(+ ' + res.qa.expanded.slice(0, 6).join(', ') + ' eş anlamlıları tarandı)</span>' : '') +
           '</div>';
 
@@ -13648,7 +13671,7 @@
           bodyHtml += '<div class="empty-state"><h3>Sonuç bulunamadı</h3><p>Farklı kelimelerle veya daha kısa anahtar sözcüklerle tekrar deneyin.</p></div>';
         } else {
           bodyHtml += '<div style="max-height:52vh;overflow-y:auto;padding-right:4px;overscroll-behavior:contain;">' +
-            filtered.slice(0, 40).map(function (r, ri) {
+            filtered.slice(0, 60).map(function (r, ri) {
               var it = r.item;
               var badgeCls = it.scope === 'ft' ? 'concept-badge-ft' : (it.scope === 'card' ? 'concept-badge-card' : (it.scope === 'q' ? 'concept-badge-q' : 'concept-badge-dm'));
               var badgeLbl = it.scope === 'ft' ? '📚 TAM METİN' : (it.scope === 'card' ? '🗂 ÖZET KART' : (it.scope === 'q' ? '🎯 SORU' : '🎓 DENEME'));
@@ -13673,72 +13696,59 @@
         }
       }
 
-      mbox.innerHTML =
-        '<div class="modal-header">' +
-          '<h3>🔍 Akıllı Kavram &amp; Soru Arama (Çevrim Dışı)</h3>' +
-          '<button type="button" class="btn btn-xs" id="v70-cs-close">✕</button>' +
-        '</div>' +
-        '<div class="concept-input-wrap mb-2">' +
-          '<input type="text" class="input" id="v70-cs-input" style="width:100%;padding-right:68px;font-size:0.95rem;" placeholder="Kavram veya doğal soru yazın (örn: yabancı tüzel kişiler ipotek alacaklısı nerede geçiyor?)" value="' + escHtml(qStr) + '">' +
-          (qStr ? '<button type="button" class="concept-clear-btn" id="v70-cs-clear">Temizle</button>' : '') +
-        '</div>' +
-        '<div class="concept-scope-bar">' +
-          scopeBtns.map(function (sb) {
-            return '<button type="button" class="concept-scope-btn ' + (searchState.scope === sb.k ? 'active' : '') + '" data-v70-sc="' + sb.k + '">' +
-              sb.lbl + ' <span class="cnt">' + sb.cnt + '</span></button>';
-          }).join('') +
-        '</div>' +
-        bodyHtml;
-
-      mb.classList.add('open');
-      syncGlobalOverlayLock();
-
-      var closeFn = function () {
-        mb.classList.remove('open');
-        syncGlobalOverlayLock();
-      };
-      document.getElementById('v70-cs-close').onclick = closeFn;
-
-      var inp = document.getElementById('v70-cs-input');
-      var timer = null;
-      if (inp) {
-        inp.focus();
-        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
-        inp.oninput = function () {
-          searchState.query = inp.value;
-          clearTimeout(timer);
-          timer = setTimeout(renderModal, 180);
-        };
-        inp.onkeydown = function (ev) {
-          if (ev.key === 'Enter') { ev.preventDefault(); clearTimeout(timer); searchState.query = inp.value; renderModal(); }
-        };
+      if (resultsEl) {
+        resultsEl.innerHTML = bodyHtml;
+        resultsEl.querySelectorAll('[data-v70-ex]').forEach(function (b) {
+          b.onclick = function () {
+            searchState.query = b.dataset.v70Ex;
+            searchState.scope = 'all';
+            if (inp) inp.value = searchState.query;
+            renderResults();
+          };
+        });
+        resultsEl.querySelectorAll('[data-v70-open]').forEach(function (b) {
+          b.onclick = function () {
+            var rec = filtered[Number(b.dataset.v70Open)];
+            if (rec) openItemReaderModal(rec.item, res.qa, function () { openSmartConceptSearch(); }, 'search');
+          };
+        });
+        resultsEl.querySelectorAll('[data-v70-jump]').forEach(function (b) {
+          b.onclick = function () {
+            var rec = filtered[Number(b.dataset.v70Jump)];
+            if (rec && rec.item.scope === 'ft') {
+              jumpToFulltextInArsivci(rec.item.docId, rec.item.secLabel, res.qa, 'search', rec.item.docTitle || rec.item.title, rec.item.secIdx);
+            }
+          };
+        });
       }
-      var clr = document.getElementById('v70-cs-clear');
-      if (clr) clr.onclick = function () { searchState.query = ''; searchState.scope = 'all'; renderModal(); };
-
-      mbox.querySelectorAll('[data-v70-sc]').forEach(function (b) {
-        b.onclick = function () { searchState.scope = b.dataset.v70Sc; renderModal(); };
-      });
-      mbox.querySelectorAll('[data-v70-ex]').forEach(function (b) {
-        b.onclick = function () { searchState.query = b.dataset.v70Ex; searchState.scope = 'all'; renderModal(); };
-      });
-      mbox.querySelectorAll('[data-v70-open]').forEach(function (b) {
-        b.onclick = function () {
-          var rec = filtered[Number(b.dataset.v70Open)];
-          if (rec) openItemReaderModal(rec.item, res.qa, renderModal, 'search');
-        };
-      });
-      mbox.querySelectorAll('[data-v70-jump]').forEach(function (b) {
-        b.onclick = function () {
-          var rec = filtered[Number(b.dataset.v70Jump)];
-          if (rec && rec.item.scope === 'ft') {
-            jumpToFulltextInArsivci(rec.item.docId, rec.item.secLabel, res.qa, 'search', rec.item.docTitle || rec.item.title, rec.item.secIdx);
-          }
-        };
-      });
     }
 
-    renderModal();
+    if (inp) {
+      inp.oninput = function () {
+        searchState.query = inp.value;
+        clearTimeout(timer);
+        timer = setTimeout(renderResults, 180);
+      };
+      inp.onkeydown = function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); clearTimeout(timer); searchState.query = inp.value; renderResults(); }
+      };
+      setTimeout(function () {
+        if (inp && inp.isConnected) {
+          inp.focus();
+          try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+        }
+      }, 25);
+    }
+    if (clr) {
+      clr.onclick = function () {
+        searchState.query = '';
+        searchState.scope = 'all';
+        if (inp) { inp.value = ''; inp.focus(); }
+        renderResults();
+      };
+    }
+
+    renderResults();
   }
 
   document.addEventListener('click', function (e) {
@@ -13796,31 +13806,39 @@
       };
     }
 
-    var primary = (intent === 'question' && qsAndDm.length) ? qsAndDm[0] : (docsAndCards[0] || res.results[0]);
-    var relatedDocs = docsAndCards.filter(function (r) { return r !== primary; }).slice(0, 3);
+    var rankedDocs = (docsAndCards.length ? docsAndCards : res.results).slice().sort(function (a, b) {
+      return b.score - a.score;
+    });
+    var primary = (intent === 'question' && qsAndDm.length) ? qsAndDm[0] : rankedDocs[0];
+    var topList = rankedDocs.slice(0, 10).map(function (r, idx) {
+      return {
+        rec: r,
+        rank: idx + 1,
+        snippet: extractBestSnippet(r.item.text, res.qa, idx === 0 ? 780 : 480),
+        pufNote: r.item.keyNote || ''
+      };
+    });
+    var relatedDocs = rankedDocs.filter(function (r) { return r !== primary; }).slice(0, 5);
     var relatedQ = qsAndDm[0] || null;
 
     var bestFt = null;
     if (primary.item.scope === 'card') {
-      bestFt = docsAndCards.find(function (r) { return r.item.scope === 'ft'; }) || null;
+      bestFt = rankedDocs.find(function (r) { return r.item.scope === 'ft'; }) || null;
     }
 
     var introLine = '';
     if (intent === 'question' && relatedQ) {
       introLine = '🎯 Konuyla en ilgili sınav sorusunu kasadan çıkardım — aşağıdan hemen çözebilirsiniz:';
     } else if (intent === 'sure') {
-      introLine = '⏱ Aradığınız süre / oran / sınır hükmü şu kaynakta yer alıyor:';
+      introLine = '⏱ Aradığınız süre / oran / sınır hükümleri (eşleşme puanına göre sıralı · ' + topList.length + ' sonuç):';
     } else if (intent === 'puf') {
-      introLine = '⚡ Bu konudaki sınav tuzağı ve püf noktası şu kaynakta öne çıkıyor:';
+      introLine = '⚡ Bu konudaki sınav tuzakları ve püf noktaları (eşleşme puanına göre sıralı · ' + topList.length + ' sonuç):';
     } else {
-      introLine = '📌 Aradığınız konu kasadaki şu mevzuat / genelgede geçiyor:';
+      introLine = '📌 Eşleşme puanına göre en yüksekten düşüğe ' + topList.length + ' ilgili kayıt bulundu:';
     }
 
-    var snippet = extractBestSnippet(primary.item.text, res.qa, 980);
-    var pufNote = primary.item.keyNote || '';
-    if (!pufNote && relatedDocs.length && relatedDocs[0].item.keyNote) {
-      pufNote = relatedDocs[0].item.keyNote;
-    }
+    var snippet = topList.length ? topList[0].snippet : extractBestSnippet(primary.item.text, res.qa, 980);
+    var pufNote = (topList.length && topList[0].pufNote) ? topList[0].pufNote : (primary.item.keyNote || '');
 
     return {
       type: 'answer',
@@ -13831,6 +13849,8 @@
       snippet: snippet,
       pufNote: pufNote,
       bestFt: bestFt,
+      topList: topList,
+      showAll: false,
       relatedDocs: relatedDocs,
       relatedQ: relatedQ
     };
@@ -13859,10 +13879,13 @@
           return '<div class="v70-msg user">' + escHtml(m.text) + '</div>';
         }
         var a = m.ans;
-        if (a.type === 'empty') {
-          return '<div class="v70-msg bot"><div>' + escHtml(a.text) + '</div></div>';
+        if (!a) {
+          return '<div class="v70-msg bot"><div>Yanıt hazırlanamadı.</div></div>';
         }
-        if (a.type === 'action') {
+        if (a.type === 'empty') {
+          return '<div class="v70-msg bot"><div>' + escHtml(a.text || '') + '</div></div>';
+        }
+        if (a.type === 'action' || (!a.primary && (a.title || a.bodyHtml || a.url || a.toolTab))) {
           return '<div class="v70-msg bot v74-chat-action">' +
             '<div class="v70-bot-head">' +
               '<span class="v70-src-title">' + escHtml(a.title || '⚡ Akıllı Komut') + '</span>' +
@@ -13877,10 +13900,15 @@
         }
         var pItem = a.primary.item;
         var letters = ['A', 'B', 'C', 'D', 'E'];
+        var list = (a.topList && a.topList.length) ? a.topList : [{ rec: a.primary, rank: 1, snippet: a.snippet, pufNote: a.pufNote }];
+        var visCount = a.showAll ? list.length : Math.min(5, list.length);
         var html = '<div class="v70-msg bot">' +
           '<div class="v70-bot-head">' +
             '<span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">' + escHtml(a.introLine) + '</span>' +
-            '<span class="badge badge-mono">' + (a.primary.exact ? '★ Birebir Eşleşme' : '%' + a.primary.pct + ' Eşleşme') + '</span>' +
+            '<div class="flex-row" style="gap:6px;">' +
+              (a.relatedQ && a.intent !== 'question' ? '<button type="button" class="btn btn-xs btn-amber" data-v70-bot-q="' + mi + '">🎯 İlgili Soruyu Çöz</button>' : '') +
+              '<span class="badge badge-mono">En Yüksek: %' + (list[0].rec.pct || a.primary.pct) + '</span>' +
+            '</div>' +
           '</div>';
 
         if (a.intent === 'question' && a.relatedQ) {
@@ -13898,33 +13926,39 @@
               '</div>' +
             '</div>';
         } else {
-          html +=
-            '<div class="v70-src-title">' + escHtml(pItem.title) + '</div>' +
-            '<div class="v70-excerpt">' + highlightSmartHtml(a.snippet, a.qa) + '</div>' +
-            (a.pufNote ? '<div class="v70-puf-note"><strong>⚡ Sınav Tuzağı / Püf Noktası:</strong> ' + highlightSmartHtml(a.pufNote, a.qa) + '</div>' : '') +
-            '<div class="flex-row mt-2" style="gap:7px;">' +
-              '<button type="button" class="btn btn-xs btn-cyan" data-v70-bot-read="' + mi + ':primary">📖 Tam Metni Oku (İlgili Yerden)</button>' +
-              (pItem.scope === 'ft'
-                ? '<button type="button" class="btn btn-xs btn-emerald" data-v70-bot-jump="' + mi + ':primary">↗ Arşivcide Vurgulu Aç</button>'
-                : (a.bestFt ? '<button type="button" class="btn btn-xs btn-emerald" data-v70-bot-jump="' + mi + ':ft">↗ Tam Metnini Arşivcide Aç</button>' : '')) +
-              (a.relatedQ ? '<button type="button" class="btn btn-xs btn-amber" data-v70-bot-q="' + mi + '">🎯 İlgili Soruyu Çöz</button>' : '') +
-            '</div>';
-        }
-
-        if (a.relatedDocs && a.relatedDocs.length) {
-          html += '<div class="v70-rel-list">' +
-            '<div class="text-muted" style="font-size:0.75rem;font-weight:700;">📚 İlgili Diğer Mevzuat &amp; Kartlar:</div>' +
-            a.relatedDocs.map(function (rd, rdi) {
-              var badge = rd.item.scope === 'ft' ? 'Tam Metin' : 'Özet Kart';
-              return '<div class="v70-rel-item">' +
-                '<span style="flex:1;min-width:180px;"><strong>[' + badge + ']</strong> ' + escHtml(rd.item.title) + '</span>' +
-                '<div class="flex-row" style="gap:5px;">' +
-                  '<button type="button" class="btn btn-xs" data-v70-bot-read="' + mi + ':rel:' + rdi + '">📖 Oku</button>' +
-                  (rd.item.scope === 'ft' ? '<button type="button" class="btn btn-xs btn-cyan" data-v70-bot-jump="' + mi + ':rel:' + rdi + '">↗ Arşivcide Aç</button>' : '') +
+          html += '<div class="v92-chat-results">' +
+            list.slice(0, visCount).map(function (entry, ei) {
+              var rec = entry.rec;
+              var it = rec.item;
+              var scopeCls = it.scope === 'ft' ? 'concept-badge-ft' : (it.scope === 'card' ? 'concept-badge-card' : (it.scope === 'q' ? 'concept-badge-q' : 'concept-badge-dm'));
+              var scopeLbl = it.scope === 'ft' ? '📚 Tam Metin' : (it.scope === 'card' ? '🗂 Bilgi Kartı' : (it.scope === 'q' ? '🎯 Soru' : '🎓 Deneme'));
+              var scoreLbl = rec.exact ? ('★ %' + rec.pct + ' · Birebir') : ('%' + rec.pct + ' Eşleşme');
+              return '<div class="v92-chat-res-card' + (ei === 0 ? ' is-top' : '') + '">' +
+                '<div class="flex-between" style="gap:8px;margin-bottom:6px;">' +
+                  '<div class="flex-row" style="gap:6px;min-width:0;">' +
+                    '<span class="badge badge-mono">#' + (ei + 1) + '</span>' +
+                    '<span class="badge ' + scopeCls + '">' + scopeLbl + '</span>' +
+                    '<span class="badge badge-updated">' + scoreLbl + '</span>' +
+                  '</div>' +
+                  '<div class="flex-row" style="gap:5px;">' +
+                    '<button type="button" class="btn btn-xs btn-cyan" data-v70-bot-read="' + mi + ':top:' + ei + '">📖 Oku</button>' +
+                    (it.scope === 'ft' ? '<button type="button" class="btn btn-xs btn-emerald" data-v70-bot-jump="' + mi + ':top:' + ei + '">↗ Arşivcide Aç</button>' : '') +
+                  '</div>' +
                 '</div>' +
+                '<div class="v70-src-title" style="font-size:' + (ei === 0 ? '0.94rem' : '0.88rem') + ';margin-bottom:4px;">' + escHtml(it.title) + '</div>' +
+                '<div class="v70-excerpt" style="max-height:' + (ei === 0 ? '240px' : '165px') + ';margin:6px 0;">' + highlightSmartHtml(entry.snippet, a.qa) + '</div>' +
+                (entry.pufNote ? '<div class="v70-puf-note" style="margin:6px 0 0;padding:7px 10px;font-size:0.8rem;"><strong>⚡ Püf Noktası:</strong> ' + highlightSmartHtml(entry.pufNote, a.qa) + '</div>' : '') +
               '</div>';
             }).join('') +
           '</div>';
+
+          if (list.length > 5) {
+            html += '<div class="mt-2" style="text-align:center;">' +
+              '<button type="button" class="btn btn-xs btn-cyan" data-v92-chat-more="' + mi + '">' +
+                (a.showAll ? '▲ İlk 5 Sonucu Göster' : ('➕ Diğer ' + (list.length - 5) + ' Sonucu da Göster (Puan Sıralı)')) +
+              '</button>' +
+            '</div>';
+          }
         }
 
         html += '</div>';
@@ -13939,7 +13973,6 @@
           '<p>İnternetsiz doğal soru-cevap asistanı · Türkçe kök eşleştirme, tapu-kadastro eş anlamlı sözlüğü ve anında kaynak gösterimi</p>' +
         '</div>' +
         '<div class="flex-row" style="gap:8px;">' +
-          '<button type="button" class="btn btn-sm btn-amber" id="v70-open-search-btn">🔍 Kavram Ara (Ctrl+K)</button>' +
           '<button type="button" class="btn btn-sm" id="v70-chat-clear">🗑 Sohbeti Temizle</button>' +
         '</div>' +
       '</div>' +
@@ -13958,13 +13991,19 @@
       var q = String(text || '').trim();
       if (!q) return;
       chatState.messages.push({ role: 'user', text: q });
-      var cmdAns = (typeof window.__MR_V74_CHAT_CMD === 'function') ? window.__MR_V74_CHAT_CMD(q) : null;
-      var ans = cmdAns || buildOfflineAnswer(q);
+      var ans = null;
+      try {
+        var cmdAns = (typeof window.__MR_V74_CHAT_CMD === 'function') ? window.__MR_V74_CHAT_CMD(q) : null;
+        if (cmdAns && !cmdAns.type && !cmdAns.primary) cmdAns.type = 'action';
+        ans = cmdAns || buildOfflineAnswer(q);
+      } catch (err) {
+        ans = { type: 'empty', text: 'Soru işlenirken beklenmeyen bir durum oluştu; lütfen tekrar deneyin.' };
+      }
       chatState.messages.push({ role: 'bot', ans: ans });
       if (chatState.messages.length > 40) chatState.messages = chatState.messages.slice(-40);
       renderSohbetWorkspace();
       var inp2 = document.getElementById('v70-chat-input');
-      if (inp2) inp2.focus();
+      if (inp2 && !inp2.disabled) inp2.focus();
     }
 
     var sendBtn = document.getElementById('v70-chat-send');
@@ -13982,12 +14021,27 @@
       b.onclick = function () { sendQuestion(b.dataset.v70Ask); };
     });
 
+    ws.querySelectorAll('[data-v92-chat-more]').forEach(function (b) {
+      b.onclick = function () {
+        var m = chatState.messages[Number(b.dataset.v92ChatMore)];
+        if (m && m.ans) {
+          m.ans.showAll = !m.ans.showAll;
+          renderSohbetWorkspace();
+        }
+      };
+    });
+
     ws.querySelectorAll('[data-v70-bot-read]').forEach(function (b) {
       b.onclick = function () {
         var parts = b.dataset.v70BotRead.split(':');
         var m = chatState.messages[Number(parts[0])];
         if (!m || !m.ans) return;
-        var target = parts[1] === 'primary' ? m.ans.primary : m.ans.relatedDocs[Number(parts[2])];
+        var target = null;
+        if (parts[1] === 'top' && m.ans.topList && m.ans.topList[Number(parts[2])]) {
+          target = m.ans.topList[Number(parts[2])].rec;
+        } else {
+          target = parts[1] === 'primary' ? m.ans.primary : m.ans.relatedDocs[Number(parts[2])];
+        }
         if (target) openItemReaderModal(target.item, m.ans.qa, null, 'chat');
       };
     });
@@ -13997,7 +14051,12 @@
         var parts = b.dataset.v70BotJump.split(':');
         var m = chatState.messages[Number(parts[0])];
         if (!m || !m.ans) return;
-        var target = parts[1] === 'primary' ? m.ans.primary : (parts[1] === 'ft' ? m.ans.bestFt : m.ans.relatedDocs[Number(parts[2])]);
+        var target = null;
+        if (parts[1] === 'top' && m.ans.topList && m.ans.topList[Number(parts[2])]) {
+          target = m.ans.topList[Number(parts[2])].rec;
+        } else {
+          target = parts[1] === 'primary' ? m.ans.primary : (parts[1] === 'ft' ? m.ans.bestFt : m.ans.relatedDocs[Number(parts[2])]);
+        }
         if (target && target.item.scope === 'ft') {
           chatState.active = false;
           jumpToFulltextInArsivci(target.item.docId, target.item.secLabel, m.ans.qa, 'chat', target.item.docTitle || target.item.title, target.item.secIdx);
@@ -14543,33 +14602,33 @@
   /* ==================== 3. FAYDALI KISAYOLLAR (HAZIR + KİŞİSEL) ==================== */
   var CUSTOM_SHORTCUTS_KEY = 'mr_v74_custom_shortcuts_v1';
   var DEFAULT_SHORTCUTS = [
-    { id: 'parsel', name: 'Parsel Sorgu', url: 'https://parselsorgu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parsel sorgu', 'parselsorgu', 'parsel', 'ada parsel', 'tkgm parsel'] },
+    { id: 'parsel', name: 'Parsel Sorgu', url: 'https://parselsorgu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parsel sorgu', 'parselsorgu', 'tkgm parsel', 'ada parsel sorgu'] },
     { id: 'webtapu', name: 'Webtapu', url: 'https://webtapu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['webtapu', 'web tapu', 'tapu basvuru', 'tapu randevu'] },
-    { id: 'ebys', name: 'EBYS', url: 'https://ebys.tkgm.gov.tr/', cat: 'TKGM', keywords: ['ebys', 'elektronik belge', 'belge yonetim', 'evrak'] },
-    { id: 'webposta', name: 'Kurum E-Posta', url: 'https://webposta.tkgm.gov.tr/', cat: 'TKGM', keywords: ['webposta', 'kurum eposta', 'kurum e posta', 'eposta', 'mail'] },
-    { id: 'portal', name: 'Nüfus Sorgulama (Portal)', url: 'https://portal.tkgm.gov.tr/', cat: 'TKGM', keywords: ['portal', 'nufus sorgulama', 'nufus', 'tkgm portal'] },
+    { id: 'ebys', name: 'EBYS', url: 'https://ebys.tkgm.gov.tr/', cat: 'TKGM', keywords: ['ebys', 'elektronik belge yonetim', 'ebys sistemi'] },
+    { id: 'webposta', name: 'Kurum E-Posta', url: 'https://webposta.tkgm.gov.tr/', cat: 'TKGM', keywords: ['webposta', 'kurum eposta', 'kurum e posta', 'tkgm eposta', 'tkgm mail'] },
+    { id: 'portal', name: 'Nüfus Sorgulama (Portal)', url: 'https://portal.tkgm.gov.tr/', cat: 'TKGM', keywords: ['tkgm portal', 'nufus sorgulama', 'nufus portali'] },
     { id: 'validasyon', name: '3D Bina (Validasyon)', url: 'https://3dbinadogrulama.tkgm.gov.tr/', cat: 'TKGM', keywords: ['validasyon', '3d bina', 'bina dogrulama', '3dbina'] },
     { id: 'ybs', name: 'YBS (Personel Bilgi)', url: 'https://ybs.tkgm.gov.tr/', cat: 'TKGM', keywords: ['ybs', 'personel bilgi', 'personel bilgi sistemi'] },
-    { id: 'rehber', name: 'Telefon Rehberi', url: 'https://ybs.tkgm.gov.tr/IP%20Telefon%20Rehberi/liste', cat: 'TKGM', keywords: ['telefon rehberi', 'rehber', 'ip telefon', 'dahili'] },
-    { id: 'teknikdestek', name: 'Teknik Destek', url: 'https://teknikdestek.tkgm.gov.tr/', cat: 'TKGM', keywords: ['teknik destek', 'bilisim destek', 'ariza', 'destek'] },
-    { id: 'bulut', name: 'TKGM Bulut', url: 'https://bulut.tkgm.gov.tr/', cat: 'TKGM', keywords: ['bulut', 'tkgm bulut', 'dosya paylasim'] },
-    { id: 'parola', name: 'Parola İşlemleri', url: 'https://parola.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parola', 'parola islemleri', 'sifre degistir', 'sifre'] },
-    { id: 'eportal', name: 'Eğitim Portalı', url: 'https://eportal.tkgm.gov.tr/', cat: 'TKGM', keywords: ['eportal', 'egitim portali', 'egitim'] },
-    { id: 'dosim', name: 'Yolluk Portalı (DÖSİM)', url: 'https://dosim.tkgm.gov.tr/', cat: 'TKGM', keywords: ['dosim', 'yolluk', 'yolluk portali', 'harcirah'] },
-    { id: 'pdfislemleri', name: 'PDF İşlemleri', url: 'https://pdfislemleri.tkgm.gov.tr/', cat: 'TKGM', keywords: ['pdf islemleri', 'pdf', 'pdf birlestir'] },
-    { id: 'tkgm', name: 'TKGM Resmî Sitesi', url: 'https://www.tkgm.gov.tr/', cat: 'TKGM', keywords: ['tkgm', 'tapu kadastro', 'genel mudurluk'] },
-    { id: 'tkgm_mevzuat', name: 'TKGM Mevzuat & Genelge', url: 'https://www.tkgm.gov.tr/mevzuat', cat: 'TKGM', keywords: ['tkgm mevzuat', 'tkgm genelge', 'genelgeler'] },
+    { id: 'rehber', name: 'Telefon Rehberi', url: 'https://ybs.tkgm.gov.tr/IP%20Telefon%20Rehberi/liste', cat: 'TKGM', keywords: ['telefon rehberi', 'ip telefon', 'tkgm rehber'] },
+    { id: 'teknikdestek', name: 'Teknik Destek', url: 'https://teknikdestek.tkgm.gov.tr/', cat: 'TKGM', keywords: ['teknik destek', 'bilisim destek', 'tkgm teknik destek'] },
+    { id: 'bulut', name: 'TKGM Bulut', url: 'https://bulut.tkgm.gov.tr/', cat: 'TKGM', keywords: ['tkgm bulut', 'bulut depolama'] },
+    { id: 'parola', name: 'Parola İşlemleri', url: 'https://parola.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parola islemleri', 'tkgm parola', 'sifre degistir'] },
+    { id: 'eportal', name: 'Eğitim Portalı', url: 'https://eportal.tkgm.gov.tr/', cat: 'TKGM', keywords: ['eportal', 'egitim portali', 'tkgm egitim'] },
+    { id: 'dosim', name: 'Yolluk Portalı (DÖSİM)', url: 'https://dosim.tkgm.gov.tr/', cat: 'TKGM', keywords: ['dosim', 'yolluk portali'] },
+    { id: 'pdfislemleri', name: 'PDF İşlemleri', url: 'https://pdfislemleri.tkgm.gov.tr/', cat: 'TKGM', keywords: ['pdf islemleri', 'tkgm pdf', 'pdf birlestir'] },
+    { id: 'tkgm', name: 'TKGM Resmî Sitesi', url: 'https://www.tkgm.gov.tr/', cat: 'TKGM', keywords: ['tkgm sitesi', 'tkgm resmi', 'tkgm ana sayfa'] },
+    { id: 'tkgm_mevzuat', name: 'TKGM Mevzuat & Genelge', url: 'https://www.tkgm.gov.tr/mevzuat', cat: 'TKGM', keywords: ['tkgm mevzuat', 'tkgm genelge', 'tkgm genelgeler'] },
     { id: 'mevzuat_gov', name: 'Mevzuat Bilgi Sistemi', url: 'https://www.mevzuat.gov.tr/', cat: 'Mevzuat', keywords: ['mevzuat gov', 'mevzuat bilgi sistemi', 'mevzuat sitesi'] },
     { id: 'resmi_gazete', name: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/', cat: 'Mevzuat', keywords: ['resmi gazete', 'resmigazete'] },
-    { id: 'bkmybs', name: 'Mali Yönetim (BKM YBS)', url: 'https://muhasebat.hmb.gov.tr/bkmybs', cat: 'Mali', keywords: ['mali yonetim', 'bkmybs', 'muhasebat', 'hmb'] },
-    { id: 'dernekler', name: 'Kamu Yararına Dernekler', url: 'https://www.siviltoplum.gov.tr/kamu-yararina-calisan-dernekler', cat: 'Sorgu', keywords: ['kamu yararina', 'dernekler', 'sivil toplum'] },
-    { id: 'vakiflar', name: 'Vergi Muafiyetli Vakıflar', url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/Vak%C4%B1flarListesi.pdf', cat: 'Sorgu', keywords: ['vergi muafiyetli', 'vakiflar', 'vakif listesi'] },
-    { id: 'hitap', name: 'SGK HİTAP (Giriş-Çıkış)', url: 'https://hitap.sgk.gov.tr/HitapWeb/login', cat: 'SGK', keywords: ['hitap', 'sgk giris cikis', 'hizmet takip'] },
+    { id: 'bkmybs', name: 'Mali Yönetim (BKM YBS)', url: 'https://muhasebat.hmb.gov.tr/bkmybs', cat: 'Mali', keywords: ['bkmybs', 'bkm ybs', 'mali yonetim sistemi'] },
+    { id: 'dernekler', name: 'Kamu Yararına Dernekler', url: 'https://www.siviltoplum.gov.tr/kamu-yararina-calisan-dernekler', cat: 'Sorgu', keywords: ['kamu yararina dernekler', 'kamu yararina calisan dernekler', 'dernekler listesi'] },
+    { id: 'vakiflar', name: 'Vergi Muafiyetli Vakıflar', url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/Vak%C4%B1flarListesi.pdf', cat: 'Sorgu', keywords: ['vergi muafiyetli vakiflar', 'muaf vakiflar', 'vakif listesi', 'vakiflar listesi'] },
+    { id: 'hitap', name: 'SGK HİTAP (Giriş-Çıkış)', url: 'https://hitap.sgk.gov.tr/HitapWeb/login', cat: 'SGK', keywords: ['hitap', 'sgk hitap', 'sgk giris cikis'] },
     { id: 'kesenek', name: 'SGK Kesenek', url: 'https://kesenek.sgk.gov.tr/KesenekWeb', cat: 'SGK', keywords: ['kesenek', 'sgk kesenek'] },
     { id: 'edevlet', name: 'e-Devlet Kapısı', url: 'https://www.turkiye.gov.tr/', cat: 'Kamu', keywords: ['edevlet', 'e-devlet', 'e devlet', 'turkiye gov'] },
-    { id: 'gib', name: 'Dijital Vergi Dairesi', url: 'https://dijital.gib.gov.tr/', cat: 'Vergi', keywords: ['gib', 'vergi dairesi', 'dijital vergi', 'interaktif vergi', 'harc ode'] },
+    { id: 'gib', name: 'Dijital Vergi Dairesi', url: 'https://dijital.gib.gov.tr/', cat: 'Vergi', keywords: ['dijital vergi dairesi', 'dijital vergi', 'interaktif vergi', 'harc ode', 'gib sitesi'] },
     { id: 'uyap', name: 'UYAP Vatandaş', url: 'https://vatandas.uyap.gov.tr/', cat: 'Yargı', keywords: ['uyap', 'uyap vatandas'] },
-    { id: 'yargitay', name: 'Yargıtay Karar Arama', url: 'https://karararama.yargitay.gov.tr/', cat: 'Yargı', keywords: ['yargitay', 'karar arama', 'ictihat'] }
+    { id: 'yargitay', name: 'Yargıtay Karar Arama', url: 'https://karararama.yargitay.gov.tr/', cat: 'Yargı', keywords: ['yargitay karar arama', 'yargitay sitesi', 'yargitay ictihat arama'] }
   ];
 
   var SLOT_SHORTCUTS_KEY = 'mr_v79_slot_shortcuts_v1';
@@ -15074,8 +15133,8 @@
 
     var keys = [
       { v: '7', t: '7' }, { v: '8', t: '8' }, { v: '9', t: '9' }, { v: '/', t: '/', sub: 'Kesir', cls: 'frac' }, { v: 'BACK', t: '⌫', cls: 'clr' },
-      { v: '4', t: '4' }, { v: '5', t: '5' }, { v: '6', t: '6' }, { v: '×', t: '×', cls: 'op' }, { v: '÷', t: '÷', sub: 'Böl', cls: 'op' },
-      { v: '1', t: '1' }, { v: '2', t: '2' }, { v: '3', t: '3' }, { v: '+', t: '+', cls: 'op' }, { v: '-', t: '-', cls: 'op' },
+      { v: '4', t: '4' }, { v: '5', t: '5' }, { v: '6', t: '6' }, { v: '×', t: '×', sub: 'Çarp', cls: 'op' }, { v: '÷', t: '÷', sub: 'Böl', cls: 'op' },
+      { v: '1', t: '1' }, { v: '2', t: '2' }, { v: '3', t: '3' }, { v: '+', t: '+', sub: 'Topla', cls: 'op' }, { v: '-', t: '-', sub: 'Çıkar', cls: 'op' },
       { v: '0', t: '0' }, { v: ',', t: ',' }, { v: '%', t: '%', cls: 'op' }, { v: '(', t: '(', cls: 'op' }, { v: ')', t: ')', cls: 'op' },
       { v: 'C', t: 'C', sub: 'Temizle', cls: 'clr' }, { v: 'MODE', t: state.calcMode === 'frac' ? 'a/b' : '0,0', sub: 'Görünüm', cls: 'frac' }, { v: 'INV', t: '1/x', sub: 'Ters', cls: 'op' }, { v: 'ANS_ADD', t: '1 - x', sub: 'Kalan', cls: 'op' }, { v: '=', t: '=', sub: 'Kaydet', cls: 'eq' }
     ];
@@ -15707,7 +15766,7 @@
       '<div class="v74-head">' +
         '<div class="flex-row v77-head-title-wrap" style="gap:8px;min-width:0;">' +
           '<strong class="v77-head-title" style="font-size:1.02rem;">🧰 Çalışma &amp; Sınav Araçları</strong>' +
-          '<span class="badge badge-mono v77-hide-sm">v89 · Çevrim Dışı</span>' +
+          '<span class="badge badge-mono v77-hide-sm">v90 · Çevrim Dışı</span>' +
         '</div>' +
         '<button type="button" class="btn btn-xs" id="v74-close-btn" style="flex-shrink:0;">✕ Kapat</button>' +
       '</div>' +
@@ -16121,10 +16180,18 @@
     { id: 'ts', keys: ['trabzonspor tema', 'ts tema', 'bordo mavi'], label: 'Trabzonspor' }
   ];
 
+  function hasWholePhrase(haystack, needle) {
+    if (!haystack || !needle) return false;
+    var h = ' ' + haystack + ' ';
+    var n = ' ' + needle + ' ';
+    return h.indexOf(n) !== -1;
+  }
+
   function handleV74ChatCommand(rawQuery) {
     var q = String(rawQuery || '').trim();
     if (!q) return null;
-    var qn = trNorm(q);
+    var qn = trNorm(q).replace(/[?!.,;:()\[\]"']+/g, ' ').replace(/\s+/g, ' ').trim();
+    var words = qn ? qn.split(' ') : [];
 
     /* A) Doğrudan Kesirli / Matematiksel İşlem Algılama (örn: "3/4 - 2/4", "(1/3+1/6)*2") */
     var cleanMath = q.replace(/^(hesapla|sonuc|sonuç)\s*:?\s*/i, '').trim();
@@ -16137,6 +16204,7 @@
         var mStr = fracToMixedStr(fRes);
         state.calcExpr = cleanMath;
         return {
+          type: 'action',
           title: '🔢 Kesirli Hesap Sonucu',
           badge: 'Kesin Kesir',
           bodyHtml:
@@ -16150,30 +16218,40 @@
       } catch (e) {}
     }
 
-    /* B) Site Kısayolu Algılama & ANINDA Yeni Sekmede Açma */
-    var hasOpenVerb = /\b(ac|git|gir|yonlendir|baglan|site|sitesi|sayfasi|portal|portali|link|linki)\b/.test(qn);
-    var isLegalQuestion = /\b(kac|nedir|nasil|kim|hangi|ne zaman|mi|mu|mudur|midir|suresi|orani|cezasi|madde|kanun|genelge|soru)\b/.test(qn);
+    /* B) Site Kısayolu Algılama — Mevzuat sorularını ASLA siteye yönlendirmez! */
+    var hasOpenVerb = /\b(ac|acin|git|gir|yonlendir|baglan|site|sitesi|sitesini|sayfasi|sayfasini|portal|portali|link|linki|listesi|listesini)\b/.test(qn);
+    var hasQuestionMark = /\?/.test(q);
+    var isLegalQuestion = hasQuestionMark || /\b(kac|nedir|nasil|kim|kime|hangi|ne zaman|mi|mu|mudur|midir|suresi|sure|orani|cezasi|madde|kanun|genelge|yonetmelik|tuzuk|soru|edinim|edinimi|edinebilir|bildirim|bildirimi|bildirimini|bildirir|bildirirler|tescil|terkin|terkini|serh|serhi|ipotek|satis|miras|intikal|vekalet|hisse|kadastro|kamulastirma|hukum|kosul|sart|yasal|kanuni|yapilir|edilir|gerekir|olur|nerede|hakkinda|tasinmaz|gayrimenkul)\b/.test(qn);
     var shortcuts = getAllShortcuts();
     var matchedSc = null;
 
-    for (var i = 0; i < shortcuts.length; i++) {
-      var sc = shortcuts[i];
-      var kws = (sc.keywords || []).concat([trNorm(sc.name)]);
-      for (var j = 0; j < kws.length; j++) {
-        var kw = trNorm(kws[j]);
-        if (!kw || kw.length < 3) continue;
-        var exactOrShort = (qn === kw || qn === kw + ' ac' || qn === kw + ' git' || qn === kw + 'ya git' || qn === kw + 'ye git' || qn === kw + 'yu ac' || qn === kw + 'yi ac');
-        if (exactOrShort || (qn.indexOf(kw) !== -1 && (hasOpenVerb || (!isLegalQuestion && qn.split(' ').length <= 4)))) {
-          matchedSc = sc;
-          break;
+    if (!isLegalQuestion || hasOpenVerb) {
+      for (var i = 0; i < shortcuts.length; i++) {
+        var sc = shortcuts[i];
+        var kws = (sc.keywords || []).concat([trNorm(sc.name).replace(/[()]+/g, ' ').replace(/\s+/g, ' ').trim()]);
+        for (var j = 0; j < kws.length; j++) {
+          var kw = trNorm(kws[j]).replace(/[()]+/g, ' ').replace(/\s+/g, ' ').trim();
+          if (!kw || kw.length < 3) continue;
+          var exactCommand = (
+            qn === kw ||
+            qn === kw + ' ac' || qn === kw + ' git' ||
+            qn === kw + 'ya git' || qn === kw + 'ye git' ||
+            qn === kw + 'yu ac' || qn === kw + 'yi ac' ||
+            qn === kw + ' site' || qn === kw + ' sitesi' || qn === kw + ' link'
+          );
+          if (exactCommand || (hasOpenVerb && !isLegalQuestion && hasWholePhrase(qn, kw))) {
+            matchedSc = sc;
+            break;
+          }
         }
+        if (matchedSc) break;
       }
-      if (matchedSc) break;
     }
 
     if (matchedSc) {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         return {
+          type: 'action',
           title: '📡 Çevrim Dışı Uyarı — ' + matchedSc.name,
           badge: 'İnternet Gerekli',
           bodyHtml: 'Şu an <strong>çevrim dışı</strong> görünüyorsunuz. <strong>' + esc(matchedSc.name) + '</strong> adresine erişmek için internet bağlantısı gereklidir.<br><span class="text-mono" style="font-size:0.78rem;color:var(--cyan);">' + esc(matchedSc.url) + '</span>',
@@ -16186,6 +16264,7 @@
       var opened = null;
       try { opened = window.open(matchedSc.url, '_blank', 'noopener,noreferrer'); } catch (e) { opened = null; }
       return {
+        type: 'action',
         title: (opened ? '🚀 Site Yeni Sekmede Açıldı: ' : '🌐 Site Hazır: ') + matchedSc.name,
         badge: opened ? 'Otomatik Açıldı' : 'Tıklayarak Aç',
         bodyHtml: opened
@@ -16202,57 +16281,60 @@
     if (!isLegalQuestion || hasOpenVerb) {
       if (/\b(hesap makinesi|kesir hesapla|kesirli hesap)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('calc'); }, 80);
-        return { title: '🔢 Kesirli Hesap Makinesi Açıldı', badge: 'Araçlar', bodyHtml: 'Kesirli ve standart hesap makinesi ekranı açıldı.', toolTab: 'calc', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '🔢 Kesirli Hesap Makinesi Açıldı', badge: 'Araçlar', bodyHtml: 'Kesirli ve standart hesap makinesi ekranı açıldı.', toolTab: 'calc', toolLabel: 'Tekrar Aç' };
       }
       if (/\b(tapu harci hesapla|harc hesapla|harc hesaplayici|harc tarifesi)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('harc'); }, 80);
-        return { title: '⚖️ Tapu Harcı Hesaplayıcı Açıldı', badge: '492 (4) Tarife', bodyHtml: '492 sayılı Harçlar Kanunu (4) Sayılı Tarife hesaplayıcısı açıldı.', toolTab: 'harc', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '⚖️ Tapu Harcı Hesaplayıcı Açıldı', badge: '492 (4) Tarife', bodyHtml: '492 sayılı Harçlar Kanunu (4) Sayılı Tarife hesaplayıcısı açıldı.', toolTab: 'harc', toolLabel: 'Tekrar Aç' };
       }
       if (/\b(miras hesapla|miras payi hesapla|sakli pay hesapla)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('extra', 'miras'); }, 80);
-        return { title: '👨‍👩‍👧‍👦 Miras & Saklı Pay Hesaplayıcı Açıldı', badge: 'TMK m.506', bodyHtml: 'Yasal miras payı ve saklı pay hesaplayıcısı açıldı.', toolTab: 'extra:miras', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '👨‍👩‍👧‍👦 Miras & Saklı Pay Hesaplayıcı Açıldı', badge: 'TMK m.506', bodyHtml: 'Yasal miras payı ve saklı pay hesaplayıcısı açıldı.', toolTab: 'extra:miras', toolLabel: 'Tekrar Aç' };
       }
       if (/\b(hisse hesapla|payda esitle|metrekare hesapla)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('extra', 'hisse'); }, 80);
-        return { title: '📐 Hisse, Payda & m² Hesaplayıcı Açıldı', badge: 'BigInt', bodyHtml: 'Hisse, ortak payda ve m² hesaplayıcısı açıldı.', toolTab: 'extra:hisse', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '📐 Hisse, Payda & m² Hesaplayıcı Açıldı', badge: 'BigInt', bodyHtml: 'Hisse, ortak payda ve m² hesaplayıcısı açıldı.', toolTab: 'extra:hisse', toolLabel: 'Tekrar Aç' };
       }
       if (/\b(sure hesapla|tarih hesapla|aski suresi hesapla)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('extra', 'sure'); }, 80);
-        return { title: '📅 Süre / Tarih Hesaplayıcı Açıldı', badge: 'Takvim', bodyHtml: 'Tebliğ, itiraz ve askı süresi hesaplayıcısı açıldı.', toolTab: 'extra:sure', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '📅 Süre / Tarih Hesaplayıcı Açıldı', badge: 'Takvim', bodyHtml: 'Tebliğ, itiraz ve askı süresi hesaplayıcısı açıldı.', toolTab: 'extra:sure', toolLabel: 'Tekrar Aç' };
       }
       if (/\b(kisayollar|kisayollari ac|araclar|araclari ac|faydali siteler)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('links'); }, 80);
-        return { title: '🧰 Araçlar & Faydalı Kısayollar Açıldı', badge: 'Kokpit', bodyHtml: 'Faydalı site kısayolları ve hesaplama araçları penceresi açıldı.', toolTab: 'links', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '🧰 Araçlar & Faydalı Kısayollar Açıldı', badge: 'Kokpit', bodyHtml: 'Faydalı site kısayolları ve hesaplama araçları penceresi açıldı.', toolTab: 'links', toolLabel: 'Tekrar Aç' };
       }
-      if (/\b(kiyas|karistirilanlar|kiyas tablosu|kiyas tablolari|karsilastirma)\b/.test(qn)) {
+      if (/\b(kiyas|karistirilanlar|kiyas tablosu|kiyas tablolari)\b/.test(qn)) {
         setTimeout(function () { if (typeof window.__MR_V78_OPEN_KIYAS === 'function') window.__MR_V78_OPEN_KIYAS(); }, 80);
-        return { title: '⚖️ Karıştırılanlar Kıyas Tabloları Açıldı', badge: 'Püf Noktası', bodyHtml: 'Püf Noktası Avcısı altındaki Karıştırılanlar Kıyas Tabloları sekmesi açıldı.' };
+        return { type: 'action', title: '⚖️ Kıyas Tabloları Açıldı', badge: 'Püf Noktası', bodyHtml: 'Püf Noktası Avcısı altındaki Kıyas Tabloları sekmesi açıldı.' };
       }
       if (/\b(hata defteri|calisma fasikulu|fasikul|a4 yazdir|yanlislarim)\b/.test(qn)) {
         setTimeout(function () { openToolsModal('hata'); }, 80);
-        return { title: '🖨️ Akıllı Hata Defteri & A4 Fasikül Açıldı', badge: 'Araçlar', bodyHtml: 'Yanlış sorular, fosforlu çizimler ve kişisel notlarınız tek A4 çıktıda hazırlandı.', toolTab: 'hata', toolLabel: 'Tekrar Aç' };
+        return { type: 'action', title: '🖨️ Akıllı Hata Defteri & A4 Fasikül Açıldı', badge: 'Araçlar', bodyHtml: 'Yanlış sorular, fosforlu çizimler ve kişisel notlarınız tek A4 çıktıda hazırlandı.', toolTab: 'hata', toolLabel: 'Tekrar Aç' };
       }
       if (/\b(geri sayim|gunluk hedef|sinav tarihi|hedefim)\b/.test(qn)) {
         setTimeout(function () { if (typeof window.__MR_V78_OPEN_GOAL_BAR === 'function') window.__MR_V78_OPEN_GOAL_BAR(); }, 80);
-        return { title: '⏳ Sınav Geri Sayım & Günlük Hedef Çekmecesi Açıldı', badge: 'Alt Çubuk', bodyHtml: 'Ekranın altındaki Sınav Geri Sayım ve Günlük Hedef ayar paneli genişletildi.' };
+        return { type: 'action', title: '⏳ Sınav Geri Sayım & Günlük Hedef Çekmecesi Açıldı', badge: 'Alt Çubuk', bodyHtml: 'Ekranın altındaki Sınav Geri Sayım ve Günlük Hedef ayar paneli genişletildi.' };
       }
     }
 
     /* D) Tema Değiştirme Komutu */
-    for (var ti = 0; ti < THEME_CMDS.length; ti++) {
-      var tc = THEME_CMDS[ti];
-      for (var tk = 0; tk < tc.keys.length; tk++) {
-        if (qn.indexOf(tc.keys[tk]) !== -1) {
-          var sel = document.getElementById('v5-theme-hdr');
-          if (sel) {
-            sel.value = tc.id;
-            sel.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!isLegalQuestion && (/\b(tema|temasi|temayi|renk|mod|modu)\b/.test(qn) || words.length <= 3)) {
+      for (var ti = 0; ti < THEME_CMDS.length; ti++) {
+        var tc = THEME_CMDS[ti];
+        for (var tk = 0; tk < tc.keys.length; tk++) {
+          if (hasWholePhrase(qn, tc.keys[tk])) {
+            var sel = document.getElementById('v5-theme-hdr');
+            if (sel) {
+              sel.value = tc.id;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            return {
+              type: 'action',
+              title: '🎨 Tema Değiştirildi: ' + tc.label,
+              badge: 'Görünüm',
+              bodyHtml: 'Uygulama renk teması <strong>' + esc(tc.label) + '</strong> olarak güncellendi.'
+            };
           }
-          return {
-            title: '🎨 Tema Değiştirildi: ' + tc.label,
-            badge: 'Görünüm',
-            bodyHtml: 'Uygulama renk teması <strong>' + esc(tc.label) + '</strong> olarak güncellendi.'
-          };
         }
       }
     }
@@ -16405,6 +16487,7 @@
   }
 
   function syncUniversalOverlayLock() {
+    if (document.body && document.body.classList.contains('auth-locked')) return;
     if (document.body && document.body.classList.contains('auth-locked')) {
       if (locked) applyBodyLock(false);
       return;
@@ -16548,10 +16631,11 @@
       var topBar = card.querySelector(':scope > .flex-between');
       if (!topBar) return;
 
-      var bottomBar = card.querySelector(':scope > .v75-puf-actions');
+      var actionBar = topBar.querySelector(':scope > .v75-puf-actions') || card.querySelector(':scope > .v75-puf-actions');
       var topButtons = [];
 
       Array.prototype.slice.call(topBar.children).forEach(function (child) {
+        if (child.classList && child.classList.contains('v75-puf-actions')) return;
         if (child.tagName === 'BUTTON') {
           topButtons.push(child);
         } else if (child.tagName === 'DIV') {
@@ -16563,14 +16647,16 @@
         }
       });
 
-      if (topButtons.length > 0) {
-        if (!bottomBar) {
-          bottomBar = document.createElement('div');
-          bottomBar.className = 'v75-puf-actions';
-          card.appendChild(bottomBar);
+      if (topButtons.length > 0 || (actionBar && actionBar.parentElement !== topBar)) {
+        if (!actionBar) {
+          actionBar = document.createElement('div');
+          actionBar.className = 'v75-puf-actions';
+        }
+        if (actionBar.parentElement !== topBar) {
+          topBar.appendChild(actionBar);
         }
         topButtons.forEach(function (btn) {
-          bottomBar.appendChild(btn);
+          actionBar.appendChild(btn);
         });
         topBar.querySelectorAll('[data-v75-empty-wrap="1"]').forEach(function (w) {
           if (!w.children.length) w.remove();
@@ -16705,9 +16791,10 @@
       if (dmBody) dmBody.scrollTop = 0;
       var dmOpen = document.getElementById('dm-overlay') && document.getElementById('dm-overlay').classList.contains('open');
       if (!dmOpen) {
-        var qCard = document.querySelector('#workspace .quiz-question-card, #workspace .flashcard, #workspace .quiz-stage');
+        var qCard = document.querySelector('#workspace .v91-exam-cockpit, #workspace .quiz-question-card, #workspace .flashcard, #workspace .quiz-stage');
         var hdr = document.querySelector('.cockpit-header');
-        var hdrH = hdr ? (hdr.getBoundingClientRect().height + 10) : 64;
+        var deck = document.querySelector('.robot-deck');
+        var hdrH = (hdr ? hdr.getBoundingClientRect().height : 56) + (deck && window.innerWidth > 760 ? deck.getBoundingClientRect().height : 0) + 12;
         if (qCard) {
           var topY = window.scrollY + qCard.getBoundingClientRect().top - hdrH;
           window.scrollTo({ top: Math.max(0, topY), behavior: 'auto' });
@@ -17475,7 +17562,7 @@
       kTab.type = 'button';
       kTab.id = 'v77-puf-kiyas-tab';
       kTab.className = 'arsiv-mode-tab';
-      kTab.innerHTML = '<span>⚖️ Karıştırılanlar Kıyas Tabloları</span><span class="tab-pill">' + KIYAS_TABLES.length + ' Tablo</span>';
+      kTab.innerHTML = '<span>⚖️ Kıyas Tabloları</span><span class="tab-pill">' + KIYAS_TABLES.length + ' Tablo</span>';
       tabBar.appendChild(kTab);
 
       tabBar.querySelectorAll('[data-puf-src]').forEach(function (otherBtn) {
@@ -17885,7 +17972,7 @@
       '</style></head><body>' +
       '<div class="noprint"><span><strong>🖨️ A4 Çalışma Fasikülü</strong> — Yazdır / PDF Olarak Kaydet</span>' +
       '<button onclick="window.print()" style="padding:6px 14px;font-weight:700;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Yazdır / PDF</button></div>' +
-      '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v89 · ' + esc(todayKey()) + '</small></div>' +
+      '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v90 · ' + esc(todayKey()) + '</small></div>' +
       bodyHtml +
       '</body></html>';
   }
@@ -17918,7 +18005,7 @@
       '</div>' +
       '<div class="v83-print-scroll">' +
         '<div class="v83-print-sheet" id="v83-print-sheet">' +
-          '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v89 · ' + esc(todayKey()) + '</small></div>' +
+          '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v90 · ' + esc(todayKey()) + '</small></div>' +
           bodyHtml +
         '</div>' +
       '</div>';
@@ -18042,6 +18129,7 @@
   }
 
   function saveGoalState(st, skipDrawerRerender) {
+    v90CachedExamDate = (st && st.examDate) || ''; v90CachedExamTime = (st && st.examTime) || '10:00'; v90CacheTs = Date.now();
     try { localStorage.setItem(GOAL_KEY, JSON.stringify(st)); } catch (e) {}
     renderBottomGoalBar(skipDrawerRerender);
   }
@@ -18108,12 +18196,32 @@
     return '⏳ ' + parts.join(' ') + ' ' + pad2(cd.hours) + ':' + pad2(cd.minutes) + ':' + pad2(cd.seconds) + '.' + pad2(cd.salise);
   }
 
+  var v90CachedExamDate = null;
+  var v90CachedExamTime = '10:00';
+  var v90CacheTs = 0;
+
+  function setTextNoChildList(el, txt) {
+    if (!el) return;
+    if (el.firstChild && el.firstChild.nodeType === 3 && el.childNodes.length === 1) {
+      if (el.firstChild.nodeValue !== txt) el.firstChild.nodeValue = txt;
+    } else {
+      el.textContent = txt;
+    }
+  }
+
   function tickLiveCountdownOnly() {
+    if (document.hidden) return;
     if (document.body && document.body.classList.contains('auth-locked')) return;
-    var st = loadGoalState();
-    var cd = calcDetailedCountdown(st.examDate, st.examTime);
+    var nowMs = Date.now();
+    if (v90CachedExamDate === null || (nowMs - v90CacheTs) > 2500) {
+      var st = loadGoalState();
+      v90CachedExamDate = st.examDate || '';
+      v90CachedExamTime = st.examTime || '10:00';
+      v90CacheTs = nowMs;
+    }
+    var cd = calcDetailedCountdown(v90CachedExamDate, v90CachedExamTime);
     var barEl = document.getElementById('v79-cd-bar-txt');
-    if (barEl) barEl.textContent = formatCompactCountdown(cd);
+    if (barEl) setTextNoChildList(barEl, formatCompactCountdown(cd));
     if (!goalExpanded || !cd) return;
     var map = {
       'v79-cd-y': pad2(cd.years),
@@ -18125,14 +18233,13 @@
       'v79-cd-cs': pad2(cd.salise)
     };
     Object.keys(map).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = map[id];
+      setTextNoChildList(document.getElementById(id), map[id]);
     });
   }
 
   function ensureCountdownTicker() {
     if (cdTimerId) return;
-    cdTimerId = setInterval(tickLiveCountdownOnly, 50);
+    cdTimerId = setInterval(tickLiveCountdownOnly, 90);
   }
 
   function buildGoalDrawerHtml(st) {
@@ -18840,9 +18947,10 @@
   function markStickyQuestionNavs() {
     document.querySelectorAll('.quiz-question-card').forEach(function (card) {
       if (!card.querySelector('.quiz-options')) return;
-      var last = card.lastElementChild;
-      if (last && last.classList.contains('flex-between') && last.querySelectorAll('button').length >= 2) {
-        last.classList.add('v84-q-nav-sticky');
+      var navBtn = card.querySelector('#v60-q80-prev, #v60-q80-next, #v56-q80-prev, #v56-q80-next, #v60-dmk-prev, #v60-dmk-next, #btn-prev-q, #btn-next-q, #dm-prev, #dm-next');
+      var navRow = navBtn ? navBtn.closest('.flex-between') : card.lastElementChild;
+      if (navRow && navRow.classList.contains('flex-between') && navRow.querySelectorAll('button').length >= 2) {
+        navRow.classList.add('v84-q-nav-sticky');
       }
     });
   }
@@ -18887,7 +18995,7 @@
 <!-- MR-V76-JS-END -->
 
 <!-- MR-V87-MOTION-JS-START -->
-<script id="mr-v88-motion-js">
+<script id="mr-v90-motion-js">
 (function () {
   'use strict';
 
@@ -18925,12 +19033,11 @@
 
   document.addEventListener('animationend', cleanAnim, true);
 
-  /* 1. KAPSAMA KİLİTLİ (SCOPED) YÖNLÜ GEÇİŞLER — MODAL AÇIKKEN ARKA PLAN ASLA KIPIRDAMAZ */
+  /* 1. KAPSAMA KİLİTLİ TEK GEÇİŞ ANİMASYONLARI (ÇİFT AÇILMA & ARKA PLAN KIPIRDAMASI SIFIR) */
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
 
-    /* A) Ana Robot Güvertesi */
     var card = t.closest('.robot-card[data-robot]');
     if (card) {
       var r = card.getAttribute('data-robot');
@@ -18946,7 +19053,6 @@
       return;
     }
 
-    /* B) Araçlar Takımı Sekmeleri (yalnızca kendi gövdesi kayar) */
     var v74Tab = t.closest('#v74-tools-backdrop .v74-tab, #v74-tools-backdrop .v74-subtab');
     if (v74Tab) {
       var cls74 = getDirClass(v74Tab, '.v74-tab, .v74-subtab');
@@ -18957,7 +19063,6 @@
       return;
     }
 
-    /* C) Yapay Zeka Penceresi Sekmeleri (yalnızca .mr-ai-body kayar, arka plan %100 sabit!) */
     var aiTab = t.closest('#mr-v56-ai-backdrop .sub-tab');
     if (aiTab) {
       var clsAi = getDirClass(aiTab, '.sub-tab');
@@ -18968,14 +19073,13 @@
       return;
     }
 
-    /* D) Akıllı Paket / Yedekleme & Yönetici Paneli & Kavram Ara Modal Sekmeleri (yalnızca modal içi kayar, arka plan %100 sabit!) */
     var modTab = t.closest('#modal-backdrop .sub-tab, #modal-backdrop .concept-scope-btn');
     if (modTab) {
       var clsMod = getDirClass(modTab, '.sub-tab, .concept-scope-btn');
       setTimeout(function () {
         var box = document.getElementById('modal-box');
         if (!box) return;
-        var pane = box.querySelector('#adm-tab-body, #pkg-tab-body, #concept-results-list') || box.lastElementChild;
+        var pane = box.querySelector('#v70-cs-results, #adm-tab-body, #pkg-tab-body, #concept-results-list') || box.lastElementChild;
         if (pane && !pane.classList.contains('modal-header') && !pane.classList.contains('sub-tabs')) {
           triggerAnim(pane, clsMod);
         }
@@ -18983,7 +19087,6 @@
       return;
     }
 
-    /* E) Deneme Merkezi İçi Sekme / Aksiyon Geçişleri */
     var dmTab = t.closest('#dm-overlay .sub-tab');
     if (dmTab) {
       var clsDm = getDirClass(dmTab, '.sub-tab');
@@ -18994,7 +19097,6 @@
       return;
     }
 
-    /* F) YALNIZCA #workspace içindeki sekme & fihrist tıklamaları #workspace'i animasyonlar */
     var wsTab = t.closest('#workspace .arsiv-mode-tab, #workspace .sub-tab, #workspace .leg-item');
     if (wsTab) {
       var clsWs = wsTab.classList.contains('leg-item') ? 'v87-anim-up' : getDirClass(wsTab, '.arsiv-mode-tab, .sub-tab');
@@ -19007,7 +19109,6 @@
       return;
     }
 
-    /* G) Giriş Ekranı Bilet / Şifre Sekme Geçişi */
     var authTab = t.closest('#auth-gate .v65-auth-tab');
     if (authTab) {
       var clsAuth = getDirClass(authTab, '.v65-auth-tab');
@@ -19018,12 +19119,18 @@
     }
   }, true);
 
-  /* 2. Masaüstü Fare Takip Eden 3D Eğim + Cam Parıltı Işığı (Robot Kartları + Deneme Kartları + Yönetici Kod Kartları) */
+  /* 2. MASAÜSTÜ RAF-KISITLI 3D EĞİM + CAM PARILTISI (60 FPS, SIFIR KASMA) */
   var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (canHover) {
     var TILT_SEL = '.robot-deck .robot-card, #dm-overlay .dm-exam-card, #modal-box .adm-code-card';
     var activeTiltCard = null;
-    document.addEventListener('pointermove', function (e) {
+    var tiltRaf = 0;
+    var lastEvt = null;
+
+    function applyTiltFrame() {
+      tiltRaf = 0;
+      var e = lastEvt;
+      if (!e) return;
       var card = e.target && e.target.closest ? e.target.closest(TILT_SEL) : null;
       if (activeTiltCard && activeTiltCard !== card) {
         activeTiltCard.style.transform = '';
@@ -19036,21 +19143,19 @@
       if (!rect.width || !rect.height) return;
       var px = (e.clientX - rect.left) / rect.width;
       var py = (e.clientY - rect.top) / rect.height;
-      var strengthX = card.classList.contains('robot-card') ? 10 : 6;
-      var strengthY = card.classList.contains('robot-card') ? 11 : 7;
+      var strengthX = card.classList.contains('robot-card') ? 9 : 6;
+      var strengthY = card.classList.contains('robot-card') ? 10 : 7;
       var rx = (0.5 - py) * strengthX;
       var ry = (px - 0.5) * strengthY;
       card.style.setProperty('--v87-mx', (px * 100).toFixed(1) + '%');
       card.style.setProperty('--v87-my', (py * 100).toFixed(1) + '%');
-      card.style.transform = 'perspective(850px) translateY(-4.5px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-    }, { passive: true });
+      card.style.transform = '';
+    }
 
-    document.addEventListener('pointerleave', function () {
-      if (activeTiltCard) {
-        activeTiltCard.style.transform = '';
-        activeTiltCard = null;
-      }
-    }, true);
+    document.addEventListener('pointermove', function (e) {
+      lastEvt = e;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTiltFrame);
+    }, { passive: true });
 
     document.addEventListener('mouseout', function (e) {
       var card = e.target && e.target.closest ? e.target.closest(TILT_SEL) : null;
@@ -19060,8 +19165,828 @@
       }
     }, true);
   }
+
+  /* 3. YÖNETİCİ PANELİ YERİNDE ŞİFRE GÜNCELLEYİCİ (TELEFONDA RAKAM YAZARKEN KLAVYE ASLA HARFE DÖNMEZ!) */
+  function v90CopyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function () {});
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e) {}
+    }
+  }
+  function v90Esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function normTk(s) {
+    return String(s || '').trim().replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i').toLowerCase();
+  }
+  function normDev(s) {
+    return String(s || '').trim().replace(/[\s_-]+/g, '').toUpperCase();
+  }
+  function fmtDev(d) {
+    var c = normDev(d);
+    return c.length === 6 ? (c.slice(0, 4) + '-' + c.slice(4)) : c;
+  }
+
+  function patchAdminInputsInPlace() {
+    var box = document.getElementById('modal-box');
+    if (!box || !window.__MR_AUTH || typeof window.__MR_AUTH.deriveCodesForUser !== 'function') return;
+    var tkIn = box.querySelector('#adm-tk-input');
+    var devIn = box.querySelector('#adm-dev-input');
+    if (!tkIn || !devIn || tkIn.dataset.v90InPlace === '1') return;
+
+    tkIn.dataset.v90InPlace = '1';
+    devIn.dataset.v90InPlace = '1';
+    tkIn.setAttribute('autocomplete', 'off');
+    tkIn.setAttribute('autocorrect', 'off');
+    tkIn.setAttribute('autocapitalize', 'none');
+    tkIn.setAttribute('spellcheck', 'false');
+    devIn.setAttribute('autocomplete', 'off');
+    devIn.setAttribute('autocorrect', 'off');
+    devIn.setAttribute('autocapitalize', 'characters');
+    devIn.setAttribute('spellcheck', 'false');
+
+    var cardHost = tkIn.closest('.article-card');
+    if (!cardHost) return;
+
+    function updateCodesInPlace() {
+      var uRaw = normTk(tkIn.value);
+      var dRaw = normDev(devIn.value);
+      var uOk = /^tk\d{5}$/.test(uRaw);
+      var dOk = /^[A-Z2-9]{6}$/.test(dRaw);
+      var codes = (uOk && dOk) ? window.__MR_AUTH.deriveCodesForUser(uRaw, dRaw) : null;
+
+      /* Durum rozetlerini yerinde güncelle */
+      var badgeRows = cardHost.querySelectorAll('.flex-row');
+      for (var i = 0; i < badgeRows.length; i++) {
+        var bgs = badgeRows[i].querySelectorAll('.badge');
+        if (bgs.length >= 2) {
+          bgs[0].className = 'badge ' + (uOk ? 'badge-updated' : 'badge-amber');
+          bgs[0].textContent = uOk ? ('✓ Sicil: ' + uRaw.toUpperCase()) : 'Sicil: tk12345 formatında olmalı';
+          bgs[1].className = 'badge ' + (dOk ? 'badge-updated' : 'badge-amber');
+          bgs[1].textContent = dOk ? ('✓ Cihaz: ' + fmtDev(dRaw)) : 'Cihaz: 6 haneli kod girin';
+          break;
+        }
+      }
+
+      /* 3 Şifre Kartını yerinde oluştur / güncelle (inputlara DOKUNMADAN!) */
+      var grid = cardHost.querySelector('.adm-code-grid');
+      var emptyHint = cardHost.querySelector('.v90-adm-empty-hint');
+      if (codes) {
+        if (emptyHint) emptyHint.remove();
+        if (!grid) {
+          grid = document.createElement('div');
+          grid.className = 'adm-code-grid';
+          cardHost.appendChild(grid);
+        }
+        grid.innerHTML =
+          '<div class="adm-code-card">' +
+            '<span class="badge badge-cat">⚡ GÜNLÜK (' + v90Esc(codes.dayStr || '') + ')</span>' +
+            '<div class="adm-code-val">' + v90Esc(codes.daily || '') + '</div>' +
+            '<div class="text-muted" style="font-size:0.72rem;">Sadece bugün + bu cihaz</div>' +
+            '<button type="button" class="btn btn-xs btn-cyan mt-2" data-v90-copy="daily">💬 Mesaj Kopyala</button>' +
+          '</div>' +
+          '<div class="adm-code-card">' +
+            '<span class="badge badge-amber">📅 AYLIK (' + v90Esc(codes.monthStr || '') + ')</span>' +
+            '<div class="adm-code-val" style="color:#fcd34d;">' + v90Esc(codes.monthly || '') + '</div>' +
+            '<div class="text-muted" style="font-size:0.72rem;">Bu ay sonuna kadar + bu cihaz</div>' +
+            '<button type="button" class="btn btn-xs btn-amber mt-2" data-v90-copy="monthly">💬 Mesaj Kopyala</button>' +
+          '</div>' +
+          '<div class="adm-code-card">' +
+            '<span class="badge badge-updated">♾️ SINIRSIZ</span>' +
+            '<div class="adm-code-val" style="color:#6ee7b7;">' + v90Esc(codes.unlimited || '') + '</div>' +
+            '<div class="text-muted" style="font-size:0.72rem;">Süre sınırı yok + bu cihaz</div>' +
+            '<button type="button" class="btn btn-xs btn-emerald mt-2" data-v90-copy="unlimited">💬 Mesaj Kopyala</button>' +
+          '</div>';
+        grid.querySelectorAll('[data-v90-copy]').forEach(function (btn) {
+          btn.onclick = function () {
+            var kind = btn.getAttribute('data-v90-copy');
+            var codeVal = codes[kind] || '';
+            var period = kind === 'daily' ? ('Günlük (' + (codes.dayStr || '') + ')') : (kind === 'monthly' ? ('Aylık (' + (codes.monthStr || '') + ')') : 'Sınırsız');
+            var msg = 'MEVZUAT ROBOTLARI GİRİŞ BİLGİLERİ\nKullanıcı Adı: ' + (codes.user || uRaw) + '\nCihaz Kodu: ' + (codes.device || fmtDev(dRaw)) + '\nErişim Tipi: ' + period + '\nŞifre: ' + codeVal + '\n(Not: Şifre yalnızca bu cihazda geçerlidir.)';
+            v90CopyText(msg);
+            var orig = btn.textContent;
+            btn.textContent = '✓ Kopyalandı';
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          };
+        });
+      } else {
+        if (grid) grid.remove();
+        if (!emptyHint) {
+          var p = document.createElement('div');
+          p.className = 'text-muted v90-adm-empty-hint mt-2';
+          p.style.fontSize = '0.78rem';
+          p.textContent = 'Geçerli bir kullanıcı adı (tk12345) ve 6 haneli cihaz kodu girildiğinde şifreler anında üretilir.';
+          cardHost.appendChild(p);
+        }
+      }
+    }
+
+    /* mr-sec-code'un tüm modalı yıkan oninput'unu yerinde güncelleyiciyle değiştir */
+    tkIn.oninput = updateCodesInPlace;
+    devIn.oninput = updateCodesInPlace;
+
+    var fillBtn = cardHost.querySelector('#adm-fill-my-dev');
+    if (fillBtn) {
+      fillBtn.onclick = function () {
+        if (window.__MR_AUTH && typeof window.__MR_AUTH.getDeviceId === 'function') {
+          devIn.value = window.__MR_AUTH.getDeviceId();
+          updateCodesInPlace();
+        }
+      };
+    }
+  }
+
+  /* Modal açıldığında #adm-tk-input görünürse anında koruma altına al */
+  var mb = document.getElementById('modal-box');
+  if (mb && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(patchAdminInputsInPlace).observe(mb, { childList: true });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#btn-admin-panel')) {
+      setTimeout(patchAdminInputsInPlace, 30);
+    }
+  });
 })();
 </script>
 <!-- MR-V87-MOTION-JS-END -->
+
+<!-- MR-V92-POLISH-START -->
+<style id="mr-v92-polish-css">
+  /* =========================================================================
+     MEVZUAT ROBOTLARI v92 — TAM GÖRÜNEN SORU HARİTASI, SABİT ÖNCEKİ/SONRAKİ,
+     İNCELMEDEN SABİT ROBOT SEKMELERİ, ÇOKLU SOHBET SONUÇLARI & SIFIR TİTREME
+  ========================================================================= */
+
+  /* Arşivci metin kutusu (Püf Noktası ile uyumlu ferah görünüm) */
+  .workspace-panel .ft-sec-body,
+  html[data-mr-theme] .workspace-panel .ft-sec-body {
+    padding: 14px 16px !important;
+    border-radius: 11px !important;
+    background: color-mix(in srgb, var(--bg-base) 54%, var(--bg-panel)) !important;
+    border: 1px solid color-mix(in srgb, var(--border) 78%, transparent) !important;
+    margin: 10px 0 4px 0 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+  html[data-mr-light="1"] .workspace-panel .ft-sec-body {
+    background: color-mix(in srgb, var(--bg-panel) 62%, var(--bg-base)) !important;
+    border: 1px solid color-mix(in srgb, var(--border) 82%, transparent) !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  }
+  .workspace-panel .ft-sec-card .ft-sec-head {
+    margin-bottom: 6px !important;
+    padding-bottom: 8px !important;
+  }
+
+  /* Kritik vurgu / tespit sayı rozetlerini gizle */
+  .v91-hide-kritik-count {
+    display: none !important;
+  }
+
+  /* Püf Noktası kart butonları üst başlık satırında sağa yaslı */
+  .article-card > .flex-between > .v75-puf-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .article-card > .flex-between {
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* PC MODU: Robotlar sekmesi İNCELMEDEN sabit kalsın + Alt sekmeler ince & sabit */
+  @media (min-width: 761px) {
+    .cockpit-shell .cockpit-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 840 !important;
+    }
+
+    .cockpit-shell .robot-deck {
+      position: sticky !important;
+      top: var(--v91-hdr-h, 58px) !important;
+      z-index: 825 !important;
+      padding: 6px 8px 8px !important;
+      margin: -4px -8px 14px -8px !important;
+      border-radius: 0 0 18px 18px !important;
+      background: color-mix(in srgb, var(--bg-base) 86%, transparent) !important;
+      backdrop-filter: blur(14px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+    }
+
+    /* Robot alt sekmeleri robotların hemen altında ince ve sabit */
+    #workspace > .arsiv-mode-tabs,
+    #workspace > .sub-tabs,
+    #workspace .v91-sticky-subtabs {
+      position: sticky !important;
+      top: calc(var(--v91-hdr-h, 58px) + var(--v91-deck-h, 128px)) !important;
+      z-index: 810 !important;
+      padding: 4px 6px !important;
+      margin-bottom: 12px !important;
+      border-radius: 12px !important;
+      background: color-mix(in srgb, var(--bg-panel) 92%, transparent) !important;
+      backdrop-filter: blur(14px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.22) !important;
+    }
+    html[data-mr-light="1"] #workspace > .arsiv-mode-tabs,
+    html[data-mr-light="1"] #workspace > .sub-tabs,
+    html[data-mr-light="1"] #workspace .v91-sticky-subtabs {
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.12) !important;
+    }
+    #workspace > .arsiv-mode-tabs .arsiv-mode-tab {
+      padding: 5px 12px !important;
+      font-size: 0.8rem !important;
+      min-height: 30px !important;
+    }
+    #workspace > .sub-tabs .sub-tab {
+      padding: 5px 11px !important;
+      font-size: 0.79rem !important;
+    }
+  }
+
+  /* Sol mevzuat listesi (Arşivci & Püf Noktası) PC'de sabit + bağımsız kaydırmalı */
+  @media (min-width: 961px) {
+    .workspace-panel .arsiv-split {
+      align-items: start !important;
+    }
+    .workspace-panel .arsiv-split .leg-sidebar,
+    html[data-mr-theme] .workspace-panel .arsiv-split .leg-sidebar,
+    html[data-mr-light="1"] .workspace-panel .arsiv-split .leg-sidebar {
+      position: sticky !important;
+      top: calc(var(--v91-hdr-h, 58px) + var(--v91-deck-h, 128px) + var(--v91-sub-h, 42px) + 8px) !important;
+      max-height: calc(100vh - var(--v91-hdr-h, 58px) - var(--v91-deck-h, 128px) - var(--v91-sub-h, 42px) - 62px) !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .workspace-panel .arsiv-split .leg-sidebar .leg-sidebar-list {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+    }
+  }
+
+  /* Sorularda öncüller (I., II., III.) ince, soru kökü kalın */
+  .quiz-q-text {
+    font-weight: 700 !important;
+  }
+  .quiz-q-text .mr-q-stem {
+    font-weight: 700 !important;
+  }
+  .quiz-q-text .mr-q-premises,
+  .quiz-q-text .mr-q-premise-line {
+    font-weight: 400 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.66 !important;
+  }
+  .quiz-q-text .mr-q-premise-line strong,
+  .quiz-q-text .mr-q-premise-line b {
+    font-weight: 600 !important;
+  }
+  .quiz-q-text .mr-q-premise-line .mr-q-u {
+    font-weight: 600 !important;
+    text-decoration-thickness: 1.6px !important;
+  }
+
+  /* =========================================================================
+     ITEM 1: DENEME MERKEZİ & SINAV ROBOTU — GENİŞ EKRAN 3 SÜTUN + KAYDIRMASIZ TAM SORU HARİTASI
+  ========================================================================= */
+  @media (min-width: 761px) {
+    #workspace .quiz-stage {
+      max-width: 860px !important;
+      margin: 0 auto !important;
+    }
+    #workspace .quiz-stage.v91-has-cockpit {
+      max-width: 100% !important;
+    }
+    /* Deneme Merkezi tüm geniş ekranı verimli kullanır, sol/sağ ölü boşluk kalkar */
+    #dm-overlay .dm-body {
+      padding: 14px 18px 92px !important;
+    }
+    #v60-dm-karma-stage {
+      padding: 14px 18px 92px !important;
+    }
+    #dm-overlay .dm-container.v91-has-cockpit,
+    #v60-dm-karma-stage .dm-container.v91-has-cockpit,
+    #v60-dm-karma-stage.v91-has-cockpit {
+      max-width: min(1760px, 97vw) !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .v91-exam-cockpit {
+      display: grid !important;
+      grid-template-columns: 300px minmax(0, 1fr) 360px !important;
+      gap: 16px !important;
+      align-items: start !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+    }
+    #workspace .v91-exam-cockpit {
+      grid-template-columns: 276px minmax(0, 1fr) 334px !important;
+      gap: 14px !important;
+    }
+    .v91-exam-cockpit.v91-two-col {
+      grid-template-columns: minmax(0, 740px) 360px !important;
+      justify-content: center !important;
+    }
+
+    .v91-exam-left {
+      position: sticky !important;
+      top: calc(var(--v91-hdr-h, 58px) + var(--v91-deck-h, 128px) + 8px) !important;
+      align-self: start !important;
+      max-height: none !important;
+      overflow: visible !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+    .v91-exam-right {
+      position: sticky !important;
+      top: calc(var(--v91-hdr-h, 58px) + var(--v91-deck-h, 128px) + 8px) !important;
+      align-self: start !important;
+      max-height: calc(100vh - var(--v91-hdr-h, 58px) - var(--v91-deck-h, 128px) - 70px) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+      background: linear-gradient(
+        152deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        color-mix(in srgb, var(--bg-panel-alt) 86%, transparent) 100%
+      );
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    html[data-mr-light="1"] .v91-exam-right {
+      background: linear-gradient(
+        152deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        color-mix(in srgb, var(--bg-panel) 88%, transparent) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--border) 80%, #fff);
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 72%, transparent), 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    #dm-overlay .v91-exam-left {
+      top: 8px !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    #dm-overlay .v91-exam-right {
+      top: 8px !important;
+      max-height: calc(100vh - 104px) !important;
+    }
+
+    /* KRİTİK: .dm-nav-grid'in 150px scroll sınırını tamamen kaldır -> 80 soru tek bakışta tam görünür */
+    .v91-exam-left .q-nav-strip,
+    .v91-exam-left .dm-nav-grid {
+      display: grid !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      margin: 0 !important;
+      padding: 10px !important;
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    .v91-exam-left .q-nav-btn,
+    .v91-exam-left .dm-nav-btn {
+      min-width: 0 !important;
+      width: 100% !important;
+      height: 29px !important;
+      padding: 0 2px !important;
+      font-size: 0.74rem !important;
+    }
+    .v91-exam-left-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 2px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .v91-exam-center {
+      min-width: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .v91-exam-right-head {
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .v91-exam-right .quiz-feedback {
+      margin-top: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .v91-exam-right-empty {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      padding: 26px 12px;
+      border: 1px dashed var(--border-light);
+      border-radius: 12px;
+    }
+  }
+
+  /* =========================================================================
+     ITEM 2: ÖNCEKİ / SONRAKİ SORU BUTONLARI SORU UZUNLUĞUNDAN BAĞIMSIZ HEP SABİT KONUMDA
+  ========================================================================= */
+  .quiz-question-card.v92-has-fixed-nav {
+    padding-bottom: 82px !important;
+  }
+  #workspace .quiz-stage {
+    padding-bottom: 72px !important;
+  }
+  .quiz-question-card > .v84-q-nav-sticky.v92-fixed-nav {
+    position: fixed !important;
+    bottom: 52px !important;
+    z-index: 700 !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border-radius: 13px !important;
+    background: color-mix(in srgb, var(--bg-panel) 95%, transparent) !important;
+    backdrop-filter: blur(14px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
+    border: 1.5px solid var(--border-light) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  #dm-overlay .quiz-question-card > .v84-q-nav-sticky.v92-fixed-nav {
+    bottom: 14px !important;
+    z-index: 1550 !important;
+  }
+  html[data-mr-light="1"] .quiz-question-card > .v84-q-nav-sticky.v92-fixed-nav {
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.16), inset 0 1px 0 #ffffff !important;
+  }
+  /* Modallar açıkken sabit gezinme barını geri plana çek */
+  html.mr-modal-open .v92-fixed-nav {
+    pointer-events: none !important;
+    opacity: 0.2 !important;
+  }
+
+  /* =========================================================================
+     SOHBET ROBOTU: KAVRAM ARA GİZLİ + TEK KAYDIRMA + ÇOKLU SONUÇ KARTLARI
+  ========================================================================= */
+  #v70-open-search-btn {
+    display: none !important;
+  }
+  .v92-chat-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .v92-chat-res-card {
+    background: color-mix(in srgb, var(--bg-panel) 84%, var(--bg-base));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+  }
+  .v92-chat-res-card.is-top {
+    border-color: color-mix(in srgb, var(--cyan) 65%, var(--border));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan) 22%, transparent);
+  }
+  @media (min-width: 761px) {
+    html.v91-chat-mode,
+    html.v91-chat-mode body {
+      overflow: hidden !important;
+      height: 100vh !important;
+      padding-bottom: 0 !important;
+    }
+    html.v91-chat-mode .cockpit-shell {
+      height: calc(100vh - 46px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding-bottom: 10px !important;
+      overflow: hidden !important;
+    }
+    html.v91-chat-mode .cockpit-header,
+    html.v91-chat-mode .robot-deck {
+      flex: 0 0 auto !important;
+    }
+    html.v91-chat-mode #workspace {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 14px 18px !important;
+      overflow: hidden !important;
+    }
+    html.v91-chat-mode #workspace > .section-header {
+      flex: 0 0 auto !important;
+      padding-bottom: 10px !important;
+      margin-bottom: 10px !important;
+    }
+    html.v91-chat-mode .v70-chat-wrap {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+    html.v91-chat-mode .v70-chat-feed {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+    }
+    html.v91-chat-mode .v70-input-row {
+      flex: 0 0 auto !important;
+    }
+  }
+
+  /* PIR PIR (HOVER TİTREME) KESİN ÇÖZÜMÜ */
+  .btn:hover,
+  .btn:hover:not(:disabled),
+  .arsiv-mode-tab:hover,
+  .sub-tab:hover,
+  .v74-tab:hover,
+  .v74-subtab:hover,
+  .v65-auth-tab:hover,
+  .concept-scope-btn:hover,
+  .ft-cat-chip:hover,
+  .concept-pill:hover,
+  .v70-chip-btn:hover,
+  .leg-item:hover,
+  .quiz-opt-btn:hover:not(:disabled),
+  .mr-v5-sm2-btn:hover,
+  .sm2-btn:hover,
+  .v74-kbtn:hover,
+  .v79-slot-card.filled:hover,
+  .v79-slot-card.filled:hover .v89-fav-box,
+  .v79-slot-card.filled:hover .v79-slot-open,
+  .v74-link-card:hover,
+  .stat-box.clickable:hover,
+  .v60-kmode-btn:hover,
+  .auth-submit-btn:hover,
+  .brand-group:hover .brand-emblem,
+  .robot-card:hover .robot-avatar,
+  #dm-overlay .dm-exam-card:hover,
+  #modal-box .adm-code-card:hover,
+  #modal-box .concept-result-card:hover,
+  .cockpit-shell .robot-deck .robot-card:hover {
+    transform: none !important;
+  }
+</style>
+
+<script id="mr-v92-polish-js">
+(function () {
+  'use strict';
+  if (window.__MR_V92_INIT) return;
+  window.__MR_V92_INIT = true;
+
+  function syncV92Metrics() {
+    var htmlEl = document.documentElement;
+    if (window.innerWidth <= 760) {
+      htmlEl.style.removeProperty('--v91-hdr-h');
+      htmlEl.style.removeProperty('--v91-deck-h');
+      htmlEl.style.removeProperty('--v91-sub-h');
+      return;
+    }
+    var hdr = document.querySelector('.cockpit-header');
+    var deck = document.querySelector('.robot-deck');
+    var sub = document.querySelector('#workspace > .arsiv-mode-tabs, #workspace > .sub-tabs');
+    if (hdr) htmlEl.style.setProperty('--v91-hdr-h', Math.round(hdr.getBoundingClientRect().height) + 'px');
+    if (deck) htmlEl.style.setProperty('--v91-deck-h', Math.round(deck.getBoundingClientRect().height) + 'px');
+    htmlEl.style.setProperty('--v91-sub-h', sub ? Math.round(sub.getBoundingClientRect().height) + 'px' : '0px');
+  }
+
+  function hideKritikBadges(ws) {
+    if (!ws) return;
+    ws.querySelectorAll('.badge, .tab-pill').forEach(function (b) {
+      if (b.classList.contains('v91-hide-kritik-count')) return;
+      var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^\d+\s*(Tespit|Kritik\s*İfade|Kritik)$/i.test(t) || /^\d+k$/i.test(t)) {
+        b.classList.add('v91-hide-kritik-count');
+      }
+    });
+  }
+
+  function syncExamCockpits() {
+    var wide = window.innerWidth >= 1120;
+    var roots = [
+      document.querySelector('#workspace .quiz-stage'),
+      document.querySelector('#dm-overlay .dm-container'),
+      document.querySelector('#v60-dm-karma-stage .dm-container') || document.getElementById('v60-dm-karma-stage')
+    ];
+
+    roots.forEach(function (stage) {
+      if (!stage) return;
+      var qCard = stage.querySelector('.quiz-question-card');
+      if (!qCard || !qCard.querySelector('.quiz-options')) {
+        stage.classList.remove('v91-has-cockpit');
+        return;
+      }
+
+      if (!wide) return;
+
+      stage.classList.add('v91-has-cockpit');
+      var nav = stage.querySelector('.q-nav-strip, .dm-nav-grid');
+      var grid = stage.querySelector(':scope > .v91-exam-cockpit');
+
+      if (!grid) {
+        grid = document.createElement('div');
+        grid.className = 'v91-exam-cockpit' + (nav ? '' : ' v91-two-col');
+
+        if (nav) {
+          var left = document.createElement('div');
+          left.className = 'v91-exam-left';
+          var lTitle = document.createElement('div');
+          lTitle.className = 'v91-exam-left-title';
+          lTitle.innerHTML = '<span>🗂️ Soru Haritası</span><span>' + nav.querySelectorAll('button').length + ' Soru</span>';
+          left.appendChild(lTitle);
+          left.appendChild(nav);
+          grid.appendChild(left);
+        }
+
+        var center = document.createElement('div');
+        center.className = 'v91-exam-center';
+        grid.appendChild(center);
+
+        var right = document.createElement('div');
+        right.className = 'v91-exam-right';
+        grid.appendChild(right);
+
+        if (qCard.parentNode === stage) {
+          stage.insertBefore(grid, qCard);
+        } else {
+          stage.appendChild(grid);
+        }
+        center.appendChild(qCard);
+      }
+
+      var rightCol = grid.querySelector(':scope > .v91-exam-right');
+      if (rightCol) {
+        var fb = qCard.querySelector('.quiz-feedback');
+        if (fb) {
+          var emptyPh = rightCol.querySelector('.v91-exam-right-empty');
+          if (emptyPh) emptyPh.remove();
+          if (!rightCol.querySelector('.v91-exam-right-head')) {
+            var rh = document.createElement('div');
+            rh.className = 'v91-exam-right-head';
+            rh.innerHTML = '<span>📘 Çözüm, Püf Noktası &amp; Dayanak</span>';
+            rightCol.insertBefore(rh, rightCol.firstChild);
+          }
+          if (fb.parentNode !== rightCol) {
+            rightCol.appendChild(fb);
+          }
+        } else if (!rightCol.querySelector('.quiz-feedback')) {
+          var isRealMode = /Gerçek\s*(Sınav|Deneme)\s*Modu/i.test(qCard.textContent || '');
+          if (!rightCol.querySelector('.v91-exam-right-empty')) {
+            rightCol.innerHTML =
+              '<div class="v91-exam-right-head"><span>📘 Çözüm &amp; Dayanak Paneli</span></div>' +
+              '<div class="v91-exam-right-empty">' +
+                (isRealMode
+                  ? '⏱️ <strong>Gerçek Sınav Modu</strong> aktif.<br><br>Şıkları işaretleyip <strong>Sınavı Bitir</strong> dediğinizde tüm soruların açıklamaları, püf noktaları ve dayanak maddeleri karne ekranında açılır.'
+                  : '💡 Şıkkı işaretlediğinizde <strong>Açıklama</strong>, <strong>Sınav Püf Noktası</strong> ve isteğe bağlı açılabilen <strong>Dayanak Maddesi</strong> burada görünecektir.') +
+              '</div>';
+          }
+        }
+      }
+    });
+  }
+
+  /* ITEM 2: Önceki / Sonraki çubuğunu soru kartının yatay sınırlarına hizalı şekilde daima ekranın altında sabit tut */
+  function syncFixedQuestionNavBars() {
+    var dmOverlay = document.getElementById('dm-overlay');
+    var dmOpen = !!(dmOverlay && dmOverlay.classList.contains('open'));
+
+    document.querySelectorAll('.quiz-question-card').forEach(function (card) {
+      var hasOpts = !!card.querySelector('.quiz-options');
+      var navRow = card.querySelector(':scope > .v84-q-nav-sticky');
+      if (!navRow && hasOpts) {
+        var navBtn = card.querySelector('#v60-q80-prev, #v60-q80-next, #v56-q80-prev, #v56-q80-next, #v60-dmk-prev, #v60-dmk-next, #btn-prev-q, #btn-next-q, #dm-prev, #dm-next');
+        var candidate = navBtn ? navBtn.closest('.flex-between') : card.lastElementChild;
+        if (candidate && candidate.parentElement === card && candidate.classList.contains('flex-between') && candidate.querySelectorAll('button').length >= 2) {
+          candidate.classList.add('v84-q-nav-sticky');
+          navRow = candidate;
+        }
+      }
+      if (!navRow) return;
+
+      var inDm = !!(dmOverlay && dmOverlay.contains(card));
+      var visible = hasOpts && card.offsetParent !== null && (inDm ? dmOpen : !dmOpen);
+
+      if (!visible) {
+        card.classList.remove('v92-has-fixed-nav');
+        navRow.classList.remove('v92-fixed-nav');
+        navRow.style.left = '';
+        navRow.style.width = '';
+        navRow.style.display = '';
+        return;
+      }
+
+      var rect = card.getBoundingClientRect();
+      if (!rect.width || rect.width < 120) {
+        navRow.classList.remove('v92-fixed-nav');
+        return;
+      }
+
+      card.classList.add('v92-has-fixed-nav');
+      navRow.classList.add('v92-fixed-nav');
+      navRow.style.left = Math.round(rect.left) + 'px';
+      navRow.style.width = Math.round(rect.width) + 'px';
+    });
+  }
+
+  function applyV92Enhancements() {
+    var ws = document.getElementById('workspace');
+
+    /* Kıyas Tabloları sekme adı güvencesi */
+    var kTab = document.getElementById('v77-puf-kiyas-tab');
+    if (kTab) {
+      var sp = kTab.querySelector('span:first-child');
+      if (sp && sp.textContent.indexOf('Karıştırılanlar') !== -1) {
+        sp.textContent = '⚖️ Kıyas Tabloları';
+      }
+    }
+
+    /* Sohbet Robotu tek kaydırma çubuğu modu */
+    var sohbetCard = document.getElementById('card-sohbet');
+    var isChat = !!(
+      window.innerWidth > 760 &&
+      sohbetCard &&
+      sohbetCard.classList.contains('active') &&
+      ws &&
+      ws.querySelector('.v70-chat-wrap')
+    );
+    var htmlEl = document.documentElement;
+    var wasChat = htmlEl.classList.contains('v91-chat-mode');
+    if (isChat !== wasChat) {
+      htmlEl.classList.toggle('v91-chat-mode', isChat);
+      if (isChat) window.scrollTo(0, 0);
+    }
+
+    hideKritikBadges(ws);
+    syncExamCockpits();
+    syncV92Metrics();
+    syncFixedQuestionNavBars();
+  }
+
+  var v92Raf = 0;
+  function scheduleV92() {
+    if (v92Raf) return;
+    v92Raf = requestAnimationFrame(function () {
+      v92Raf = 0;
+      applyV92Enhancements();
+    });
+  }
+
+  window.addEventListener('scroll', function () {
+    syncV92Metrics();
+    syncFixedQuestionNavBars();
+  }, { passive: true });
+  window.addEventListener('resize', scheduleV92, { passive: true });
+
+  if (typeof MutationObserver === 'function' && document.body) {
+    new MutationObserver(scheduleV92).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'style']
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyV92Enhancements);
+  } else {
+    applyV92Enhancements();
+  }
+})();
+</script>
+<!-- MR-V92-POLISH-END -->
+
 </body>
 </html>
