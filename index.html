@@ -4420,6 +4420,11 @@
 <!-- MR-V76-CSS-END -->
 </head>
 <body class="auth-locked">
+  <div id="v87-ambient-stage" aria-hidden="true">
+    <div class="v87-orb v87-orb-1"></div>
+    <div class="v87-orb v87-orb-2"></div>
+    <div class="v87-orb v87-orb-3"></div>
+  </div>
 <script id="mr-v5-blocklist" type="application/json">[]</script>
 <!-- MR-V5-START:PREBOOT -->
   <script id="mr-v5-preboot">
@@ -6649,6 +6654,1315 @@
 
 </style>
 <!-- MR-V82-CSS-END -->
+<!-- MR-V87-LIQUID-GLASS-START -->
+<style id="mr-v88-liquid-glass">
+  /* =========================================================================
+     MEVZUAT ROBOTLARI v88 — LIQUID GLASS PRO · KOYU & AÇIK 3D DERİNLİK
+     · TÜM SEKMELERDE 3D YÜKSELME · DENEME MERKEZİ & YÖNETİCİ PANELİ CAM
+     · GENİŞ TEK EKRAN BİLETLİ GİRİŞ · SIFIR ARKA PLAN TİTREŞİMİ
+  ========================================================================= */
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 1. YAŞAYAN AMBIENT IŞIK SAHNESİ (KOYU TEMALARDA BELİRGİN CAM KIRILMASI) */
+  #v87-ambient-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+  }
+  .v87-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(82px);
+    opacity: 0.56;
+    will-change: transform;
+  }
+  .v87-orb-1 {
+    width: 48vw;
+    height: 48vw;
+    min-width: 360px;
+    min-height: 360px;
+    max-width: 740px;
+    max-height: 740px;
+    top: -15%;
+    left: -10%;
+    background: radial-gradient(circle, var(--cyan) 0%, transparent 68%);
+    animation: v87OrbFloat1 22s ease-in-out infinite alternate;
+  }
+  .v87-orb-2 {
+    width: 46vw;
+    height: 46vw;
+    min-width: 340px;
+    min-height: 340px;
+    max-width: 720px;
+    max-height: 720px;
+    top: 8%;
+    right: -12%;
+    background: radial-gradient(circle, var(--violet) 0%, transparent 68%);
+    opacity: 0.52;
+    animation: v87OrbFloat2 26s ease-in-out infinite alternate;
+  }
+  .v87-orb-3 {
+    width: 44vw;
+    height: 44vw;
+    min-width: 320px;
+    min-height: 320px;
+    max-width: 680px;
+    max-height: 680px;
+    bottom: -16%;
+    left: 25%;
+    background: radial-gradient(circle, var(--emerald) 0%, transparent 70%);
+    opacity: 0.38;
+    animation: v87OrbFloat3 29s ease-in-out infinite alternate;
+  }
+  html[data-mr-light="1"] .v87-orb {
+    opacity: 0.28;
+    filter: blur(84px);
+  }
+  html[data-mr-light="1"] .v87-orb-3 {
+    opacity: 0.22;
+    background: radial-gradient(circle, var(--amber) 0%, transparent 72%);
+  }
+  body.auth-locked #v87-ambient-stage {
+    display: none !important;
+  }
+
+  @keyframes v87OrbFloat1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(7vw, 6vh, 0) scale(1.12); }
+  }
+  @keyframes v87OrbFloat2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+    100% { transform: translate3d(-8vw, 9vh, 0) scale(0.94); }
+  }
+  @keyframes v87OrbFloat3 {
+    0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+    100% { transform: translate3d(6vw, -7vh, 0) scale(1.1); }
+  }
+
+  html:not([data-mr-theme]) body {
+    background-color: #050912 !important;
+    background-image:
+      radial-gradient(ellipse 85% 60% at 15% 0%, rgba(6, 182, 212, 0.2), transparent 62%),
+      radial-gradient(ellipse 80% 55% at 88% 8%, rgba(139, 92, 246, 0.2), transparent 60%) !important;
+    background-size: 100% 100% !important;
+  }
+
+  .cockpit-shell {
+    position: relative;
+    z-index: 2;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--border-light) 72%, transparent) !important;
+    border-radius: 999px !important;
+    border: 2px solid transparent !important;
+    background-clip: content-box !important;
+    min-height: 40px !important;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--cyan) !important;
+    border: 2px solid transparent !important;
+    background-clip: content-box !important;
+  }
+
+  /* 2. ÜST KOKPİT & DENEME MERKEZİ ÜST BARI — KRİSTAL BUZLU CAM + 3D KENAR IŞIĞI */
+  html:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) .cockpit-shell .cockpit-header,
+  html[data-mr-theme]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) .cockpit-shell .cockpit-header,
+  html:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) #dm-overlay .dm-topbar,
+  html[data-mr-theme]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) #dm-overlay .dm-topbar {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      color-mix(in srgb, var(--bg-panel) 54%, transparent) 48%,
+      color-mix(in srgb, var(--bg-panel-alt) 48%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 18px !important;
+    box-shadow:
+      0 5px 0 rgba(2, 6, 23, 0.62),
+      0 20px 44px -12px rgba(0, 0, 0, 0.72),
+      0 0 28px -12px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-mr-light="1"]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) .cockpit-shell .cockpit-header,
+  html[data-mr-light="1"]:not([data-mr-theme="fb"]):not([data-mr-theme="gs"]):not([data-mr-theme="bjk"]):not([data-mr-theme="ts"]) #dm-overlay .dm-topbar {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      color-mix(in srgb, var(--bg-panel) 66%, transparent) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow:
+      0 3.5px 0 color-mix(in srgb, var(--border) 75%, transparent),
+      0 14px 34px -12px rgba(15, 23, 42, 0.18),
+      0 0 0 1px color-mix(in srgb, var(--border) 50%, transparent),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  /* 3D Cam Marka Amblemi */
+  .brand-emblem {
+    position: relative;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(6, 182, 212, 0.2) 45%, rgba(139, 92, 246, 0.3)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    box-shadow:
+      0 10px 22px -6px var(--cyan-glow),
+      0 3.5px 0 rgba(0, 0, 0, 0.36),
+      inset 0 2px 1px rgba(255, 255, 255, 0.54),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.28) !important;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+  }
+  .brand-group:hover .brand-emblem {
+    transform: translateY(-3px) rotate(-5deg) scale(1.09);
+    box-shadow:
+      0 16px 30px -6px var(--cyan-glow),
+      0 5px 0 rgba(0, 0, 0, 0.34),
+      inset 0 2px 1px rgba(255, 255, 255, 0.68) !important;
+  }
+
+  .v87-svg-3d {
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  }
+
+  /* 3. 6 ROBOT KARTI — KOYU & AÇIK TEMALARDA DERİN 3D CAM YÜZEY */
+  .cockpit-shell .robot-deck .robot-card,
+  html[data-mr-theme] .cockpit-shell .robot-deck .robot-card {
+    position: relative;
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      color-mix(in srgb, var(--bg-panel) 54%, transparent) 44%,
+      color-mix(in srgb, var(--bg-panel-alt) 46%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(24px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      0 5px 0 rgba(2, 6, 23, 0.65),
+      0 18px 36px -12px rgba(0, 0, 0, 0.72),
+      0 0 18px -10px var(--robot-glow, var(--cyan-glow)),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+    transform-style: preserve-3d;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      background 0.24s ease !important;
+  }
+  html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-card {
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 58%, transparent) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--border) 82%, transparent),
+      0 14px 28px -10px rgba(15, 23, 42, 0.16),
+      0 0 0 1px color-mix(in srgb, var(--border) 45%, transparent),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  .cockpit-shell .robot-deck .robot-card::after,
+  #dm-overlay .dm-exam-card::after,
+  #modal-box .adm-code-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--v87-mx, 22%) var(--v87-my, 15%),
+      rgba(255, 255, 255, 0.24),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-card::after,
+  html[data-mr-light="1"] #dm-overlay .dm-exam-card::after,
+  html[data-mr-light="1"] #modal-box .adm-code-card::after {
+    background: radial-gradient(
+      260px circle at var(--v87-mx, 22%) var(--v87-my, 15%),
+      rgba(255, 255, 255, 0.82),
+      transparent 62%
+    );
+  }
+  .cockpit-shell .robot-deck .robot-card:hover::after,
+  .cockpit-shell .robot-deck .robot-card.active::after,
+  #dm-overlay .dm-exam-card:hover::after,
+  #modal-box .adm-code-card:hover::after {
+    opacity: 1;
+  }
+
+  .cockpit-shell .robot-deck .robot-card:hover {
+    border-color: color-mix(in srgb, var(--robot-accent, var(--cyan)) 78%, rgba(255, 255, 255, 0.55)) !important;
+    box-shadow:
+      0 8px 0 rgba(2, 6, 23, 0.6),
+      0 26px 46px -12px rgba(0, 0, 0, 0.82),
+      0 0 32px -6px var(--robot-glow, var(--cyan-glow)),
+      inset 0 2px 0 rgba(255, 255, 255, 0.46) !important;
+  }
+  html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-card:hover {
+    box-shadow:
+      0 6px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 35%, var(--border)),
+      0 22px 38px -12px rgba(15, 23, 42, 0.22),
+      0 0 26px -6px var(--robot-glow, var(--cyan-glow)),
+      inset 0 2px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  .cockpit-shell .robot-deck .robot-card.active,
+  html[data-mr-theme] .cockpit-shell .robot-deck .robot-card.active {
+    background: linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--robot-accent, var(--cyan)) 28%, rgba(255, 255, 255, 0.14)) 0%,
+      color-mix(in srgb, var(--bg-panel) 56%, transparent) 100%
+    ) !important;
+    border: 1.5px solid color-mix(in srgb, var(--robot-accent, var(--cyan)) 88%, rgba(255, 255, 255, 0.52)) !important;
+    box-shadow:
+      0 6px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 32%, rgba(2, 6, 23, 0.72)),
+      0 22px 44px -12px var(--robot-glow, var(--cyan-glow)),
+      0 0 0 1px color-mix(in srgb, var(--robot-accent, var(--cyan)) 55%, transparent),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5) !important;
+  }
+
+  /* 3D Cam İkon Kaidesi */
+  .robot-avatar {
+    position: relative;
+    border-radius: 14px !important;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--robot-accent, var(--cyan)) 42%, rgba(255, 255, 255, 0.28)) 0%,
+      color-mix(in srgb, var(--robot-accent, var(--cyan)) 16%, rgba(15, 23, 42, 0.42)) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.44) !important;
+    box-shadow:
+      0 10px 22px -6px var(--robot-glow, var(--cyan-glow)),
+      0 4px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 44%, rgba(0, 0, 0, 0.45)),
+      inset 0 2px 1px rgba(255, 255, 255, 0.56),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.3) !important;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+    overflow: hidden;
+  }
+  .robot-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  .robot-card:hover .robot-avatar {
+    transform: translateY(-4px) scale(1.1) rotate(-4deg);
+    box-shadow:
+      0 16px 28px -6px var(--robot-glow, var(--cyan-glow)),
+      0 5px 0 color-mix(in srgb, var(--robot-accent, var(--cyan)) 55%, rgba(0, 0, 0, 0.38)),
+      inset 0 2px 2px rgba(255, 255, 255, 0.7) !important;
+  }
+  .robot-card.active .robot-avatar {
+    animation: v87IconFloat 3.2s ease-in-out infinite;
+  }
+  @keyframes v87IconFloat {
+    0%, 100% { transform: translateY(0px) scale(1.04); }
+    50%      { transform: translateY(-4px) scale(1.07); }
+  }
+
+  .cockpit-shell .robot-deck .robot-metric,
+  html[data-mr-theme] .cockpit-shell .robot-deck .robot-metric {
+    background: color-mix(in srgb, var(--bg-base) 56%, transparent) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.34);
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-mr-light="1"] .cockpit-shell .robot-deck .robot-metric {
+    background: color-mix(in srgb, var(--bg-base) 68%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--border) 72%, transparent) !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.07);
+  }
+
+  /* 4. ANA ÇALIŞMA PANELİ & İÇ KARTLAR — KOYU TEMADA DA YÜKSEK KATMAN DERİNLİĞİ */
+  .cockpit-shell .workspace-panel,
+  html[data-mr-theme] .cockpit-shell .workspace-panel {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      color-mix(in srgb, var(--bg-panel) 56%, transparent) 38%,
+      color-mix(in srgb, var(--bg-panel) 62%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(28px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      0 6px 0 rgba(2, 6, 23, 0.62),
+      0 28px 64px -16px rgba(0, 0, 0, 0.78),
+      0 0 36px -16px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+  html[data-mr-light="1"] .cockpit-shell .workspace-panel {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      color-mix(in srgb, var(--bg-panel) 72%, transparent) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow:
+      0 5px 0 color-mix(in srgb, var(--border) 72%, transparent),
+      0 22px 52px -16px rgba(15, 23, 42, 0.16),
+      0 0 0 1px color-mix(in srgb, var(--border) 48%, transparent),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  /* İç Kartlar (Çalışma Alanı + Deneme Merkezi + Yönetici & Genel Modallar) */
+  html[data-mr-theme] .workspace-panel .article-card,
+  html[data-mr-theme] .workspace-panel .ft-sec-card,
+  html[data-mr-theme] .workspace-panel .mr-v56-doc-sheet,
+  html[data-mr-theme] .workspace-panel .leg-sidebar,
+  html[data-mr-theme] .workspace-panel .stat-box,
+  html[data-mr-theme] .workspace-panel .review-card,
+  html[data-mr-theme] .workspace-panel .radar-panel,
+  html[data-mr-theme] .workspace-panel .quiz-question-card,
+  html[data-mr-theme] .workspace-panel .v76-kiyas-card,
+  html[data-mr-theme] #dm-overlay .dm-exam-card,
+  html[data-mr-theme] #dm-overlay .dm-import-box,
+  html[data-mr-theme] #dm-overlay .quiz-question-card,
+  html[data-mr-theme] #dm-overlay .review-card,
+  html[data-mr-theme] #dm-overlay .stat-card,
+  html[data-mr-theme] #dm-overlay .dm-nav-grid,
+  html[data-mr-theme] #modal-box .adm-code-card,
+  html[data-mr-theme] #modal-box .article-card,
+  html[data-mr-theme] #modal-box .stat-box,
+  html[data-mr-theme] #modal-box .concept-result-card,
+  .workspace-panel .article-card,
+  .workspace-panel .ft-sec-card,
+  .workspace-panel .leg-sidebar,
+  .workspace-panel .stat-box,
+  .workspace-panel .radar-panel,
+  .workspace-panel .quiz-question-card,
+  #dm-overlay .dm-exam-card,
+  #dm-overlay .dm-import-box,
+  #dm-overlay .quiz-question-card,
+  #dm-overlay .review-card,
+  #dm-overlay .stat-card,
+  #dm-overlay .dm-nav-grid,
+  #modal-box .adm-code-card,
+  #modal-box .article-card,
+  #modal-box .stat-box,
+  #modal-box .concept-result-card {
+    position: relative;
+    background: linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 62%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow:
+      0 4px 0 rgba(2, 6, 23, 0.56),
+      0 14px 30px -12px rgba(0, 0, 0, 0.62),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.26) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease !important;
+  }
+  html[data-mr-light="1"] .workspace-panel .article-card,
+  html[data-mr-light="1"] .workspace-panel .ft-sec-card,
+  html[data-mr-light="1"] .workspace-panel .mr-v56-doc-sheet,
+  html[data-mr-light="1"] .workspace-panel .leg-sidebar,
+  html[data-mr-light="1"] .workspace-panel .stat-box,
+  html[data-mr-light="1"] .workspace-panel .review-card,
+  html[data-mr-light="1"] .workspace-panel .radar-panel,
+  html[data-mr-light="1"] .workspace-panel .quiz-question-card,
+  html[data-mr-light="1"] .workspace-panel .v76-kiyas-card,
+  html[data-mr-light="1"] #dm-overlay .dm-exam-card,
+  html[data-mr-light="1"] #dm-overlay .dm-import-box,
+  html[data-mr-light="1"] #dm-overlay .quiz-question-card,
+  html[data-mr-light="1"] #dm-overlay .review-card,
+  html[data-mr-light="1"] #dm-overlay .stat-card,
+  html[data-mr-light="1"] #dm-overlay .dm-nav-grid,
+  html[data-mr-light="1"] #modal-box .adm-code-card,
+  html[data-mr-light="1"] #modal-box .article-card,
+  html[data-mr-light="1"] #modal-box .stat-box,
+  html[data-mr-light="1"] #modal-box .concept-result-card {
+    background: linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      color-mix(in srgb, var(--bg-panel) 74%, transparent) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow:
+      0 3.5px 0 color-mix(in srgb, var(--border) 78%, transparent),
+      0 12px 26px -12px rgba(15, 23, 42, 0.14),
+      0 0 0 1px color-mix(in srgb, var(--border) 48%, transparent),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  /* İnteraktif Kartlarda 3D Havaya Kalkma (Deneme Kartı, Yönetici Kartı, İstatistik, Sonuç Kartı) */
+  #dm-overlay .dm-exam-card:hover,
+  #modal-box .adm-code-card:hover,
+  .workspace-panel .stat-box.clickable:hover,
+  #modal-box .concept-result-card:hover {
+    transform: translateY(-4px) scale(1.012);
+    border-color: color-mix(in srgb, var(--cyan) 72%, rgba(255, 255, 255, 0.45)) !important;
+    box-shadow:
+      0 7px 0 rgba(2, 6, 23, 0.52),
+      0 22px 42px -12px rgba(0, 0, 0, 0.72),
+      0 0 26px -8px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.42) !important;
+  }
+  html[data-mr-light="1"] #dm-overlay .dm-exam-card:hover,
+  html[data-mr-light="1"] #modal-box .adm-code-card:hover,
+  html[data-mr-light="1"] .workspace-panel .stat-box.clickable:hover,
+  html[data-mr-light="1"] #modal-box .concept-result-card:hover {
+    box-shadow:
+      0 6px 0 color-mix(in srgb, var(--cyan) 32%, var(--border)),
+      0 18px 34px -12px rgba(15, 23, 42, 0.2),
+      0 0 22px -8px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  /* 5. DENEME MERKEZİ (#dm-overlay) — GERÇEK BUZLU CAM FLU ARKA PLAN */
+  #dm-overlay,
+  #dm-overlay.dm-overlay,
+  html[data-mr-theme] #dm-overlay,
+  html[data-mr-theme] #dm-overlay.dm-overlay {
+    background: color-mix(in srgb, var(--bg-base) 68%, transparent) !important;
+    backdrop-filter: blur(26px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+  }
+  html[data-mr-light="1"] #dm-overlay,
+  html[data-mr-light="1"] #dm-overlay.dm-overlay {
+    background: color-mix(in srgb, var(--bg-base) 72%, transparent) !important;
+  }
+
+  /* 3D Parlak Flashcard */
+  .workspace-panel .flashcard,
+  html[data-mr-theme] .workspace-panel .flashcard {
+    background: linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--violet) 22%, rgba(255, 255, 255, 0.12)) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 62%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(24px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(195%) !important;
+    border-radius: 20px !important;
+    border: 1.5px solid color-mix(in srgb, var(--violet) 65%, rgba(255, 255, 255, 0.35)) !important;
+    box-shadow:
+      0 6px 0 rgba(2, 6, 23, 0.62),
+      0 24px 54px -16px rgba(0, 0, 0, 0.74),
+      0 0 32px -10px var(--violet-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.36) !important;
+  }
+
+  /* 6. TÜM SEKMELERDE & FİLTRELERDE GÜÇLENDİRİLMİŞ 3D HAVAYA KALKMA (HER EKRANDA!) */
+  .arsiv-mode-tabs,
+  .sub-tabs,
+  html[data-mr-theme] .arsiv-mode-tabs,
+  html[data-mr-theme] .sub-tabs,
+  #modal-box .sub-tabs,
+  #mr-v56-ai-backdrop .sub-tabs {
+    background: color-mix(in srgb, var(--bg-base) 56%, transparent) !important;
+    backdrop-filter: blur(16px);
+    border-radius: 15px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    padding: 6px !important;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+  html[data-mr-light="1"] .arsiv-mode-tabs,
+  html[data-mr-light="1"] .sub-tabs {
+    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent) !important;
+    box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Evrensel 3D Yüzer Sekme & Çip Stili */
+  .arsiv-mode-tab,
+  .sub-tab,
+  .v74-tab,
+  .v74-subtab,
+  .v65-auth-tab,
+  .concept-scope-btn,
+  .ft-cat-chip,
+  .concept-pill,
+  .v70-chip-btn {
+    border-radius: 11px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      0 3px 0 rgba(2, 6, 23, 0.45),
+      0 4px 10px -4px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.18s ease,
+      background 0.18s ease,
+      color 0.18s ease !important;
+  }
+  html[data-mr-light="1"] .arsiv-mode-tab,
+  html[data-mr-light="1"] .sub-tab,
+  html[data-mr-light="1"] .v74-tab,
+  html[data-mr-light="1"] .v74-subtab,
+  html[data-mr-light="1"] .concept-scope-btn,
+  html[data-mr-light="1"] .ft-cat-chip,
+  html[data-mr-light="1"] .concept-pill,
+  html[data-mr-light="1"] .v70-chip-btn {
+    border: 1px solid color-mix(in srgb, var(--border) 80%, rgba(255, 255, 255, 0.9)) !important;
+    box-shadow:
+      0 2.5px 0 color-mix(in srgb, var(--border-light) 65%, transparent),
+      0 4px 10px -4px rgba(15, 23, 42, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  }
+
+  .arsiv-mode-tab:hover,
+  .sub-tab:hover,
+  .v74-tab:hover,
+  .v74-subtab:hover,
+  .v65-auth-tab:hover,
+  .concept-scope-btn:hover,
+  .ft-cat-chip:hover,
+  .concept-pill:hover,
+  .v70-chip-btn:hover {
+    transform: translateY(-3.5px) scale(1.025) !important;
+    border-color: color-mix(in srgb, var(--cyan) 75%, rgba(255, 255, 255, 0.45)) !important;
+    box-shadow:
+      0 6px 0 rgba(2, 6, 23, 0.44),
+      0 14px 26px -8px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.38) !important;
+  }
+  html[data-mr-light="1"] .arsiv-mode-tab:hover,
+  html[data-mr-light="1"] .sub-tab:hover,
+  html[data-mr-light="1"] .v74-tab:hover,
+  html[data-mr-light="1"] .v74-subtab:hover,
+  html[data-mr-light="1"] .concept-scope-btn:hover,
+  html[data-mr-light="1"] .ft-cat-chip:hover,
+  html[data-mr-light="1"] .concept-pill:hover,
+  html[data-mr-light="1"] .v70-chip-btn:hover {
+    box-shadow:
+      0 5px 0 color-mix(in srgb, var(--cyan) 34%, var(--border)),
+      0 12px 22px -8px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  .arsiv-mode-tab:active,
+  .sub-tab:active,
+  .v74-tab:active,
+  .v74-subtab:active,
+  .v65-auth-tab:active,
+  .concept-scope-btn:active,
+  .ft-cat-chip:active,
+  .concept-pill:active,
+  .v70-chip-btn:active {
+    transform: translateY(1.5px) scale(0.98) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .arsiv-mode-tab.active,
+  .sub-tab.active,
+  .v74-tab.active,
+  .v74-subtab.active,
+  .v65-auth-tab.active,
+  .concept-scope-btn.active,
+  .ft-cat-chip.active,
+  .concept-pill.active {
+    transform: translateY(-2px);
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--cyan) 36%, rgba(2, 6, 23, 0.55)),
+      0 10px 22px -6px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.42) !important;
+  }
+
+  /* Sol Fihrist Öğeleri & SM-2 Kart Butonları da 3D Yükselsin */
+  .leg-item {
+    border-radius: 11px !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.18s ease !important;
+  }
+  .leg-item:hover {
+    transform: translateX(3px) translateY(-1.5px);
+    box-shadow: 0 6px 14px -6px var(--cyan-glow) !important;
+  }
+  .mr-v5-sm2-btn, .sm2-btn {
+    border-radius: 13px !important;
+    box-shadow:
+      0 4px 0 rgba(2, 6, 23, 0.48),
+      0 8px 18px -8px rgba(0, 0, 0, 0.45),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.22) !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+  }
+  .mr-v5-sm2-btn:hover, .sm2-btn:hover {
+    transform: translateY(-4px) scale(1.02) !important;
+    box-shadow:
+      0 7px 0 rgba(2, 6, 23, 0.46),
+      0 16px 28px -8px rgba(0, 0, 0, 0.56),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.36) !important;
+  }
+
+  /* 7. 3D DOKUNSAL BUTONLAR & SORU ŞIKLARI */
+  .btn {
+    border-radius: 11px !important;
+    font-weight: 650 !important;
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 3.5px 0 rgba(2, 6, 23, 0.48),
+      0 6px 14px -5px rgba(0, 0, 0, 0.44),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.18s ease,
+      border-color 0.18s ease !important;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow:
+      0 6px 0 rgba(2, 6, 23, 0.44),
+      0 14px 26px -8px rgba(0, 0, 0, 0.58),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(2px) scale(0.975);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  }
+  html[data-mr-light="1"] .btn {
+    box-shadow:
+      0 3px 0 color-mix(in srgb, var(--border-light) 70%, transparent),
+      0 5px 12px -4px rgba(15, 23, 42, 0.14),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
+  }
+  html[data-mr-light="1"] .btn:hover:not(:disabled) {
+    box-shadow:
+      0 5px 0 color-mix(in srgb, var(--border-light) 80%, transparent),
+      0 12px 22px -6px rgba(15, 23, 42, 0.2),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  }
+
+  .quiz-opt-btn {
+    border-radius: 13px !important;
+    box-shadow: 0 3px 0 rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease !important;
+  }
+  html[data-mr-light="1"] .quiz-opt-btn {
+    box-shadow: 0 2.5px 0 color-mix(in srgb, var(--border) 80%, transparent), inset 0 1px 0 #fff;
+  }
+  .quiz-opt-btn:hover:not(:disabled) {
+    transform: translateX(4px) translateY(-2.5px);
+    box-shadow: 0 5.5px 0 rgba(2, 6, 23, 0.38), 0 12px 24px -10px var(--emerald-glow);
+  }
+  .quiz-opt-btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+  .quiz-opt-letter {
+    border-radius: 9px !important;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  /* 8. TÜM MODALLAR (ARAÇLAR · YÖNETİCİ · YEDEKLEME · YAPAY ZEKA · KAVRAM ARA) — KRİSTAL CAM */
+  #v74-tools-backdrop,
+  .modal-backdrop,
+  #mr-v56-ai-backdrop,
+  #mr-v5-confirm-backdrop,
+  #v60-karma-backdrop {
+    background: rgba(3, 7, 16, 0.56) !important;
+    backdrop-filter: blur(16px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
+  }
+
+  #v74-tools-backdrop .v74-modal,
+  html[data-mr-theme] #v74-tools-backdrop .v74-modal,
+  .modal-backdrop .modal-box,
+  html[data-mr-theme] .modal-backdrop .modal-box,
+  #mr-v56-ai-backdrop .mr-ai-modal,
+  .mr-confirm-box,
+  .v60-karma-box {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      color-mix(in srgb, var(--bg-panel) 66%, transparent) 38%,
+      color-mix(in srgb, var(--bg-panel) 74%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(34px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(34px) saturate(210%) !important;
+    border-radius: 22px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow:
+      0 7px 0 rgba(2, 6, 23, 0.68),
+      0 38px 96px -14px rgba(0, 0, 0, 0.82),
+      0 0 46px -12px var(--cyan-glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.36) !important;
+  }
+  html[data-mr-light="1"] #v74-tools-backdrop .v74-modal,
+  html[data-mr-light="1"] .modal-backdrop .modal-box,
+  html[data-mr-light="1"] #mr-v56-ai-backdrop .mr-ai-modal,
+  html[data-mr-light="1"] .mr-confirm-box,
+  html[data-mr-light="1"] .v60-karma-box {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      color-mix(in srgb, var(--bg-panel) 82%, transparent) 100%
+    ) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow:
+      0 6px 0 color-mix(in srgb, var(--border) 75%, transparent),
+      0 32px 84px -16px rgba(15, 23, 42, 0.3),
+      0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent),
+      inset 0 2px 0 rgba(255, 255, 255, 1) !important;
+  }
+
+  .v74-head, .mr-ai-head {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--cyan-soft) 60%, rgba(255, 255, 255, 0.06)),
+      color-mix(in srgb, var(--violet-soft) 50%, transparent)
+    ) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  .v74-tabs {
+    background: color-mix(in srgb, var(--bg-base) 48%, transparent) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  .v74-box {
+    background: linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      color-mix(in srgb, var(--bg-panel-alt) 58%, transparent) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 3.5px 0 rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  html[data-mr-light="1"] .v74-box {
+    background: color-mix(in srgb, var(--bg-panel) 78%, transparent) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 72%, transparent), 0 6px 16px -8px rgba(15, 23, 42, 0.1), inset 0 1.5px 0 #fff;
+  }
+
+  /* 3D Stüdyo Kesirli Hesap Makinesi Ekranı & Fiziksel 3D Tuşlar */
+  .v74-calc-screen {
+    background: linear-gradient(160deg, color-mix(in srgb, var(--bg-base) 82%, transparent), color-mix(in srgb, var(--bg-panel) 64%, transparent)) !important;
+    border-radius: 16px !important;
+    border: 1.5px solid color-mix(in srgb, var(--cyan) 52%, rgba(255, 255, 255, 0.25)) !important;
+    box-shadow:
+      inset 0 3px 12px rgba(0, 0, 0, 0.36),
+      0 10px 26px -10px var(--cyan-glow) !important;
+  }
+  .v74-kbtn {
+    border-radius: 12px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), color-mix(in srgb, var(--bg-panel-alt) 82%, transparent)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+      0 4.5px 0 rgba(2, 6, 23, 0.62),
+      0 8px 16px -4px rgba(0, 0, 0, 0.46),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.32) !important;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, border-color 0.15s ease !important;
+  }
+  html[data-mr-light="1"] .v74-kbtn {
+    background: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--bg-elevated) 75%, #ffffff)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.94) !important;
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--border-light) 78%, transparent),
+      0 6px 14px -4px rgba(15, 23, 42, 0.15),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+  .v74-kbtn:hover {
+    transform: translateY(-2.5px) scale(1.03);
+    border-color: var(--cyan) !important;
+  }
+  .v74-kbtn:active {
+    transform: translateY(3px) scale(0.97) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(0, 0, 0, 0.24) !important;
+  }
+  .v74-kbtn.eq {
+    background: linear-gradient(180deg, #34d399, #059669) !important;
+    box-shadow:
+      0 4.5px 0 #065f46,
+      0 12px 24px -6px var(--emerald-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.48) !important;
+  }
+
+  /* 32'li Kısayol 3D Cam Başlatıcı Kartları */
+  .v79-slot-card {
+    background: linear-gradient(148deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 62%, transparent)) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow:
+      0 3.5px 0 rgba(2, 6, 23, 0.52),
+      0 8px 16px -6px rgba(0, 0, 0, 0.44),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease !important;
+  }
+  html[data-mr-light="1"] .v79-slot-card {
+    background: color-mix(in srgb, var(--bg-panel) 86%, transparent) !important;
+    border: 1px solid rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 78%, transparent), 0 6px 12px -6px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 #fff;
+  }
+  .v79-slot-card.filled:hover {
+    transform: translateY(-4px) scale(1.03) !important;
+    border-color: var(--cyan) !important;
+    box-shadow:
+      0 6px 0 rgba(2, 6, 23, 0.48),
+      0 16px 28px -10px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.42) !important;
+  }
+
+  /* Tapu Harcı & Hisse/Miras KPI Kartları */
+  .v74-res-card {
+    background: color-mix(in srgb, var(--bg-base) 62%, transparent) !important;
+    border-radius: 13px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 3px 0 rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    font-variant-numeric: tabular-nums;
+  }
+  .v74-res-card.hi {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--emerald) 26%, transparent), color-mix(in srgb, var(--cyan) 14%, transparent)) !important;
+    border: 1.5px solid var(--emerald) !important;
+    box-shadow: 0 4px 0 rgba(4, 120, 87, 0.45), 0 12px 28px -10px var(--emerald-glow), inset 0 1.5px 0 rgba(255, 255, 255, 0.34) !important;
+  }
+
+  /* 9. ALT CANLI GERİ SAYIM & İSTATİSTİK DOCK + YÜZER BARS */
+  #v78-goal-bar {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 62%, transparent)) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow: 0 -16px 44px -10px rgba(0, 0, 0, 0.62), inset 0 1.5px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  html[data-mr-light="1"] #v78-goal-bar {
+    background: color-mix(in srgb, var(--bg-panel) 78%, transparent) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 -10px 30px -10px rgba(15, 23, 42, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+  }
+  #v78-goal-bar.expanded .v78-goal-drawer {
+    background: color-mix(in srgb, var(--bg-base) 74%, transparent) !important;
+    animation: v87DrawerSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .v79-cd-box {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 62%, transparent)) !important;
+    border-radius: 13px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 3.5px 0 rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+  #v76-tts-bar, #v70-return-bar, #mr-search-return-bar, #mr-context-menu {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--bg-panel) 72%, transparent)) !important;
+    backdrop-filter: blur(26px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow: 0 5px 0 rgba(2, 6, 23, 0.56), 0 22px 52px -12px rgba(0, 0, 0, 0.68), inset 0 1.5px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  #mr-context-menu.open {
+    animation: v87ContextPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: top left;
+  }
+
+  /* 10. GİRİŞ EKRANI & BİLETLİ GİRİŞ: GENİŞ TEK EKRAN 2-SÜTUN + FORM ÇAKIŞMASI KESİN FİX */
+  #auth-gate .auth-card {
+    background: linear-gradient(155deg, rgba(16, 28, 52, 0.78), rgba(7, 13, 27, 0.88)) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(103, 232, 249, 0.36) !important;
+    box-shadow:
+      0 8px 0 rgba(2, 6, 23, 0.75),
+      0 36px 90px rgba(0, 0, 0, 0.86),
+      0 0 54px rgba(6, 182, 212, 0.24),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.28) !important;
+  }
+
+  /* KRİTİK DÜZELTME: Bilet sekmesi açıkken klasik #auth-form kesinlikle gizli kalsın (v84 display:grid !important çakışmasını çözer) */
+  #auth-gate #v65-ticket-panel.active ~ #auth-form,
+  #auth-gate #auth-form[style*="display: none"],
+  #auth-gate #auth-form[style*="display:none"] {
+    display: none !important;
+  }
+
+  @media (min-width: 761px) {
+    #auth-gate {
+      padding: 10px 18px !important;
+      justify-content: center !important;
+    }
+    #auth-gate .auth-card {
+      max-width: 900px !important;
+      padding: 16px 24px 14px !important;
+    }
+    #auth-gate .auth-head {
+      margin-bottom: 8px !important;
+    }
+    #auth-gate .auth-kicker {
+      margin-bottom: 5px !important;
+      padding: 3px 11px !important;
+      font-size: 0.68rem !important;
+    }
+    #auth-gate .auth-title {
+      font-size: 1.28rem !important;
+    }
+    #auth-gate .auth-sub {
+      font-size: 0.76rem !important;
+    }
+    #auth-gate .auth-disclaimer {
+      padding: 8px 12px !important;
+      font-size: 0.73rem !important;
+      line-height: 1.42 !important;
+      margin-bottom: 8px !important;
+    }
+    #auth-gate .auth-accept-row {
+      padding: 6px 12px !important;
+      margin-bottom: 8px !important;
+    }
+    #auth-gate .auth-device-bar {
+      padding: 6px 12px !important;
+      margin-bottom: 9px !important;
+    }
+    #auth-gate .auth-device-val {
+      font-size: 0.98rem !important;
+      margin-top: 0 !important;
+    }
+    #auth-gate .v65-auth-tabs {
+      margin-bottom: 9px !important;
+      padding: 4px !important;
+    }
+    #auth-gate .v65-auth-tab {
+      padding: 7px 10px !important;
+    }
+
+    /* Biletli Giriş Paneli: Kaydırmasız Geniş 2 Sütun (Sol: Bilet + Doğrula · Sağ: QR + Portal) */
+    #auth-gate #v65-ticket-panel.active {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.96fr) !important;
+      column-gap: 14px !important;
+      row-gap: 8px !important;
+      align-items: stretch !important;
+    }
+    #auth-gate #v65-ticket-panel > .auth-field {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      margin: 0 !important;
+    }
+    #auth-gate #v65-ticket-panel > .v65-ticket-actions {
+      grid-column: 1 !important;
+      grid-row: 2 !important;
+      align-items: center !important;
+    }
+    #auth-gate #v65-ticket-panel > #v65-ticket-submit {
+      grid-column: 1 !important;
+      grid-row: 3 !important;
+      min-height: 40px !important;
+    }
+    #auth-gate #v65-ticket-panel > #v65-qr-box {
+      grid-column: 2 !important;
+      grid-row: 1 / span 2 !important;
+      margin-top: 0 !important;
+      padding: 9px 11px !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      height: 100% !important;
+      background: rgba(16, 185, 129, 0.1) !important;
+      border-radius: 13px !important;
+    }
+    #auth-gate #v65-ticket-panel > #v65-qr-box canvas {
+      width: 92px !important;
+      height: 92px !important;
+    }
+    #auth-gate #v65-ticket-panel > #v65-portal-link {
+      grid-column: 2 !important;
+      grid-row: 3 !important;
+      margin-top: 0 !important;
+      min-height: 40px !important;
+      padding: 8px 12px !important;
+    }
+    #auth-gate #v65-ticket-panel > #v65-ticket-msg {
+      grid-column: 1 / -1 !important;
+      grid-row: 4 !important;
+      margin: 0 !important;
+    }
+    #auth-gate .v65-ticket-ta {
+      min-height: 68px !important;
+      height: 72px !important;
+      padding: 8px 11px !important;
+      font-size: 0.77rem !important;
+    }
+    #auth-gate .auth-foot-note {
+      margin-top: 8px !important;
+    }
+  }
+
+  /* 11. YUMUŞAK KAYAN & YAYLI (SPRING) EKRAN / MENÜ GEÇİŞ ANİMASYONLARI */
+  @keyframes v87BackdropIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes v87ModalSpring {
+    0%   { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.94); filter: blur(6px); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes v87DrawerSlideUp {
+    0%   { opacity: 0; transform: translate3d(0, 22px, 0); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes v87ContextPop {
+    0%   { opacity: 0; transform: scale(0.92) translateY(-6px); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes v87SlideFromRight {
+    0%   { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); filter: blur(4px); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes v87SlideFromLeft {
+    0%   { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); filter: blur(4px); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes v87GlideUp {
+    0%   { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  #v74-tools-backdrop.open,
+  .modal-backdrop.open,
+  #mr-v56-ai-backdrop.open,
+  #mr-v5-confirm-backdrop.open,
+  #v60-karma-backdrop.open,
+  #dm-overlay.open {
+    animation: v87BackdropIn 0.24s ease-out;
+  }
+  #v74-tools-backdrop.open .v74-modal,
+  .modal-backdrop.open .modal-box,
+  #mr-v56-ai-backdrop.open .mr-ai-modal,
+  #mr-v5-confirm-backdrop.open .mr-confirm-box,
+  #v60-karma-backdrop.open .v60-karma-box {
+    animation: v87ModalSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #dm-overlay.open .dm-body {
+    animation: v87GlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .v87-anim-right {
+    animation: v87SlideFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v87-anim-left {
+    animation: v87SlideFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .v87-anim-up {
+    animation: v87GlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .v87-anim-right .article-card,
+  .v87-anim-right .ft-sec-card,
+  .v87-anim-left .article-card,
+  .v87-anim-left .ft-sec-card,
+  .v87-anim-up .v74-box,
+  .v87-anim-up .v79-slot-card {
+    animation: v87GlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Mobil daraltılmış 3x2 dock'ta 3D ikonlar temiz ve keskin görünsün */
+  @media (max-width: 760px) {
+    html.v82-scrolled .cockpit-shell .robot-deck {
+      background: color-mix(in srgb, var(--bg-panel) 78%, transparent) !important;
+      backdrop-filter: blur(24px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    }
+    html.v82-scrolled .cockpit-shell .robot-deck .robot-card.active .robot-avatar {
+      animation: none !important;
+    }
+    html.v82-scrolled .cockpit-shell .robot-deck .robot-avatar {
+      box-shadow: 0 2px 6px -2px var(--robot-glow), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+    }
+    .v87-orb {
+      filter: blur(56px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v87-orb, .robot-card.active .robot-avatar { animation: none !important; }
+    .v87-anim-right, .v87-anim-left, .v87-anim-up { animation: none !important; }
+  }
+
+  /* 12. KISAYOLLAR SEKMESİ — GERÇEK SİTE SİMGELERİ (FAVICON) + 3D CAM İKON KAİDESİ */
+  .v79-slot-card.filled,
+  .v79-slot-card.empty {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    min-height: 48px !important;
+    padding: 6px 8px !important;
+  }
+  .v79-slot-card .v79-slot-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+  .v89-fav-box {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    box-shadow:
+      0 3px 0 rgba(2, 6, 23, 0.38),
+      0 6px 12px -4px rgba(0, 0, 0, 0.36),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.25s ease;
+  }
+  .v89-fav-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.34) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  .v89-fav-box.cat-tkgm    { background: linear-gradient(145deg, #22d3ee, #0369a1); }
+  .v89-fav-box.cat-mevzuat { background: linear-gradient(145deg, #fbbf24, #b45309); }
+  .v89-fav-box.cat-sgk     { background: linear-gradient(145deg, #34d399, #047857); }
+  .v89-fav-box.cat-mali    { background: linear-gradient(145deg, #a78bfa, #6d28d9); }
+  .v89-fav-box.cat-yargi   { background: linear-gradient(145deg, #fb7185, #be123c); }
+  .v89-fav-box.cat-kamu    { background: linear-gradient(145deg, #f87171, #b91c1c); }
+  .v89-fav-box.cat-sorgu   { background: linear-gradient(145deg, #38bdf8, #1d4ed8); }
+  .v89-fav-box.cat-user    { background: linear-gradient(145deg, #2dd4bf, #0f766e); }
+  .v89-fav-box.cat-empty   {
+    background: color-mix(in srgb, var(--cyan-soft) 70%, transparent);
+    border: 1px dashed var(--cyan);
+    box-shadow: none;
+  }
+  .v89-fav-box.cat-empty .v89-fav-fb { color: var(--cyan); text-shadow: none; font-size: 0.92rem; }
+
+  /* Gerçek site simgesi yüklendiğinde logoların hem koyu hem açık temada jilet gibi görünmesi için kristal zemin */
+  .v89-fav-box.has-fav {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.88)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  }
+  html[data-mr-light="1"] .v89-fav-box.has-fav {
+    border: 1px solid color-mix(in srgb, var(--border) 72%, #ffffff) !important;
+    box-shadow:
+      0 2.5px 0 color-mix(in srgb, var(--border) 75%, transparent),
+      0 5px 10px -4px rgba(15, 23, 42, 0.16),
+      inset 0 1px 0 #ffffff;
+  }
+  .v79-slot-card.filled:hover .v89-fav-box {
+    transform: translateY(-2px) scale(1.09) rotate(-3deg);
+    box-shadow:
+      0 4px 0 rgba(2, 6, 23, 0.32),
+      0 10px 18px -5px var(--cyan-glow),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.6);
+  }
+  .v89-fav-fb {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    line-height: 1;
+    transition: opacity 0.2s ease;
+    user-select: none;
+  }
+  .v89-fav-box.has-fav .v89-fav-fb {
+    opacity: 0;
+  }
+  .v89-fav-img {
+    position: absolute;
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    object-fit: contain;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+  }
+  .v89-fav-img.loaded {
+    opacity: 1;
+  }
+  .v89-slot-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 1px;
+  }
+  .v79-slot-card.is-user-slot .v89-slot-meta {
+    padding-right: 36px;
+  }
+  .v89-slot-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+  }
+  .v89-slot-sub .v79-slot-url {
+    min-width: 0;
+    flex: 1;
+  }
+  .v89-slot-sub .v79-slot-open {
+    flex-shrink: 0;
+    opacity: 0.78;
+    font-size: 0.7rem;
+  }
+  .v79-slot-card.filled:hover .v79-slot-open {
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+  @media (max-width: 760px) {
+    .v89-fav-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+    }
+    .v89-fav-img {
+      inset: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+    }
+    .v79-slot-card.filled,
+    .v79-slot-card.empty {
+      min-height: 46px !important;
+      padding: 5px 7px !important;
+      gap: 7px !important;
+    }
+    .v79-slot-card .v79-slot-link {
+      gap: 7px !important;
+    }
+  }
+
+</style>
+<!-- MR-V87-LIQUID-GLASS-END -->
 
 
 <!-- MR-PWA-START:HEAD -->
@@ -6761,13 +8075,34 @@
     <header class="cockpit-header">
       <div class="brand-group">
         <div class="brand-emblem" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <rect x="4" y="6" width="20" height="16" rx="4" stroke="#06b6d4" stroke-width="2"></rect>
-            <path d="M14 2V6" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"></path>
-            <circle cx="14" cy="2" r="1.5" fill="#8b5cf6"></circle>
-            <circle cx="10" cy="13" r="2" fill="#06b6d4"></circle>
-            <circle cx="18" cy="13" r="2" fill="#10b981"></circle>
-            <path d="M9 18H19" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"></path>
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" class="v87-svg-3d">
+            <defs>
+              <linearGradient id="v87b_body" x1="6" y1="6" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#67e8f9"/>
+                <stop offset="48%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#4f46e5"/>
+              </linearGradient>
+              <linearGradient id="v87b_glass" x1="8" y1="8" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+              </linearGradient>
+              <radialGradient id="v87b_orb" cx="0.35" cy="0.3" r="0.7">
+                <stop offset="0%" stop-color="#f5d0fe"/>
+                <stop offset="55%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#581c87"/>
+              </radialGradient>
+            </defs>
+            <rect x="6" y="12" width="28" height="23" rx="7.5" fill="#020617" fill-opacity="0.32"/>
+            <path d="M20 5V11" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="20" cy="4.2" r="3" fill="url(#v87b_orb)"/>
+            <rect x="6" y="10" width="28" height="23" rx="7.5" fill="url(#v87b_body)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+            <path d="M9.5 12.2H30.5C31.5 12.2 32 13 31.6 14C28.5 17.5 18 18.5 9.2 17C8.4 16.8 8.3 12.2 9.5 12.2Z" fill="url(#v87b_glass)"/>
+            <rect x="10.5" y="16.5" width="19" height="8.5" rx="4.2" fill="#061224" stroke="rgba(103,232,249,0.55)" stroke-width="1"/>
+            <circle cx="15.5" cy="20.7" r="2.4" fill="#38bdf8"/>
+            <circle cx="14.8" cy="19.9" r="0.85" fill="#ffffff"/>
+            <circle cx="24.5" cy="20.7" r="2.4" fill="#34d399"/>
+            <circle cx="23.8" cy="19.9" r="0.85" fill="#ffffff"/>
+            <rect x="14" y="27.8" width="12" height="2.4" rx="1.2" fill="#fbbf24"/>
           </svg>
         </div>
         <div>
@@ -6806,14 +8141,34 @@
       <button class="robot-card active" data-robot="arsivci" id="card-arsivci">
         <div class="robot-card-top">
           <div class="robot-avatar">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="6" y="9" width="24" height="20" rx="5" fill="#0b1726" stroke="#06b6d4" stroke-width="2"></rect>
-              <line x1="18" y1="3" x2="18" y2="9" stroke="#06b6d4" stroke-width="2"></line>
-              <circle cx="18" cy="3" r="2" fill="#06b6d4"></circle>
-              <rect x="10" y="15" width="16" height="5" rx="2.5" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1.5"></rect>
-              <circle cx="14" cy="17.5" r="1.5" fill="#67e8f9"></circle>
-              <circle cx="22" cy="17.5" r="1.5" fill="#67e8f9"></circle>
-              <line x1="12" y1="24" x2="24" y2="24" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round"></line>
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" class="v87-svg-3d">
+              <defs>
+                <linearGradient id="v87r1_body" x1="7" y1="9" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#67e8f9"/>
+                  <stop offset="45%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#0e7490"/>
+                </linearGradient>
+                <linearGradient id="v87r1_sheen" x1="10" y1="10" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+                </linearGradient>
+                <radialGradient id="v87r1_gem" cx="0.32" cy="0.28" r="0.7">
+                  <stop offset="0%" stop-color="#ecfeff"/>
+                  <stop offset="55%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#0369a1"/>
+                </radialGradient>
+              </defs>
+              <rect x="7" y="14" width="30" height="25" rx="8.5" fill="#020617" fill-opacity="0.3"/>
+              <path d="M22 6.5V12.5" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="22" cy="5.2" r="3.3" fill="url(#v87r1_gem)"/>
+              <rect x="7" y="11.5" width="30" height="25" rx="8.5" fill="url(#v87r1_body)" stroke="rgba(255,255,255,0.52)" stroke-width="1.3"/>
+              <path d="M11 13.5H33C34.2 13.5 34.5 14.8 33.8 15.8C29.5 19.6 18 20.5 10.6 18.8C9.6 18.5 9.8 13.5 11 13.5Z" fill="url(#v87r1_sheen)"/>
+              <rect x="11.5" y="18.5" width="21" height="9" rx="4.5" fill="#061726" stroke="rgba(165,243,252,0.65)" stroke-width="1.1"/>
+              <circle cx="17" cy="23" r="2.6" fill="#22d3ee"/>
+              <circle cx="16.2" cy="22.1" r="0.95" fill="#ffffff"/>
+              <circle cx="27" cy="23" r="2.6" fill="#22d3ee"/>
+              <circle cx="26.2" cy="22.1" r="0.95" fill="#ffffff"/>
+              <rect x="15.5" y="30.5" width="13" height="2.6" rx="1.3" fill="#cffafe" fill-opacity="0.9"/>
             </svg>
           </div>
           <div class="robot-meta">
@@ -6832,13 +8187,34 @@
       <button class="robot-card" data-robot="puf" id="card-puf">
         <div class="robot-card-top">
           <div class="robot-avatar">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="6" y="9" width="24" height="20" rx="5" fill="#1c160a" stroke="#f59e0b" stroke-width="2"></rect>
-              <path d="M3 16H6M30 16H33" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"></path>
-              <circle cx="14" cy="18" r="3.2" stroke="#fcd34d" stroke-width="1.8"></circle>
-              <circle cx="14" cy="18" r="1" fill="#f59e0b"></circle>
-              <circle cx="23" cy="18" r="2.2" fill="#f59e0b"></circle>
-              <path d="M12 25L15 23.5L18 25L21 23.5L24 25" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"></path>
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" class="v87-svg-3d">
+              <defs>
+                <linearGradient id="v87r2_body" x1="7" y1="9" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde68a"/>
+                  <stop offset="45%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+                <linearGradient id="v87r2_sheen" x1="10" y1="10" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+                </linearGradient>
+                <radialGradient id="v87r2_lens" cx="0.35" cy="0.32" r="0.68">
+                  <stop offset="0%" stop-color="#fef9c3"/>
+                  <stop offset="55%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#78350f"/>
+                </radialGradient>
+              </defs>
+              <rect x="7" y="14" width="30" height="25" rx="8.5" fill="#020617" fill-opacity="0.3"/>
+              <rect x="3.2" y="19.5" width="4.2" height="9" rx="2.1" fill="#fbbf24"/>
+              <rect x="36.6" y="19.5" width="4.2" height="9" rx="2.1" fill="#fbbf24"/>
+              <rect x="7" y="11.5" width="30" height="25" rx="8.5" fill="url(#v87r2_body)" stroke="rgba(255,255,255,0.52)" stroke-width="1.3"/>
+              <path d="M11 13.5H33C34.2 13.5 34.5 14.8 33.8 15.8C29.5 19.6 18 20.5 10.6 18.8C9.6 18.5 9.8 13.5 11 13.5Z" fill="url(#v87r2_sheen)"/>
+              <circle cx="17" cy="23.2" r="5" fill="#1c1204" stroke="#fef08a" stroke-width="1.6"/>
+              <circle cx="17" cy="23.2" r="2.6" fill="url(#v87r2_lens)"/>
+              <circle cx="15.8" cy="22" r="0.95" fill="#ffffff"/>
+              <circle cx="28" cy="23.2" r="3.4" fill="#1c1204" stroke="#fde68a" stroke-width="1.3"/>
+              <circle cx="28" cy="23.2" r="1.5" fill="#fbbf24"/>
+              <path d="M15 31.2L18.5 29.4L22 31.2L25.5 29.4L29 31.2" stroke="#fef3c7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="robot-meta">
@@ -6857,12 +8233,31 @@
       <button class="robot-card" data-robot="sinavci" id="card-sinavci">
         <div class="robot-card-top">
           <div class="robot-avatar">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="6" y="9" width="24" height="20" rx="5" fill="#081c16" stroke="#10b981" stroke-width="2"></rect>
-              <polygon points="18,3 26,7 18,10 10,7" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="1.5"></polygon>
-              <rect x="11" y="15" width="5" height="4" rx="1" fill="#34d399"></rect>
-              <rect x="20" y="15" width="5" height="4" rx="1" fill="#34d399"></rect>
-              <path d="M13 24L16.5 26.5L23.5 21.5" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" class="v87-svg-3d">
+              <defs>
+                <linearGradient id="v87r3_body" x1="7" y1="10" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6ee7b7"/>
+                  <stop offset="48%" stop-color="#10b981"/>
+                  <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+                <linearGradient id="v87r3_cap" x1="12" y1="4" x2="32" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a7f3d0"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+                <linearGradient id="v87r3_sheen" x1="10" y1="11" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+                </linearGradient>
+              </defs>
+              <rect x="7" y="14.5" width="30" height="24.5" rx="8.5" fill="#020617" fill-opacity="0.3"/>
+              <polygon points="22,3.5 34,8.8 22,13.2 10,8.8" fill="url(#v87r3_cap)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/>
+              <rect x="7" y="12" width="30" height="24.5" rx="8.5" fill="url(#v87r3_body)" stroke="rgba(255,255,255,0.52)" stroke-width="1.3"/>
+              <path d="M11 14H33C34.2 14 34.5 15.2 33.8 16.2C29.5 19.8 18 20.6 10.6 19C9.6 18.7 9.8 14 11 14Z" fill="url(#v87r3_sheen)"/>
+              <rect x="12.5" y="19" width="7" height="5.6" rx="2" fill="#052018" stroke="#a7f3d0" stroke-width="1.1"/>
+              <rect x="24.5" y="19" width="7" height="5.6" rx="2" fill="#052018" stroke="#a7f3d0" stroke-width="1.1"/>
+              <circle cx="16" cy="21.8" r="1.4" fill="#34d399"/>
+              <circle cx="28" cy="21.8" r="1.4" fill="#34d399"/>
+              <path d="M16 30.2L20.2 33.2L28.8 27.4" stroke="#ecfdf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="robot-meta">
@@ -6881,12 +8276,32 @@
       <button class="robot-card" data-robot="deneme" id="card-deneme" type="button">
         <div class="robot-card-top">
           <div class="robot-avatar">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="6" y="9" width="24" height="20" rx="5" fill="#1a1208" stroke="#f97316" stroke-width="2"></rect>
-              <path d="M12 5L18 3L24 5V9H12V5Z" fill="rgba(249,115,22,0.25)" stroke="#f97316" stroke-width="1.5"></path>
-              <circle cx="13.5" cy="17.5" r="2" fill="#fdba74"></circle>
-              <circle cx="22.5" cy="17.5" r="2" fill="#fdba74"></circle>
-              <path d="M12 24H24" stroke="#f97316" stroke-width="2" stroke-linecap="round"></path>
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" class="v87-svg-3d">
+              <defs>
+                <linearGradient id="v87r4_body" x1="7" y1="10" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fdba74"/>
+                  <stop offset="46%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#c2410c"/>
+                </linearGradient>
+                <linearGradient id="v87r4_crown" x1="14" y1="4" x2="30" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fed7aa"/>
+                  <stop offset="100%" stop-color="#ea580c"/>
+                </linearGradient>
+                <linearGradient id="v87r4_sheen" x1="10" y1="11" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+                </linearGradient>
+              </defs>
+              <rect x="7" y="14.5" width="30" height="24.5" rx="8.5" fill="#020617" fill-opacity="0.3"/>
+              <path d="M14.5 7.5L22 4.2L29.5 7.5V12H14.5V7.5Z" fill="url(#v87r4_crown)" stroke="rgba(255,255,255,0.52)" stroke-width="1.1"/>
+              <rect x="7" y="11.8" width="30" height="24.7" rx="8.5" fill="url(#v87r4_body)" stroke="rgba(255,255,255,0.52)" stroke-width="1.3"/>
+              <path d="M11 13.8H33C34.2 13.8 34.5 15 33.8 16C29.5 19.6 18 20.5 10.6 18.8C9.6 18.5 9.8 13.8 11 13.8Z" fill="url(#v87r4_sheen)"/>
+              <rect x="11.5" y="18.8" width="21" height="8.6" rx="4.3" fill="#230e04" stroke="rgba(254,215,170,0.65)" stroke-width="1.1"/>
+              <circle cx="17.2" cy="23.1" r="2.5" fill="#fb923c"/>
+              <circle cx="16.4" cy="22.2" r="0.9" fill="#ffffff"/>
+              <circle cx="26.8" cy="23.1" r="2.5" fill="#fb923c"/>
+              <circle cx="26" cy="22.2" r="0.9" fill="#ffffff"/>
+              <rect x="15" y="30.5" width="14" height="2.6" rx="1.3" fill="#ffedd5"/>
             </svg>
           </div>
           <div class="robot-meta">
@@ -6905,13 +8320,32 @@
       <button class="robot-card" data-robot="hafiza" id="card-hafiza">
         <div class="robot-card-top">
           <div class="robot-avatar">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="6" y="9" width="24" height="20" rx="5" fill="#17102a" stroke="#8b5cf6" stroke-width="2"></rect>
-              <circle cx="12" cy="5" r="2" fill="#c4b5fd"></circle>
-              <circle cx="24" cy="5" r="2" fill="#c4b5fd"></circle>
-              <path d="M12 7V9M24 7V9" stroke="#8b5cf6" stroke-width="1.8"></path>
-              <path d="M10 18H13.5L16 14L19.5 22L22 18H26" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              <line x1="13" y1="25" x2="23" y2="25" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round"></line>
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" class="v87-svg-3d">
+              <defs>
+                <linearGradient id="v87r5_body" x1="7" y1="10" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ddd6fe"/>
+                  <stop offset="45%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#5b21b6"/>
+                </linearGradient>
+                <linearGradient id="v87r5_sheen" x1="10" y1="11" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+                </linearGradient>
+                <radialGradient id="v87r5_orb" cx="0.32" cy="0.3" r="0.7">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="55%" stop-color="#c4b5fd"/>
+                  <stop offset="100%" stop-color="#6d28d9"/>
+                </radialGradient>
+              </defs>
+              <rect x="7" y="14.5" width="30" height="24.5" rx="8.5" fill="#020617" fill-opacity="0.3"/>
+              <path d="M15 8V12M29 8V12" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="15" cy="6.4" r="2.8" fill="url(#v87r5_orb)"/>
+              <circle cx="29" cy="6.4" r="2.8" fill="url(#v87r5_orb)"/>
+              <rect x="7" y="11.8" width="30" height="24.7" rx="8.5" fill="url(#v87r5_body)" stroke="rgba(255,255,255,0.52)" stroke-width="1.3"/>
+              <path d="M11 13.8H33C34.2 13.8 34.5 15 33.8 16C29.5 19.6 18 20.5 10.6 18.8C9.6 18.5 9.8 13.8 11 13.8Z" fill="url(#v87r5_sheen)"/>
+              <rect x="11" y="18.2" width="22" height="10.4" rx="4.5" fill="#140a2b" stroke="rgba(221,214,254,0.62)" stroke-width="1.1"/>
+              <path d="M13.2 23.5H16.8L19.4 19.8L23.2 27L26 23.5H30.8" stroke="#e9d5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="16" y="31.2" width="12" height="2.4" rx="1.2" fill="#ede9fe" fill-opacity="0.9"/>
             </svg>
           </div>
           <div class="robot-meta">
@@ -6930,12 +8364,25 @@
       <button class="robot-card" data-robot="sohbet" id="card-sohbet" type="button">
         <div class="robot-card-top">
           <div class="robot-avatar">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect x="6" y="8" width="24" height="19" rx="6" fill="#071e1d" stroke="#14b8a6" stroke-width="2"></rect>
-              <path d="M13 27L10 32L18 27" fill="#071e1d" stroke="#14b8a6" stroke-width="2" stroke-linejoin="round"></path>
-              <circle cx="13.5" cy="17.5" r="2" fill="#5eead4"></circle>
-              <circle cx="18" cy="17.5" r="2" fill="#2dd4bf"></circle>
-              <circle cx="22.5" cy="17.5" r="2" fill="#5eead4"></circle>
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" class="v87-svg-3d">
+              <defs>
+                <linearGradient id="v87r6_body" x1="7" y1="8" x2="37" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#99f6e4"/>
+                  <stop offset="46%" stop-color="#14b8a6"/>
+                  <stop offset="100%" stop-color="#0f766e"/>
+                </linearGradient>
+                <linearGradient id="v87r6_sheen" x1="10" y1="10" x2="28" y2="23" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+                </linearGradient>
+              </defs>
+              <path d="M15.5 34.5L11 40L21.5 34.5H30C34.2 34.5 37 31.7 37 27.5V18C37 13.8 34.2 11 30 11H14C9.8 11 7 13.8 7 18V27.5C7 31.7 9.8 34.5 14 34.5H15.5Z" fill="#020617" fill-opacity="0.3"/>
+              <path d="M15.5 32.5L11 38L21.5 32.5H30C34.2 32.5 37 29.7 37 25.5V16C37 11.8 34.2 9 30 9H14C9.8 9 7 11.8 7 16V25.5C7 29.7 9.8 32.5 14 32.5H15.5Z" fill="url(#v87r6_body)" stroke="rgba(255,255,255,0.54)" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M11 11.2H33C34.2 11.2 34.5 12.4 33.8 13.4C29.5 17 18 17.8 10.6 16.2C9.6 15.9 9.8 11.2 11 11.2Z" fill="url(#v87r6_sheen)"/>
+              <rect x="11.5" y="17" width="21" height="8.6" rx="4.3" fill="#05211f" stroke="rgba(153,246,228,0.65)" stroke-width="1.1"/>
+              <circle cx="16.4" cy="21.3" r="2.2" fill="#5eead4"/>
+              <circle cx="22" cy="21.3" r="2.2" fill="#2dd4bf"/>
+              <circle cx="27.6" cy="21.3" r="2.2" fill="#5eead4"/>
             </svg>
           </div>
           <div class="robot-meta">
@@ -13389,6 +14836,143 @@
     }
   });
 
+  /* ==================== v89: GERÇEK SİTE SİMGELERİ (FAVICON) & 3D KISAYOL MOTORU ==================== */
+  var v89FavCache = {};
+  var v89TwoPartTlds = { 'gov.tr': 1, 'com.tr': 1, 'org.tr': 1, 'edu.tr': 1, 'bel.tr': 1, 'pol.tr': 1, 'k12.tr': 1, 'av.tr': 1, 'net.tr': 1, 'gen.tr': 1, 'tsk.tr': 1, 'dr.tr': 1, 'co.uk': 1 };
+
+  function v89ParseUrl(raw) {
+    var u = String(raw || '').trim();
+    if (!u) return null;
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try { return new URL(u); } catch (e) { return null; }
+  }
+
+  function v89GetRootDomain(host) {
+    var h = String(host || '').toLowerCase().replace(/^www\./, '');
+    var parts = h.split('.').filter(Boolean);
+    if (parts.length <= 2) return h;
+    var last2 = parts.slice(-2).join('.');
+    if (v89TwoPartTlds[last2] && parts.length >= 3) {
+      return parts.slice(-3).join('.');
+    }
+    return last2;
+  }
+
+  function v89BuildFavCandidates(rawUrl) {
+    var parsed = v89ParseUrl(rawUrl);
+    if (!parsed || !parsed.hostname) return [];
+    var host = parsed.hostname.toLowerCase();
+    var origin = parsed.origin;
+    if (host === 'cdn.gib.gov.tr') {
+      host = 'www.gib.gov.tr';
+      origin = 'https://www.gib.gov.tr';
+    }
+    var root = v89GetRootDomain(host);
+    var online = (typeof navigator === 'undefined' || navigator.onLine !== false);
+    var list = [];
+    var seen = {};
+    function add(u, kind) {
+      if (!u || seen[u]) return;
+      seen[u] = 1;
+      list.push({ url: u, kind: kind });
+    }
+    if (online) {
+      add('https://www.google.com/s2/favicons?domain_url=' + encodeURIComponent(origin) + '&sz=64', 'g');
+    }
+    add(origin + '/favicon.ico', 'direct');
+    if (root && root !== host && root !== host.replace(/^www\./, '')) {
+      if (online) {
+        add('https://www.google.com/s2/favicons?domain=' + encodeURIComponent(root) + '&sz=64', 'groot');
+      }
+      add('https://' + root + '/favicon.ico', 'direct');
+      if (online) {
+        add('https://icons.duckduckgo.com/ip3/' + encodeURIComponent(host) + '.ico', 'ddg');
+        add('https://icons.duckduckgo.com/ip3/' + encodeURIComponent(root) + '.ico', 'ddg');
+      }
+    } else if (online) {
+      add('https://icons.duckduckgo.com/ip3/' + encodeURIComponent(host) + '.ico', 'ddg');
+    }
+    return list;
+  }
+
+  function v89GetCatClass(sc) {
+    if (sc.isSlot) return 'cat-user';
+    var c = String(sc.cat || '').toLowerCase();
+    if (c.indexOf('tkgm') !== -1) return 'cat-tkgm';
+    if (c.indexOf('mevzuat') !== -1) return 'cat-mevzuat';
+    if (c.indexOf('sgk') !== -1) return 'cat-sgk';
+    if (c.indexOf('mali') !== -1 || c.indexOf('vergi') !== -1) return 'cat-mali';
+    if (c.indexOf('yarg') !== -1) return 'cat-yargi';
+    if (c.indexOf('kamu') !== -1) return 'cat-kamu';
+    return 'cat-sorgu';
+  }
+
+  function v89GetMonogram(name, url) {
+    var clean = String(name || '').replace(/\([^)]*\)/g, '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü\s-]/g, ' ').trim();
+    var words = clean.split(/[\s-]+/).filter(Boolean);
+    if (words.length >= 2) {
+      return (words[0].charAt(0) + words[1].charAt(0)).toLocaleUpperCase('tr-TR');
+    }
+    if (words.length === 1 && words[0].length >= 2) {
+      return words[0].slice(0, Math.min(3, words[0].length)).toLocaleUpperCase('tr-TR');
+    }
+    var p = v89ParseUrl(url);
+    return p ? p.hostname.replace(/^www\./, '').slice(0, 2).toUpperCase() : '🌐';
+  }
+
+  function hydrateShortcutFavicons(container) {
+    if (!container) return;
+    var imgs = container.querySelectorAll('img.v89-fav-img[data-fav-url]');
+    imgs.forEach(function (img) {
+      var rawUrl = img.getAttribute('data-fav-url') || '';
+      var parsed = v89ParseUrl(rawUrl);
+      var cacheKey = parsed ? parsed.hostname.toLowerCase() : rawUrl;
+      var box = img.parentElement;
+
+      function showIcon(src) {
+        if (cacheKey) v89FavCache[cacheKey] = src;
+        img.classList.add('loaded');
+        if (box) box.classList.add('has-fav');
+      }
+
+      if (cacheKey && v89FavCache[cacheKey]) {
+        img.onload = function () { showIcon(v89FavCache[cacheKey]); };
+        img.onerror = function () { img.style.display = 'none'; };
+        img.src = v89FavCache[cacheKey];
+        return;
+      }
+
+      var cands = v89BuildFavCandidates(rawUrl);
+      if (!cands.length) return;
+      var idx = 0;
+
+      function tryNext() {
+        if (idx >= cands.length) {
+          img.style.display = 'none';
+          return;
+        }
+        var cur = cands[idx++];
+        img.onload = function () {
+          var w = img.naturalWidth || 0;
+          var h = img.naturalHeight || 0;
+          if (!w || !h) { tryNext(); return; }
+          /* Google varsayılan 16x16 genel dünya simgesini döndürdüyse doğrudan site / kök alan simgesini dene */
+          if ((cur.kind === 'g' || cur.kind === 'groot') && w <= 16 && h <= 16 && idx < cands.length) {
+            tryNext();
+            return;
+          }
+          showIcon(cur.url);
+        };
+        img.onerror = function () {
+          tryNext();
+        };
+        img.src = cur.url;
+      }
+
+      tryNext();
+    });
+  }
+
   function renderLinksTab() {
     var all20 = getAll20Slots();
     var slotMap = loadSlotShortcuts();
@@ -13397,20 +14981,29 @@
     var cards = all20.map(function (sc) {
       if (sc.isSlot && !sc.filled) {
         return '<button type="button" class="v79-slot-card empty" data-v79-edit-slot="' + esc(sc.id) + '" title="Bu boş slota site adresi eklemek için tıklayın">' +
-          '<span class="v79-slot-num">#' + sc.slotNo + '</span>' +
-          '<span class="v79-slot-title">＋ Boş Kısayol</span>' +
-          '<span class="v79-slot-url">Adres eklemek için tıkla</span>' +
+          '<span class="v89-fav-box cat-empty"><span class="v89-fav-fb">＋</span></span>' +
+          '<span class="v89-slot-meta">' +
+            '<span class="v79-slot-title">Boş Kısayol</span>' +
+            '<span class="v89-slot-sub"><span>#' + sc.slotNo + ' · Adres ekle</span></span>' +
+          '</span>' +
         '</button>';
       }
-      var cleanHost = String(sc.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
-      return '<div class="v79-slot-card filled">' +
+      var cleanHost = String(sc.url || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      var catCls = v89GetCatClass(sc);
+      var mono = v89GetMonogram(sc.name, sc.url);
+      return '<div class="v79-slot-card filled' + (sc.isSlot ? ' is-user-slot' : '') + '">' +
         '<a class="v79-slot-link" href="' + esc(sc.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(sc.name + ' — ' + sc.url) + '">' +
-          '<div class="v79-slot-top">' +
-            '<span class="v79-slot-num">#' + sc.slotNo + '</span>' +
-            '<span class="v79-slot-open">↗</span>' +
-          '</div>' +
-          '<span class="v79-slot-title">' + (sc.isSlot ? '⭐ ' : '🌐 ') + esc(sc.name) + '</span>' +
-          '<span class="v79-slot-url">' + esc(cleanHost) + '</span>' +
+          '<span class="v89-fav-box ' + catCls + '">' +
+            '<span class="v89-fav-fb">' + esc(mono) + '</span>' +
+            '<img class="v89-fav-img" alt="" decoding="async" referrerpolicy="no-referrer" data-fav-url="' + esc(sc.url) + '">' +
+          '</span>' +
+          '<span class="v89-slot-meta">' +
+            '<span class="v79-slot-title">' + esc(sc.name) + '</span>' +
+            '<span class="v89-slot-sub">' +
+              '<span class="v79-slot-url">#' + sc.slotNo + ' · ' + esc(cleanHost) + '</span>' +
+              '<span class="v79-slot-open">↗</span>' +
+            '</span>' +
+          '</span>' +
         '</a>' +
         (sc.isSlot
           ? '<div class="v79-slot-tools">' +
@@ -14114,7 +15707,7 @@
       '<div class="v74-head">' +
         '<div class="flex-row v77-head-title-wrap" style="gap:8px;min-width:0;">' +
           '<strong class="v77-head-title" style="font-size:1.02rem;">🧰 Çalışma &amp; Sınav Araçları</strong>' +
-          '<span class="badge badge-mono v77-hide-sm">v85 · Çevrim Dışı</span>' +
+          '<span class="badge badge-mono v77-hide-sm">v89 · Çevrim Dışı</span>' +
         '</div>' +
         '<button type="button" class="btn btn-xs" id="v74-close-btn" style="flex-shrink:0;">✕ Kapat</button>' +
       '</div>' +
@@ -14142,6 +15735,7 @@
     }
 
     bindToolsEvents(modal);
+    if (state.tab === 'links') hydrateShortcutFavicons(modal);
     if (typeof window.__MR_V76_BIND_TOOLS_TAB === 'function') {
       window.__MR_V76_BIND_TOOLS_TAB(modal, state.tab, renderToolsModal);
     }
@@ -16291,7 +17885,7 @@
       '</style></head><body>' +
       '<div class="noprint"><span><strong>🖨️ A4 Çalışma Fasikülü</strong> — Yazdır / PDF Olarak Kaydet</span>' +
       '<button onclick="window.print()" style="padding:6px 14px;font-weight:700;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Yazdır / PDF</button></div>' +
-      '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v85 · ' + esc(todayKey()) + '</small></div>' +
+      '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v89 · ' + esc(todayKey()) + '</small></div>' +
       bodyHtml +
       '</body></html>';
   }
@@ -16324,7 +17918,7 @@
       '</div>' +
       '<div class="v83-print-scroll">' +
         '<div class="v83-print-sheet" id="v83-print-sheet">' +
-          '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v85 · ' + esc(todayKey()) + '</small></div>' +
+          '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v89 · ' + esc(todayKey()) + '</small></div>' +
           bodyHtml +
         '</div>' +
       '</div>';
@@ -17292,5 +18886,182 @@
 </script>
 <!-- MR-V76-JS-END -->
 
+<!-- MR-V87-MOTION-JS-START -->
+<script id="mr-v88-motion-js">
+(function () {
+  'use strict';
+
+  var ROBOT_ORDER = ['arsivci', 'puf', 'sinavci', 'deneme', 'hafiza', 'sohbet'];
+  var lastRobotIdx = 0;
+  var pendingDir = 'up';
+
+  function triggerAnim(el, cls) {
+    if (!el) return;
+    el.classList.remove('v87-anim-right', 'v87-anim-left', 'v87-anim-up');
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function cleanAnim(e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (e.animationName === 'v87SlideFromRight' || e.animationName === 'v87SlideFromLeft' || e.animationName === 'v87GlideUp') {
+      t.classList.remove('v87-anim-right', 'v87-anim-left', 'v87-anim-up');
+    }
+  }
+
+  function getDirClass(clickedBtn, selector) {
+    var parent = clickedBtn && clickedBtn.parentElement;
+    if (!parent) return 'v87-anim-up';
+    var items = Array.prototype.slice.call(parent.querySelectorAll(selector));
+    var prev = parent.querySelector('.active');
+    var oldI = prev ? items.indexOf(prev) : -1;
+    var newI = items.indexOf(clickedBtn);
+    if (oldI !== -1 && newI !== -1 && oldI !== newI) {
+      return newI > oldI ? 'v87-anim-right' : 'v87-anim-left';
+    }
+    return 'v87-anim-up';
+  }
+
+  document.addEventListener('animationend', cleanAnim, true);
+
+  /* 1. KAPSAMA KİLİTLİ (SCOPED) YÖNLÜ GEÇİŞLER — MODAL AÇIKKEN ARKA PLAN ASLA KIPIRDAMAZ */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    /* A) Ana Robot Güvertesi */
+    var card = t.closest('.robot-card[data-robot]');
+    if (card) {
+      var r = card.getAttribute('data-robot');
+      var idx = ROBOT_ORDER.indexOf(r);
+      if (idx !== -1 && r !== 'deneme') {
+        pendingDir = idx > lastRobotIdx ? 'right' : (idx < lastRobotIdx ? 'left' : 'up');
+        lastRobotIdx = idx;
+        var ws = document.getElementById('workspace');
+        setTimeout(function () {
+          triggerAnim(ws, pendingDir === 'right' ? 'v87-anim-right' : (pendingDir === 'left' ? 'v87-anim-left' : 'v87-anim-up'));
+        }, 0);
+      }
+      return;
+    }
+
+    /* B) Araçlar Takımı Sekmeleri (yalnızca kendi gövdesi kayar) */
+    var v74Tab = t.closest('#v74-tools-backdrop .v74-tab, #v74-tools-backdrop .v74-subtab');
+    if (v74Tab) {
+      var cls74 = getDirClass(v74Tab, '.v74-tab, .v74-subtab');
+      setTimeout(function () {
+        var body = document.querySelector('#v74-tools-backdrop .v74-body');
+        triggerAnim(body, cls74);
+      }, 0);
+      return;
+    }
+
+    /* C) Yapay Zeka Penceresi Sekmeleri (yalnızca .mr-ai-body kayar, arka plan %100 sabit!) */
+    var aiTab = t.closest('#mr-v56-ai-backdrop .sub-tab');
+    if (aiTab) {
+      var clsAi = getDirClass(aiTab, '.sub-tab');
+      setTimeout(function () {
+        var aiBody = document.querySelector('#mr-v56-ai-modal .mr-ai-body');
+        triggerAnim(aiBody, clsAi);
+      }, 0);
+      return;
+    }
+
+    /* D) Akıllı Paket / Yedekleme & Yönetici Paneli & Kavram Ara Modal Sekmeleri (yalnızca modal içi kayar, arka plan %100 sabit!) */
+    var modTab = t.closest('#modal-backdrop .sub-tab, #modal-backdrop .concept-scope-btn');
+    if (modTab) {
+      var clsMod = getDirClass(modTab, '.sub-tab, .concept-scope-btn');
+      setTimeout(function () {
+        var box = document.getElementById('modal-box');
+        if (!box) return;
+        var pane = box.querySelector('#adm-tab-body, #pkg-tab-body, #concept-results-list') || box.lastElementChild;
+        if (pane && !pane.classList.contains('modal-header') && !pane.classList.contains('sub-tabs')) {
+          triggerAnim(pane, clsMod);
+        }
+      }, 0);
+      return;
+    }
+
+    /* E) Deneme Merkezi İçi Sekme / Aksiyon Geçişleri */
+    var dmTab = t.closest('#dm-overlay .sub-tab');
+    if (dmTab) {
+      var clsDm = getDirClass(dmTab, '.sub-tab');
+      setTimeout(function () {
+        var dmBody = document.querySelector('#dm-overlay .dm-body') || document.getElementById('v60-dm-karma-stage');
+        triggerAnim(dmBody, clsDm);
+      }, 0);
+      return;
+    }
+
+    /* F) YALNIZCA #workspace içindeki sekme & fihrist tıklamaları #workspace'i animasyonlar */
+    var wsTab = t.closest('#workspace .arsiv-mode-tab, #workspace .sub-tab, #workspace .leg-item');
+    if (wsTab) {
+      var clsWs = wsTab.classList.contains('leg-item') ? 'v87-anim-up' : getDirClass(wsTab, '.arsiv-mode-tab, .sub-tab');
+      setTimeout(function () {
+        var ws2 = document.getElementById('workspace');
+        if (!ws2) return;
+        var target = ws2.querySelector('.arsiv-split > :nth-child(2)') || ws2.querySelector('.quiz-stage') || ws2.querySelector('.memory-layout') || ws2;
+        triggerAnim(target, clsWs);
+      }, 0);
+      return;
+    }
+
+    /* G) Giriş Ekranı Bilet / Şifre Sekme Geçişi */
+    var authTab = t.closest('#auth-gate .v65-auth-tab');
+    if (authTab) {
+      var clsAuth = getDirClass(authTab, '.v65-auth-tab');
+      setTimeout(function () {
+        var activePane = document.querySelector('#v65-ticket-panel.active') || document.getElementById('auth-form');
+        if (activePane && activePane.style.display !== 'none') triggerAnim(activePane, clsAuth);
+      }, 0);
+    }
+  }, true);
+
+  /* 2. Masaüstü Fare Takip Eden 3D Eğim + Cam Parıltı Işığı (Robot Kartları + Deneme Kartları + Yönetici Kod Kartları) */
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    var TILT_SEL = '.robot-deck .robot-card, #dm-overlay .dm-exam-card, #modal-box .adm-code-card';
+    var activeTiltCard = null;
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(TILT_SEL) : null;
+      if (activeTiltCard && activeTiltCard !== card) {
+        activeTiltCard.style.transform = '';
+        activeTiltCard = null;
+      }
+      if (!card) return;
+      if (card.classList.contains('robot-card') && document.documentElement.classList.contains('v82-scrolled')) return;
+      activeTiltCard = card;
+      var rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = (e.clientX - rect.left) / rect.width;
+      var py = (e.clientY - rect.top) / rect.height;
+      var strengthX = card.classList.contains('robot-card') ? 10 : 6;
+      var strengthY = card.classList.contains('robot-card') ? 11 : 7;
+      var rx = (0.5 - py) * strengthX;
+      var ry = (px - 0.5) * strengthY;
+      card.style.setProperty('--v87-mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--v87-my', (py * 100).toFixed(1) + '%');
+      card.style.transform = 'perspective(850px) translateY(-4.5px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', function () {
+      if (activeTiltCard) {
+        activeTiltCard.style.transform = '';
+        activeTiltCard = null;
+      }
+    }, true);
+
+    document.addEventListener('mouseout', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(TILT_SEL) : null;
+      if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+        card.style.transform = '';
+        if (activeTiltCard === card) activeTiltCard = null;
+      }
+    }, true);
+  }
+})();
+</script>
+<!-- MR-V87-MOTION-JS-END -->
 </body>
 </html>
