@@ -2326,85 +2326,273 @@
 
 <!-- MR-V70-CSS-START -->
 <style id="mr-v70-offline-css">
-  /* ---- A. 4 BÜYÜK TAKIM AÇIK TEMALARI (FB · GS · BJK · TS) ---- */
+  /* ---- A. 4 BÜYÜK TAKIM GERÇEK KULÜP RENKLİ TEMALARI (FB · GS · BJK · TS) ---- */
+
+  /* 💛💙 FENERBAHÇE — GERÇEK SARI & LACİVERT */
   html[data-mr-theme="fb"] {
-    --bg-base: #f2f5fb; --bg-panel: #ffffff; --bg-panel-alt: #f6f8fd; --bg-elevated: #e5ecf8;
-    --border: #c5d3ec; --border-light: #8fa8d6;
-    --text-main: #0c1d42; --text-muted: #2f4570; --text-dim: #516896;
-    --cyan: #0b3d91; --cyan-soft: rgba(11,61,145,0.12); --cyan-glow: rgba(11,61,145,0.24);
-    --amber: #a16207; --amber-soft: rgba(250,204,21,0.24); --amber-glow: rgba(234,179,8,0.28);
-    --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
-    --violet: #1d4ed8; --violet-soft: rgba(29,78,216,0.12); --violet-glow: rgba(29,78,216,0.22);
-    --danger: #b91c1c; --danger-soft: rgba(185,28,28,0.12);
+    --bg-base: #eef3fb; --bg-panel: #ffffff; --bg-panel-alt: #f5f8ff; --bg-elevated: #dce6f7;
+    --border: #b8cae8; --border-light: #7c9bd1;
+    --text-main: #06183b; --text-muted: #1e3a6e; --text-dim: #476294;
+    --cyan: #002b7f; --cyan-soft: rgba(0,43,127,0.13); --cyan-glow: rgba(0,43,127,0.28);
+    --amber: #b38600; --amber-soft: rgba(255,223,0,0.34); --amber-glow: rgba(255,215,0,0.38);
+    --emerald: #047857; --emerald-soft: rgba(4,120,87,0.13); --emerald-glow: rgba(4,120,87,0.22);
+    --violet: #003594; --violet-soft: rgba(0,53,148,0.13); --violet-glow: rgba(0,53,148,0.24);
+    --danger: #b91c1c; --danger-soft: rgba(185,28,28,0.13);
   }
   html[data-mr-theme="fb"] body {
     background-image:
-      radial-gradient(circle at 12% 0%, rgba(250,204,21,0.18), transparent 42%),
-      radial-gradient(circle at 88% 10%, rgba(11,61,145,0.10), transparent 44%) !important;
+      radial-gradient(circle at 8% 0%, rgba(255,223,0,0.26), transparent 44%),
+      radial-gradient(circle at 92% 10%, rgba(0,43,127,0.15), transparent 46%) !important;
   }
-  html[data-mr-theme="fb"] .cockpit-header {
-    border-top: 3px solid #facc15 !important;
-    box-shadow: 0 4px 16px rgba(11,61,145,0.10) !important;
+  html[data-mr-theme="fb"] .cockpit-header,
+  html[data-mr-theme="fb"] .dm-topbar {
+    background: linear-gradient(115deg, #001c55 0%, #002f87 62%, #001f5c 100%) !important;
+    border: 1px solid #003699 !important;
+    border-bottom: 3.5px solid #ffdf00 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(0, 32, 91, 0.28) !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-header .brand-title,
+  html[data-mr-theme="fb"] .dm-topbar strong { color: #ffdf00 !important; }
+  html[data-mr-theme="fb"] .cockpit-header .brand-sub { color: #dbeafe !important; }
+  html[data-mr-theme="fb"] .cockpit-header .brand-emblem {
+    background: rgba(255, 223, 0, 0.16) !important;
+    border-color: #ffdf00 !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-header .btn,
+  html[data-mr-theme="fb"] .dm-topbar .btn,
+  html[data-mr-theme="fb"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="fb"] .dm-topbar .v5-theme-select {
+    background: rgba(255, 255, 255, 0.13) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 223, 0, 0.55) !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-header .btn:hover,
+  html[data-mr-theme="fb"] .dm-topbar .btn:hover {
+    background: #ffdf00 !important;
+    color: #001c55 !important;
+    border-color: #ffdf00 !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-header .v5-theme-select option,
+  html[data-mr-theme="fb"] .dm-topbar .v5-theme-select option {
+    background: #ffffff !important;
+    color: #06183b !important;
+  }
+  html[data-mr-theme="fb"] .robot-card.active {
+    border-color: #002b7f !important;
+    box-shadow: 0 0 0 2px #ffdf00, 0 8px 20px rgba(0, 43, 127, 0.18) !important;
+  }
+  html[data-mr-theme="fb"] .robot-card::before {
+    background: linear-gradient(90deg, #002b7f, #ffdf00) !important;
+  }
+  html[data-mr-theme="fb"] .arsiv-mode-tab.active,
+  html[data-mr-theme="fb"] .v74-tab.active {
+    background: #002b7f !important;
+    color: #ffdf00 !important;
+    border-color: #002b7f !important;
   }
 
+  /* 💛❤️ GALATASARAY — GERÇEK SARI & KIRMIZI */
   html[data-mr-theme="gs"] {
-    --bg-base: #fdf6ee; --bg-panel: #fffdf9; --bg-panel-alt: #fbf1e4; --bg-elevated: #f4e1c8;
-    --border: #e4c5a3; --border-light: #cc9966;
-    --text-main: #2b110c; --text-muted: #633122; --text-dim: #854e3c;
-    --cyan: #b91c1c; --cyan-soft: rgba(185,28,28,0.12); --cyan-glow: rgba(185,28,28,0.24);
-    --amber: #b45309; --amber-soft: rgba(245,158,11,0.20); --amber-glow: rgba(245,158,11,0.26);
+    --bg-base: #fdf4e7; --bg-panel: #fffdf9; --bg-panel-alt: #fcf0dc; --bg-elevated: #f6dfbb;
+    --border: #e5be8a; --border-light: #c98f46;
+    --text-main: #2a0a0d; --text-muted: #611d1d; --text-dim: #853d2e;
+    --cyan: #a90432; --cyan-soft: rgba(169,4,50,0.12); --cyan-glow: rgba(169,4,50,0.26);
+    --amber: #b46d00; --amber-soft: rgba(253,185,18,0.32); --amber-glow: rgba(253,185,18,0.36);
     --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
-    --violet: #991b1b; --violet-soft: rgba(153,27,27,0.12); --violet-glow: rgba(153,27,27,0.22);
-    --danger: #be123c; --danger-soft: rgba(190,18,60,0.13);
+    --violet: #8c0629; --violet-soft: rgba(140,6,41,0.12); --violet-glow: rgba(140,6,41,0.24);
+    --danger: #b91c1c; --danger-soft: rgba(185,28,28,0.13);
   }
   html[data-mr-theme="gs"] body {
     background-image:
-      radial-gradient(circle at 12% 0%, rgba(245,158,11,0.15), transparent 42%),
-      radial-gradient(circle at 88% 10%, rgba(185,28,28,0.09), transparent 44%) !important;
+      radial-gradient(circle at 8% 0%, rgba(253,185,18,0.26), transparent 44%),
+      radial-gradient(circle at 92% 10%, rgba(169,4,50,0.15), transparent 46%) !important;
   }
-  html[data-mr-theme="gs"] .cockpit-header {
-    border-top: 3px solid #dc2626 !important;
-    box-shadow: 0 4px 16px rgba(185,28,28,0.09) !important;
+  html[data-mr-theme="gs"] .cockpit-header,
+  html[data-mr-theme="gs"] .dm-topbar {
+    background: linear-gradient(115deg, #870224 0%, #b30833 58%, #960529 100%) !important;
+    border: 1px solid #c2143e !important;
+    border-bottom: 3.5px solid #fdb912 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(169, 4, 50, 0.26) !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-header .brand-title,
+  html[data-mr-theme="gs"] .dm-topbar strong { color: #fdb912 !important; }
+  html[data-mr-theme="gs"] .cockpit-header .brand-sub { color: #fde68a !important; }
+  html[data-mr-theme="gs"] .cockpit-header .brand-emblem {
+    background: rgba(253, 185, 18, 0.18) !important;
+    border-color: #fdb912 !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-header .btn,
+  html[data-mr-theme="gs"] .dm-topbar .btn,
+  html[data-mr-theme="gs"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="gs"] .dm-topbar .v5-theme-select {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border-color: rgba(253, 185, 18, 0.62) !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-header .btn:hover,
+  html[data-mr-theme="gs"] .dm-topbar .btn:hover {
+    background: #fdb912 !important;
+    color: #4a0214 !important;
+    border-color: #fdb912 !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-header .v5-theme-select option,
+  html[data-mr-theme="gs"] .dm-topbar .v5-theme-select option {
+    background: #fffdf9 !important;
+    color: #2a0a0d !important;
+  }
+  html[data-mr-theme="gs"] .robot-card.active {
+    border-color: #a90432 !important;
+    box-shadow: 0 0 0 2px #fdb912, 0 8px 20px rgba(169, 4, 50, 0.18) !important;
+  }
+  html[data-mr-theme="gs"] .robot-card::before {
+    background: linear-gradient(90deg, #a90432, #fdb912) !important;
+  }
+  html[data-mr-theme="gs"] .arsiv-mode-tab.active,
+  html[data-mr-theme="gs"] .v74-tab.active {
+    background: #a90432 !important;
+    color: #fdb912 !important;
+    border-color: #a90432 !important;
   }
 
+  /* 🖤🤍 BEŞİKTAŞ — KESKİN SİYAH & SAF BEYAZ (KARTAL VURGUSU) */
   html[data-mr-theme="bjk"] {
-    --bg-base: #f2f3f5; --bg-panel: #ffffff; --bg-panel-alt: #f6f7f9; --bg-elevated: #e5e7eb;
-    --border: #cfd4dc; --border-light: #9ca3af;
-    --text-main: #09090b; --text-muted: #374151; --text-dim: #525b68;
-    --cyan: #111827; --cyan-soft: rgba(17,24,39,0.10); --cyan-glow: rgba(17,24,39,0.20);
-    --amber: #b91c1c; --amber-soft: rgba(185,28,28,0.11); --amber-glow: rgba(185,28,28,0.20);
+    --bg-base: #eceef1; --bg-panel: #ffffff; --bg-panel-alt: #f5f6f8; --bg-elevated: #e2e5ea;
+    --border: #c5cbd4; --border-light: #717a88;
+    --text-main: #09090b; --text-muted: #27272a; --text-dim: #52525b;
+    --cyan: #0b0c10; --cyan-soft: rgba(11,12,16,0.11); --cyan-glow: rgba(11,12,16,0.22);
+    --amber: #b91c1c; --amber-soft: rgba(220,38,38,0.13); --amber-glow: rgba(220,38,38,0.22);
     --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
-    --violet: #374151; --violet-soft: rgba(55,65,81,0.12); --violet-glow: rgba(55,65,81,0.22);
-    --danger: #b91c1c; --danger-soft: rgba(185,28,28,0.12);
+    --violet: #18181b; --violet-soft: rgba(24,24,27,0.11); --violet-glow: rgba(24,24,27,0.22);
+    --danger: #dc2626; --danger-soft: rgba(220,38,38,0.13);
   }
   html[data-mr-theme="bjk"] body {
     background-image:
-      radial-gradient(circle at 12% 0%, rgba(17,24,39,0.06), transparent 42%),
-      radial-gradient(circle at 88% 10%, rgba(185,28,28,0.05), transparent 42%) !important;
+      linear-gradient(135deg, rgba(9,9,11,0.05) 0%, transparent 45%, rgba(9,9,11,0.04) 100%) !important;
   }
-  html[data-mr-theme="bjk"] .cockpit-header {
-    border-top: 3px solid #111827 !important;
-    box-shadow: 0 4px 16px rgba(17,24,39,0.09) !important;
+  html[data-mr-theme="bjk"] .cockpit-header,
+  html[data-mr-theme="bjk"] .dm-topbar {
+    background: linear-gradient(115deg, #09090b 0%, #18181b 60%, #09090b 100%) !important;
+    border: 1px solid #27272a !important;
+    border-bottom: 3.5px solid #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(9, 9, 11, 0.28) !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-header .brand-title,
+  html[data-mr-theme="bjk"] .dm-topbar strong { color: #ffffff !important; }
+  html[data-mr-theme="bjk"] .cockpit-header .brand-sub { color: #d4d4d8 !important; }
+  html[data-mr-theme="bjk"] .cockpit-header .brand-emblem {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #ffffff !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-header .btn,
+  html[data-mr-theme="bjk"] .dm-topbar .btn,
+  html[data-mr-theme="bjk"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="bjk"] .dm-topbar .v5-theme-select {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-header .btn:hover,
+  html[data-mr-theme="bjk"] .dm-topbar .btn:hover {
+    background: #ffffff !important;
+    color: #09090b !important;
+    border-color: #ffffff !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-header .v5-theme-select option,
+  html[data-mr-theme="bjk"] .dm-topbar .v5-theme-select option {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+  html[data-mr-theme="bjk"] .robot-card.active {
+    border-color: #09090b !important;
+    box-shadow: 0 0 0 2px #09090b, 0 8px 18px rgba(9, 9, 11, 0.16) !important;
+  }
+  html[data-mr-theme="bjk"] .robot-card::before {
+    background: linear-gradient(90deg, #09090b 55%, #dc2626 100%) !important;
+  }
+  html[data-mr-theme="bjk"] .arsiv-mode-tab.active,
+  html[data-mr-theme="bjk"] .v74-tab.active {
+    background: #09090b !important;
+    color: #ffffff !important;
+    border-color: #09090b !important;
   }
 
+  /* ❤️💙 TRABZONSPOR — GERÇEK BORDO & AÇIK MAVİ */
   html[data-mr-theme="ts"] {
-    --bg-base: #f4eff4; --bg-panel: #fffdfe; --bg-panel-alt: #f7f0f5; --bg-elevated: #e7dae5;
-    --border: #d2bccb; --border-light: #ab8ca1;
-    --text-main: #2a0d1b; --text-muted: #5c2c42; --text-dim: #7d4a62;
-    --cyan: #8b1538; --cyan-soft: rgba(139,21,56,0.13); --cyan-glow: rgba(139,21,56,0.24);
-    --amber: #0284c7; --amber-soft: rgba(2,132,199,0.15); --amber-glow: rgba(2,132,199,0.24);
+    --bg-base: #eef5fb; --bg-panel: #ffffff; --bg-panel-alt: #f4f8fc; --bg-elevated: #dcebf7;
+    --border: #bdd4e8; --border-light: #7fb2db;
+    --text-main: #260714; --text-muted: #541c31; --text-dim: #733950;
+    --cyan: #7a1130; --cyan-soft: rgba(122,17,48,0.12); --cyan-glow: rgba(122,17,48,0.25);
+    --amber: #0284c7; --amber-soft: rgba(56,189,248,0.24); --amber-glow: rgba(14,165,233,0.32);
     --emerald: #047857; --emerald-soft: rgba(4,120,87,0.12); --emerald-glow: rgba(4,120,87,0.22);
-    --violet: #0369a1; --violet-soft: rgba(3,105,161,0.13); --violet-glow: rgba(3,105,161,0.23);
+    --violet: #0369a1; --violet-soft: rgba(3,105,161,0.15); --violet-glow: rgba(3,105,161,0.25);
     --danger: #be123c; --danger-soft: rgba(190,18,60,0.13);
   }
   html[data-mr-theme="ts"] body {
     background-image:
-      radial-gradient(circle at 12% 0%, rgba(139,21,56,0.11), transparent 42%),
-      radial-gradient(circle at 88% 10%, rgba(14,165,233,0.13), transparent 44%) !important;
+      radial-gradient(circle at 8% 0%, rgba(122,17,48,0.17), transparent 44%),
+      radial-gradient(circle at 92% 10%, rgba(14,165,233,0.24), transparent 46%) !important;
   }
-  html[data-mr-theme="ts"] .cockpit-header {
-    border-top: 3px solid #8b1538 !important;
-    box-shadow: 0 4px 16px rgba(139,21,56,0.10) !important;
+  html[data-mr-theme="ts"] .cockpit-header,
+  html[data-mr-theme="ts"] .dm-topbar {
+    background: linear-gradient(115deg, #620d26 0%, #831436 56%, #0369a1 100%) !important;
+    border: 1px solid #8c193c !important;
+    border-bottom: 3.5px solid #38bdf8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(122, 17, 48, 0.25) !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-header .brand-title,
+  html[data-mr-theme="ts"] .dm-topbar strong { color: #7dd3fc !important; }
+  html[data-mr-theme="ts"] .cockpit-header .brand-sub { color: #e0f2fe !important; }
+  html[data-mr-theme="ts"] .cockpit-header .brand-emblem {
+    background: rgba(56, 189, 248, 0.2) !important;
+    border-color: #38bdf8 !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-header .btn,
+  html[data-mr-theme="ts"] .dm-topbar .btn,
+  html[data-mr-theme="ts"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="ts"] .dm-topbar .v5-theme-select {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border-color: rgba(125, 211, 252, 0.65) !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-header .btn:hover,
+  html[data-mr-theme="ts"] .dm-topbar .btn:hover {
+    background: #38bdf8 !important;
+    color: #2b0613 !important;
+    border-color: #38bdf8 !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-header .v5-theme-select option,
+  html[data-mr-theme="ts"] .dm-topbar .v5-theme-select option {
+    background: #ffffff !important;
+    color: #260714 !important;
+  }
+  html[data-mr-theme="ts"] .robot-card.active {
+    border-color: #7a1130 !important;
+    box-shadow: 0 0 0 2px #38bdf8, 0 8px 20px rgba(122, 17, 48, 0.18) !important;
+  }
+  html[data-mr-theme="ts"] .robot-card::before {
+    background: linear-gradient(90deg, #7a1130, #38bdf8) !important;
+  }
+  html[data-mr-theme="ts"] .arsiv-mode-tab.active,
+  html[data-mr-theme="ts"] .v74-tab.active {
+    background: #7a1130 !important;
+    color: #bae6fd !important;
+    border-color: #7a1130 !important;
+  }
+
+  /* 4 Takım Temasında Üst Çubuktaki select okunu beyaz yap */
+  html[data-mr-theme="fb"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="gs"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="bjk"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="ts"] .cockpit-header .v5-theme-select,
+  html[data-mr-theme="fb"] .dm-topbar .v5-theme-select,
+  html[data-mr-theme="gs"] .dm-topbar .v5-theme-select,
+  html[data-mr-theme="bjk"] .dm-topbar .v5-theme-select,
+  html[data-mr-theme="ts"] .dm-topbar .v5-theme-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
   }
 
   /* ---- B. AÇIK TEMALARDA SAĞ TIK MENÜSÜ TAM UYUMU ---- */
@@ -6073,6 +6261,392 @@
     }
   }
 
+
+  /* ==================== v84: SAĞ KAYDIRMA OKU ORDER DÜZELTMESİ (ÇIKIŞ BUTONU ÇAKIŞMA SIFIR) ==================== */
+  .v82-scroll-arrow.right { order: 1005 !important; }
+  .v82-scroll-arrow.left { order: -10 !important; }
+
+  /* ==================== v84: PC'DE KOMPAKT ARAÇLAR MODALI & KOMPAKT ORTALI İSTATİSTİK BARI ==================== */
+  @media (min-width: 761px) {
+    /* 1) Araçlar Penceresi PC'de içeriğe göre otomatik uzar (kısa sekmede kompakt, uzun sekmede kaydırmadan tam sığar; yine taşarsa kaydırır) */
+    #v74-tools-backdrop {
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 12px 18px !important;
+    }
+    .v74-modal {
+      width: 100% !important;
+      max-width: 780px !important;
+      height: auto !important;
+      max-height: calc(100vh - 24px) !important;
+      border-radius: 15px !important;
+    }
+    .v74-head {
+      padding: 9px 15px !important;
+    }
+    .v74-tabs {
+      padding: 7px 14px !important;
+      gap: 6px !important;
+    }
+    .v74-tabs .v74-tab {
+      flex: 1 1 auto !important;
+      padding: 6px 9px !important;
+      font-size: 0.77rem !important;
+      min-height: 30px !important;
+    }
+    .v74-body {
+      flex: 0 1 auto !important;
+      overflow-y: auto !important;
+      padding: 11px 15px 14px !important;
+    }
+    .v74-modal .v74-box {
+      padding: 9px 12px !important;
+      margin-bottom: 8px !important;
+    }
+    .v74-modal .input,
+    .v74-modal .select {
+      padding: 5px 9px !important;
+      font-size: 0.82rem !important;
+    }
+    .v74-modal .form-group {
+      margin-bottom: 7px !important;
+    }
+    .v74-modal .form-group label {
+      font-size: 0.74rem !important;
+    }
+    .v74-calc-wrap {
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr) !important;
+      gap: 12px !important;
+    }
+    .v74-calc-screen {
+      padding: 9px 12px !important;
+      margin-bottom: 8px !important;
+    }
+    .v74-kbtn {
+      min-height: 39px !important;
+      font-size: 0.9rem !important;
+    }
+    .v79-link-grid {
+      gap: 6px !important;
+    }
+    .v79-slot-card {
+      min-height: 46px !important;
+      padding: 5px 8px !important;
+    }
+    .v79-slot-title {
+      font-size: 0.74rem !important;
+    }
+    .v79-slot-url {
+      font-size: 0.62rem !important;
+    }
+    .v74-res-card {
+      padding: 7px 10px !important;
+    }
+    .v74-res-val {
+      font-size: 1rem !important;
+    }
+
+    /* 1B) PC GİRİŞ EKRANI: DAHA GENİŞ & KAYDIRMASIZ TEK BAKIŞTA TAM SIĞAN KART */
+    #auth-gate {
+      padding: 12px 18px !important;
+    }
+    #auth-gate .auth-card {
+      max-width: 760px !important;
+      padding: 18px 24px 16px !important;
+    }
+    #auth-gate .auth-head {
+      margin-bottom: 10px !important;
+    }
+    #auth-gate .auth-kicker {
+      margin-bottom: 6px !important;
+      font-size: 0.69rem !important;
+    }
+    #auth-gate .auth-title {
+      font-size: 1.32rem !important;
+    }
+    #auth-gate .auth-disclaimer {
+      padding: 9px 12px !important;
+      font-size: 0.75rem !important;
+      line-height: 1.46 !important;
+      margin-bottom: 9px !important;
+    }
+    #auth-gate .auth-accept-row {
+      padding: 7px 12px !important;
+      margin-bottom: 9px !important;
+    }
+    #auth-gate .auth-device-bar {
+      padding: 7px 12px !important;
+      margin-bottom: 10px !important;
+    }
+    #auth-gate .v65-auth-tabs {
+      margin-bottom: 10px !important;
+      padding: 4px !important;
+    }
+    #auth-gate .v65-auth-tab {
+      padding: 7px 10px !important;
+    }
+    #auth-gate #auth-form {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      column-gap: 12px !important;
+      row-gap: 0 !important;
+    }
+    #auth-gate #auth-form .auth-field {
+      margin-bottom: 9px !important;
+    }
+    #auth-gate #auth-form > :not(.auth-field) {
+      grid-column: 1 / -1 !important;
+    }
+    #auth-gate .mr-keep-row {
+      padding: 6px 11px !important;
+      margin-bottom: 8px !important;
+    }
+    #auth-gate .v60-auth-ai {
+      margin-bottom: 9px !important;
+    }
+    #auth-gate .v60-auth-ai summary {
+      padding: 7px 11px !important;
+    }
+    #auth-gate .auth-submit-btn {
+      min-height: 40px !important;
+    }
+    #auth-gate .auth-foot-note {
+      margin-top: 8px !important;
+    }
+
+    /* 2) Alt İstatistik & Geri Sayım Çubuğu PC'de kenarlarda boşluk bırakmayan kompakt ortalı panel */
+    #v78-goal-bar {
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      width: min(820px, calc(100vw - 32px)) !important;
+      border-radius: 14px 14px 0 0 !important;
+      border: 1.5px solid var(--border-light) !important;
+      border-bottom: none !important;
+      box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.28) !important;
+    }
+    .v78-goal-head {
+      padding: 6px 12px !important;
+    }
+    .v78-goal-drawer {
+      max-height: min(62vh, 520px) !important;
+      padding: 10px 14px 14px !important;
+    }
+    .v78-goal-drawer .v74-box {
+      padding: 10px 12px !important;
+      margin-bottom: 9px !important;
+    }
+    .v78-goal-drawer .v79-cd-grid {
+      gap: 5px !important;
+      margin: 7px 0 9px !important;
+    }
+    .v78-goal-drawer .v79-cd-box {
+      padding: 6px 4px !important;
+    }
+    .v78-goal-drawer .v79-cd-num {
+      font-size: 1.08rem !important;
+    }
+    .v78-goal-drawer .v79-stat-grid {
+      gap: 6px !important;
+    }
+    .v78-goal-drawer .v79-stat-mini {
+      padding: 7px 9px !important;
+    }
+    .v78-goal-drawer .v79-stat-mini .val {
+      font-size: 0.96rem !important;
+    }
+    .v78-goal-drawer .v79-trend-banner {
+      padding: 8px 11px !important;
+      margin-bottom: 8px !important;
+      font-size: 0.79rem !important;
+    }
+    .v78-goal-drawer .input {
+      padding: 6px 9px !important;
+      font-size: 0.82rem !important;
+    }
+  }
+
+  /* ==================== v84: SORU EKRANLARINDA SABİT İLERİ / GERİ ÇUBUĞU ==================== */
+  .quiz-question-card > .v84-q-nav-sticky {
+    position: sticky !important;
+    bottom: 46px !important;
+    z-index: 45 !important;
+    background: var(--bg-panel) !important;
+    padding: 8px 10px !important;
+    margin: 14px -10px -8px !important;
+    border-top: 1.5px solid var(--border-light) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.22) !important;
+  }
+  #dm-overlay .quiz-question-card > .v84-q-nav-sticky {
+    bottom: 0 !important;
+  }
+  html[data-mr-light="1"] .quiz-question-card > .v84-q-nav-sticky {
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12) !important;
+  }
+
+
+  /* ==================== v85: 4 TARAFTAR TEMASI ÜST BAR KONTRAST KESİN DÜZELTMESİ (mr-v5-styles SONRASI) ==================== */
+  /* Fenerbahçe: Gerçek Lacivert Üst Bar + Parlak Sarı Alt Şerit & Yüksek Kontrastlı Butonlar */
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header,
+  html[data-mr-theme="fb"] #dm-overlay .dm-topbar {
+    background: linear-gradient(115deg, #001a4d 0%, #002f87 60%, #001e59 100%) !important;
+    border: 1px solid #0038a8 !important;
+    border-bottom: 3.5px solid #ffdf00 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(0, 32, 91, 0.28) !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .header-status-group,
+  html[data-mr-theme="fb"] #dm-overlay .v83-dm-actions {
+    --v82-fade-bg: #00266e;
+  }
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .brand-title,
+  html[data-mr-theme="fb"] #dm-overlay .dm-topbar strong { color: #ffdf00 !important; }
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .brand-sub { color: #dbeafe !important; }
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .btn,
+  html[data-mr-theme="fb"] #dm-overlay .dm-topbar .btn,
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="fb"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .status-pill {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 223, 0, 0.65) !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .btn:hover,
+  html[data-mr-theme="fb"] #dm-overlay .dm-topbar .btn:hover {
+    background: #ffdf00 !important;
+    color: #001a4d !important;
+    border-color: #ffdf00 !important;
+  }
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .v82-arrow-pill {
+    background: #001a4d !important;
+    border-color: #ffdf00 !important;
+    color: #ffdf00 !important;
+  }
+
+  /* Galatasaray: Gerçek Kırmızı Üst Bar + Altın Sarısı Alt Şerit & Yüksek Kontrastlı Butonlar */
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header,
+  html[data-mr-theme="gs"] #dm-overlay .dm-topbar {
+    background: linear-gradient(115deg, #7d0221 0%, #b30833 58%, #8f0427 100%) !important;
+    border: 1px solid #c91844 !important;
+    border-bottom: 3.5px solid #fdb912 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(169, 4, 50, 0.28) !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .header-status-group,
+  html[data-mr-theme="gs"] #dm-overlay .v83-dm-actions {
+    --v82-fade-bg: #9a052a;
+  }
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .brand-title,
+  html[data-mr-theme="gs"] #dm-overlay .dm-topbar strong { color: #fdb912 !important; }
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .brand-sub { color: #fef08a !important; }
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .btn,
+  html[data-mr-theme="gs"] #dm-overlay .dm-topbar .btn,
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="gs"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .status-pill {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(253, 185, 18, 0.7) !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .btn:hover,
+  html[data-mr-theme="gs"] #dm-overlay .dm-topbar .btn:hover {
+    background: #fdb912 !important;
+    color: #4a0214 !important;
+    border-color: #fdb912 !important;
+  }
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .v82-arrow-pill {
+    background: #7d0221 !important;
+    border-color: #fdb912 !important;
+    color: #fdb912 !important;
+  }
+
+  /* Beşiktaş: Keskin Siyah Üst Bar + Kırmızı Kartal Şeridi & Beyaz Kontrastlı Butonlar */
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header,
+  html[data-mr-theme="bjk"] #dm-overlay .dm-topbar {
+    background: linear-gradient(115deg, #09090b 0%, #1c1c20 58%, #09090b 100%) !important;
+    border: 1px solid #3f3f46 !important;
+    border-bottom: 3.5px solid #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(9, 9, 11, 0.32) !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .header-status-group,
+  html[data-mr-theme="bjk"] #dm-overlay .v83-dm-actions {
+    --v82-fade-bg: #141417;
+  }
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .brand-title,
+  html[data-mr-theme="bjk"] #dm-overlay .dm-topbar strong { color: #ffffff !important; }
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .brand-sub { color: #d4d4d8 !important; }
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .btn,
+  html[data-mr-theme="bjk"] #dm-overlay .dm-topbar .btn,
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="bjk"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .status-pill {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .btn:hover,
+  html[data-mr-theme="bjk"] #dm-overlay .dm-topbar .btn:hover {
+    background: #ffffff !important;
+    color: #09090b !important;
+    border-color: #ffffff !important;
+  }
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .v82-arrow-pill {
+    background: #09090b !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  /* Trabzonspor: Bordo–Mavi Üst Bar + Gök Mavisi Alt Şerit & Yüksek Kontrastlı Butonlar */
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header,
+  html[data-mr-theme="ts"] #dm-overlay .dm-topbar {
+    background: linear-gradient(115deg, #5e0b24 0%, #831436 55%, #0369a1 100%) !important;
+    border: 1px solid #961b40 !important;
+    border-bottom: 3.5px solid #38bdf8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(122, 17, 48, 0.28) !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .header-status-group,
+  html[data-mr-theme="ts"] #dm-overlay .v83-dm-actions {
+    --v82-fade-bg: #6b1433;
+  }
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .brand-title,
+  html[data-mr-theme="ts"] #dm-overlay .dm-topbar strong { color: #7dd3fc !important; }
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .brand-sub { color: #e0f2fe !important; }
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .btn,
+  html[data-mr-theme="ts"] #dm-overlay .dm-topbar .btn,
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="ts"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .status-pill {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(125, 211, 252, 0.72) !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .btn:hover,
+  html[data-mr-theme="ts"] #dm-overlay .dm-topbar .btn:hover {
+    background: #38bdf8 !important;
+    color: #2b0613 !important;
+    border-color: #38bdf8 !important;
+  }
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .v82-arrow-pill {
+    background: #5e0b24 !important;
+    border-color: #7dd3fc !important;
+    color: #7dd3fc !important;
+  }
+
+  /* 4 Taraftar Temasında Üst Bar Tema Seçim Oku Beyaz + Açılır Seçenekler Okunaklı */
+  html[data-mr-theme="fb"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="gs"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="bjk"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="ts"] .cockpit-shell .cockpit-header .v5-theme-select,
+  html[data-mr-theme="fb"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="gs"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="bjk"] #dm-overlay .dm-topbar .v5-theme-select,
+  html[data-mr-theme="ts"] #dm-overlay .dm-topbar .v5-theme-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  }
+
 </style>
 <!-- MR-V82-CSS-END -->
 
@@ -6665,11 +7239,26 @@
         var logoutBtn = document.getElementById('btn-auth-logout');
         if (logoutBtn && !logoutBtn.dataset.v5Logout) {
           logoutBtn.dataset.v5Logout = '1';
-          logoutBtn.addEventListener('click', function () {
-            localStorage.removeItem(PERSIST_KEY);
-            document.documentElement.classList.remove('mr-is-admin');
-            document.body.classList.remove('mr-is-admin');
-          }, true);
+          logoutBtn.addEventListener('click', function (ev) {
+            try {
+              sessionStorage.removeItem(SESSION_KEY);
+              localStorage.removeItem(PERSIST_KEY);
+              localStorage.removeItem('mr_ticket_raw_v1');
+            } catch (e) {}
+            document.documentElement.classList.remove('mr-is-admin', 'mr-overlay-lock', 'mr-dm-lock', 'v82-scrolled');
+            document.body.classList.remove('mr-is-admin', 'mr-dm-open', 'mr-ai-open');
+            document.body.style.top = '';
+            ['modal-backdrop', 'dm-overlay', 'mr-v56-ai-backdrop', 'mr-v5-confirm-backdrop', 'v60-karma-backdrop', 'v74-tools-backdrop', 'v83-print-overlay'].forEach(function (id) {
+              var el = document.getElementById(id);
+              if (el) el.classList.remove('open');
+            });
+            if (window.__MR_AUTH && typeof window.__MR_AUTH.logout === 'function') {
+              try { window.__MR_AUTH.logout(); } catch (e) {}
+            }
+            var gate = document.getElementById('auth-gate');
+            if (gate) gate.classList.remove('hidden');
+            document.body.classList.add('auth-locked');
+          }, false);
         }
       }
 
@@ -6846,8 +7435,13 @@
             else hdr.appendChild(tSel);
           }
           var logoutBtn = document.getElementById('btn-auth-logout');
-          if (logoutBtn && logoutBtn.parentNode === hdr && hdr.lastElementChild !== logoutBtn) {
-            hdr.appendChild(logoutBtn);
+          var rArr = hdr.querySelector(':scope > .v82-scroll-arrow.right');
+          if (logoutBtn && logoutBtn.parentNode === hdr) {
+            if (rArr) {
+              if (logoutBtn.nextElementSibling !== rArr) hdr.insertBefore(logoutBtn, rArr);
+            } else if (hdr.lastElementChild !== logoutBtn) {
+              hdr.appendChild(logoutBtn);
+            }
           }
         }
         var dmTop = document.querySelector('#dm-overlay .dm-topbar');
@@ -7551,7 +8145,7 @@
                 '<div class="article-badges" style="margin-bottom:0;">' +
                   '<span class="badge badge-cat">' + escHtml(art.category || 'Mevzuat') + '</span>' +
                   '<span class="badge badge-violet">KART ' + (memState.index + 1) + ' / ' + memState.queue.length + '</span>' +
-                  '<span class="badge badge-mono">🔀 Karışık</span>' +
+
                 '</div>' +
                 '<div class="flex-row" style="gap:6px;">' +
                   '<button type="button" class="btn btn-xs" id="v5-mem-shuf">🔀 Karıştır</button>' +
@@ -8305,7 +8899,7 @@
               '<div class="form-group"><label>Sağlayıcı</label><select class="select" id="ai-psel">' + AI_PROVIDERS.map(function (p) {
                 return '<option value="' + p.id + '" ' + (p.id === prov.id ? 'selected' : '') + '>' + escHtml(p.name) + '</option>';
               }).join('') + '</select></div>' +
-              '<div class="form-grid"><div class="form-group"><label>API Anahtarı (' + escHtml(prov.keyHint) + ')</label><input type="password" class="input" id="ai-key" value="' + escHtml(curKey) + '" placeholder="' + escHtml(prov.keyHint) + '"></div>' +
+              '<div class="form-grid"><div class="form-group"><label>API Anahtarı (' + escHtml(prov.keyHint) + ')' + (curKey ? ' <span class="badge badge-updated" style="margin-left:4px;">✓ Kayıtlı (Gizli)</span>' : '') + '</label><input type="password" class="input" id="ai-key" value="" autocomplete="new-password" oncopy="return false;" oncut="return false;" oncontextmenu="return false;" ondragstart="return false;" placeholder="' + (curKey ? '•••••••••••• (Kayıtlı — değiştirmek için yeni anahtar yapıştırın)' : escHtml(prov.keyHint)) + '"></div>' +
                 '<div class="form-group"><label>Model Adı</label><input type="text" class="input" id="ai-mod" value="' + escHtml(curModel) + '"></div></div>' +
               (presetList.length > 0 || prov.id === 'gemini' ? (
                 '<div class="flex-row" style="gap:6px; align-items:center;">' +
@@ -8374,10 +8968,19 @@
                 if (mIn) mIn.value = pb.dataset.aiPreset;
               };
             });
+            var keyInputEl = document.getElementById('ai-key');
+            if (keyInputEl) {
+              keyInputEl.addEventListener('keydown', function (ev) {
+                if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'c' || ev.key === 'C' || ev.key === 'x' || ev.key === 'X')) {
+                  ev.preventDefault();
+                }
+              });
+            }
             var fetchBtn = document.getElementById('ai-fetch-mods');
             if (fetchBtn) {
               fetchBtn.onclick = async function () {
-                var k = (document.getElementById('ai-key').value || '').trim();
+                var cNow = loadAiCfg();
+                var k = (document.getElementById('ai-key').value || '').trim() || String((cNow.keys && cNow.keys.gemini) || '').trim();
                 if (!k) { toast('Önce Gemini API anahtarınızı yapıştırın.', 'warn'); return; }
                 fetchBtn.disabled = true; fetchBtn.textContent = '⏳ Getiriliyor...';
                 try {
@@ -8401,7 +9004,12 @@
             document.getElementById('ai-save').onclick = function () {
               var c = loadAiCfg(), p = document.getElementById('ai-psel').value;
               c.provider = p; c.keys = c.keys || {}; c.models = c.models || {};
-              c.keys[p] = (document.getElementById('ai-key').value || '').trim();
+              var typedKey = (document.getElementById('ai-key').value || '').trim();
+              if (typedKey) {
+                c.keys[p] = typedKey;
+              }
+              var kField = document.getElementById('ai-key');
+              if (kField) kField.value = '';
               c.models[p] = (document.getElementById('ai-mod').value || '').trim();
               var a = document.getElementById('ai-cfa'), pr = document.getElementById('ai-cfp'), cu = document.getElementById('ai-curl');
               if (a) c.cfAccountId = a.value.trim(); if (pr) c.cfProxyUrl = pr.value.trim(); if (cu) c.customBaseUrl = cu.value.trim();
@@ -8775,7 +9383,8 @@
     if (!btn) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     var keyEl = document.getElementById('ai-key');
-    var apiKey = (keyEl ? keyEl.value : '').trim();
+    var cLive = loadAiCfg();
+    var apiKey = (keyEl ? keyEl.value : '').trim() || String((cLive.keys && cLive.keys.gemini) || '').trim();
     if (!apiKey) { showToast('Önce Gemini API anahtarınızı yapıştırın.', 'warn'); return; }
     btn.disabled = true;
     btn.textContent = '⏳ Modeller sorgulanıyor...';
@@ -9542,10 +10151,10 @@
   function mountAuthApiBox() {
     var form = document.getElementById('auth-form'), sub = document.getElementById('auth-submit-btn');
     if (!form || !sub || document.getElementById('v60-auth-ai')) return;
-    var cfg = loadAiCfg(), prov = cfg.provider || 'gemini', kv = (cfg.keys && cfg.keys[prov]) || '';
+    var cfg = loadAiCfg(), prov = cfg.provider || 'gemini', hasSaved = !!((cfg.keys && cfg.keys[prov]) || '').trim();
     var det = document.createElement('details'); det.className = 'v60-auth-ai'; det.id = 'v60-auth-ai';
     det.innerHTML =
-      '<summary><span>🤖 Yapay Zeka API Anahtarı (İsteğe Bağlı)</span><span class="v60-auth-ai-pill ' + (kv ? 'saved' : '') + '" id="v60-a-pill">' + (kv ? '✓ Kayıtlı' : 'Opsiyonel') + '</span></summary>' +
+      '<summary><span>🤖 Yapay Zeka API Anahtarı (İsteğe Bağlı)</span><span class="v60-auth-ai-pill ' + (hasSaved ? 'saved' : '') + '" id="v60-a-pill">' + (hasSaved ? '✓ Kayıtlı (Gizli)' : 'Opsiyonel') + '</span></summary>' +
       '<div class="v60-auth-ai-body">' +
         '<select class="select" id="v60-a-prov" style="padding:7px 10px; font-size:0.82rem;">' +
           '<option value="gemini" ' + (prov === 'gemini' ? 'selected' : '') + '>Google Gemini (AIza...)</option>' +
@@ -9554,25 +10163,53 @@
           '<option value="openrouter" ' + (prov === 'openrouter' ? 'selected' : '') + '>OpenRouter (sk-or-...)</option>' +
         '</select>' +
         '<div style="display:flex; gap:6px; align-items:center;">' +
-          '<input type="password" class="input" id="v60-a-key" placeholder="API anahtarınız (boş bırakılabilir)" value="' + escHtml(kv) + '" style="flex:1; padding:8px 10px; font-size:0.84rem;">' +
-          '<button type="button" class="btn btn-xs" id="v60-a-eye">👁</button>' +
-          '<button type="button" class="btn btn-xs btn-emerald" id="v60-a-save">💾</button>' +
+          '<input type="password" class="input" id="v60-a-key" autocomplete="new-password" oncopy="return false;" oncut="return false;" oncontextmenu="return false;" ondragstart="return false;" placeholder="' + (hasSaved ? '•••••••••• (Kayıtlı — değiştirmek için yeni anahtar yapıştırın)' : 'API anahtarınız (boş bırakılabilir)') + '" value="" style="flex:1; padding:8px 10px; font-size:0.84rem;">' +
+          '<button type="button" class="btn btn-xs btn-emerald" id="v60-a-save" title="Kaydet">💾</button>' +
+          '<button type="button" class="btn btn-xs btn-danger" id="v60-a-del" title="Kayıtlı Anahtarı Sil">🗑️</button>' +
         '</div>' +
       '</div>';
     form.insertBefore(det, sub);
     var pSel = document.getElementById('v60-a-prov'), kIn = document.getElementById('v60-a-key'), pill = document.getElementById('v60-a-pill');
+    function syncLoginApiUi() {
+      var c = loadAiCfg(), pr = pSel.value || 'gemini';
+      var ok = !!((c.keys && c.keys[pr]) || '').trim();
+      kIn.value = '';
+      kIn.placeholder = ok ? '•••••••••• (Kayıtlı — değiştirmek için yeni anahtar yapıştırın)' : 'API anahtarınız (boş bırakılabilir)';
+      pill.textContent = ok ? '✓ Kayıtlı (Gizli)' : 'Opsiyonel';
+      pill.classList.toggle('saved', ok);
+    }
     function saveLoginKey(silent) {
       var c = loadAiCfg(), pr = pSel.value || 'gemini', val = (kIn.value || '').trim();
       c.provider = pr; c.keys = c.keys || {};
-      if (val) c.keys[pr] = val; else delete c.keys[pr];
-      saveAiCfg(c); pill.textContent = val ? '✓ Kayıtlı' : 'Opsiyonel'; pill.classList.toggle('saved', !!val);
-      if (!silent) showToast(val ? 'API anahtarı kaydedildi.' : 'API anahtarı temizlendi.', val ? 'success' : 'info');
+      if (val) {
+        c.keys[pr] = val;
+        saveAiCfg(c);
+        syncLoginApiUi();
+        if (!silent) showToast('API anahtarı güvenle gizlenerek kaydedildi.', 'success');
+      } else {
+        saveAiCfg(c);
+        syncLoginApiUi();
+        if (!silent) showToast(((c.keys && c.keys[pr]) ? 'Mevcut gizli anahtar korundu.' : 'Yeni bir anahtar girilmedi.'), 'info');
+      }
     }
-    pSel.onchange = function () { var c = loadAiCfg(), v2 = (c.keys && c.keys[pSel.value]) || ''; kIn.value = v2; pill.textContent = v2 ? '✓ Kayıtlı' : 'Opsiyonel'; pill.classList.toggle('saved', !!v2); };
-    kIn.onchange = function () { saveLoginKey(true); };
+    kIn.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'c' || ev.key === 'C' || ev.key === 'x' || ev.key === 'X')) {
+        ev.preventDefault();
+      }
+    });
+    pSel.onchange = function () {
+      var c = loadAiCfg(); c.provider = pSel.value || 'gemini'; saveAiCfg(c);
+      syncLoginApiUi();
+    };
+    kIn.onchange = function () { if ((kIn.value || '').trim()) saveLoginKey(true); };
     document.getElementById('v60-a-save').onclick = function () { saveLoginKey(false); };
-    document.getElementById('v60-a-eye').onclick = function () { kIn.type = kIn.type === 'password' ? 'text' : 'password'; };
-    form.addEventListener('submit', function () { saveLoginKey(true); }, true);
+    document.getElementById('v60-a-del').onclick = function () {
+      var c = loadAiCfg(), pr = pSel.value || 'gemini';
+      if (c.keys) delete c.keys[pr];
+      saveAiCfg(c); syncLoginApiUi();
+      showToast('Kayıtlı API anahtarı silindi.', 'warn');
+    };
+    form.addEventListener('submit', function () { if ((kIn.value || '').trim()) saveLoginKey(true); }, true);
   }
 
   /* ---------------- G) YÖNETİCİ PANELİ -> TEMİZ İSKELET İNDİR ---------------- */
@@ -12459,20 +13096,37 @@
   /* ==================== 3. FAYDALI KISAYOLLAR (HAZIR + KİŞİSEL) ==================== */
   var CUSTOM_SHORTCUTS_KEY = 'mr_v74_custom_shortcuts_v1';
   var DEFAULT_SHORTCUTS = [
-    { id: 'parsel', name: 'Parsel Sorgu (TKGM)', url: 'https://parselsorgu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parsel sorgu', 'parselsorgu', 'parsel', 'ada parsel', 'tkgm parsel'] },
-    { id: 'webtapu', name: 'Webtapu (TKGM)', url: 'https://webtapu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['webtapu', 'web tapu', 'tapu basvuru', 'tapu randevu'] },
+    { id: 'parsel', name: 'Parsel Sorgu', url: 'https://parselsorgu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parsel sorgu', 'parselsorgu', 'parsel', 'ada parsel', 'tkgm parsel'] },
+    { id: 'webtapu', name: 'Webtapu', url: 'https://webtapu.tkgm.gov.tr/', cat: 'TKGM', keywords: ['webtapu', 'web tapu', 'tapu basvuru', 'tapu randevu'] },
+    { id: 'ebys', name: 'EBYS', url: 'https://ebys.tkgm.gov.tr/', cat: 'TKGM', keywords: ['ebys', 'elektronik belge', 'belge yonetim', 'evrak'] },
+    { id: 'webposta', name: 'Kurum E-Posta', url: 'https://webposta.tkgm.gov.tr/', cat: 'TKGM', keywords: ['webposta', 'kurum eposta', 'kurum e posta', 'eposta', 'mail'] },
+    { id: 'portal', name: 'Nüfus Sorgulama (Portal)', url: 'https://portal.tkgm.gov.tr/', cat: 'TKGM', keywords: ['portal', 'nufus sorgulama', 'nufus', 'tkgm portal'] },
+    { id: 'validasyon', name: '3D Bina (Validasyon)', url: 'https://3dbinadogrulama.tkgm.gov.tr/', cat: 'TKGM', keywords: ['validasyon', '3d bina', 'bina dogrulama', '3dbina'] },
+    { id: 'ybs', name: 'YBS (Personel Bilgi)', url: 'https://ybs.tkgm.gov.tr/', cat: 'TKGM', keywords: ['ybs', 'personel bilgi', 'personel bilgi sistemi'] },
+    { id: 'rehber', name: 'Telefon Rehberi', url: 'https://ybs.tkgm.gov.tr/IP%20Telefon%20Rehberi/liste', cat: 'TKGM', keywords: ['telefon rehberi', 'rehber', 'ip telefon', 'dahili'] },
+    { id: 'teknikdestek', name: 'Teknik Destek', url: 'https://teknikdestek.tkgm.gov.tr/', cat: 'TKGM', keywords: ['teknik destek', 'bilisim destek', 'ariza', 'destek'] },
+    { id: 'bulut', name: 'TKGM Bulut', url: 'https://bulut.tkgm.gov.tr/', cat: 'TKGM', keywords: ['bulut', 'tkgm bulut', 'dosya paylasim'] },
+    { id: 'parola', name: 'Parola İşlemleri', url: 'https://parola.tkgm.gov.tr/', cat: 'TKGM', keywords: ['parola', 'parola islemleri', 'sifre degistir', 'sifre'] },
+    { id: 'eportal', name: 'Eğitim Portalı', url: 'https://eportal.tkgm.gov.tr/', cat: 'TKGM', keywords: ['eportal', 'egitim portali', 'egitim'] },
+    { id: 'dosim', name: 'Yolluk Portalı (DÖSİM)', url: 'https://dosim.tkgm.gov.tr/', cat: 'TKGM', keywords: ['dosim', 'yolluk', 'yolluk portali', 'harcirah'] },
+    { id: 'pdfislemleri', name: 'PDF İşlemleri', url: 'https://pdfislemleri.tkgm.gov.tr/', cat: 'TKGM', keywords: ['pdf islemleri', 'pdf', 'pdf birlestir'] },
     { id: 'tkgm', name: 'TKGM Resmî Sitesi', url: 'https://www.tkgm.gov.tr/', cat: 'TKGM', keywords: ['tkgm', 'tapu kadastro', 'genel mudurluk'] },
-    { id: 'tkgm_mevzuat', name: 'TKGM Mevzuat & Genelgeler', url: 'https://www.tkgm.gov.tr/mevzuat', cat: 'TKGM', keywords: ['tkgm mevzuat', 'tkgm genelge', 'genelgeler'] },
+    { id: 'tkgm_mevzuat', name: 'TKGM Mevzuat & Genelge', url: 'https://www.tkgm.gov.tr/mevzuat', cat: 'TKGM', keywords: ['tkgm mevzuat', 'tkgm genelge', 'genelgeler'] },
     { id: 'mevzuat_gov', name: 'Mevzuat Bilgi Sistemi', url: 'https://www.mevzuat.gov.tr/', cat: 'Mevzuat', keywords: ['mevzuat gov', 'mevzuat bilgi sistemi', 'mevzuat sitesi'] },
     { id: 'resmi_gazete', name: 'Resmî Gazete', url: 'https://www.resmigazete.gov.tr/', cat: 'Mevzuat', keywords: ['resmi gazete', 'resmigazete'] },
+    { id: 'bkmybs', name: 'Mali Yönetim (BKM YBS)', url: 'https://muhasebat.hmb.gov.tr/bkmybs', cat: 'Mali', keywords: ['mali yonetim', 'bkmybs', 'muhasebat', 'hmb'] },
+    { id: 'dernekler', name: 'Kamu Yararına Dernekler', url: 'https://www.siviltoplum.gov.tr/kamu-yararina-calisan-dernekler', cat: 'Sorgu', keywords: ['kamu yararina', 'dernekler', 'sivil toplum'] },
+    { id: 'vakiflar', name: 'Vergi Muafiyetli Vakıflar', url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/Vak%C4%B1flarListesi.pdf', cat: 'Sorgu', keywords: ['vergi muafiyetli', 'vakiflar', 'vakif listesi'] },
+    { id: 'hitap', name: 'SGK HİTAP (Giriş-Çıkış)', url: 'https://hitap.sgk.gov.tr/HitapWeb/login', cat: 'SGK', keywords: ['hitap', 'sgk giris cikis', 'hizmet takip'] },
+    { id: 'kesenek', name: 'SGK Kesenek', url: 'https://kesenek.sgk.gov.tr/KesenekWeb', cat: 'SGK', keywords: ['kesenek', 'sgk kesenek'] },
     { id: 'edevlet', name: 'e-Devlet Kapısı', url: 'https://www.turkiye.gov.tr/', cat: 'Kamu', keywords: ['edevlet', 'e-devlet', 'e devlet', 'turkiye gov'] },
-    { id: 'gib', name: 'Dijital Vergi Dairesi (GİB)', url: 'https://dijital.gib.gov.tr/', cat: 'Vergi', keywords: ['gib', 'vergi dairesi', 'dijital vergi', 'interaktif vergi', 'harc ode'] },
-    { id: 'uyap', name: 'UYAP Vatandaş Portalı', url: 'https://vatandas.uyap.gov.tr/', cat: 'Yargı', keywords: ['uyap', 'uyap vatandas'] },
+    { id: 'gib', name: 'Dijital Vergi Dairesi', url: 'https://dijital.gib.gov.tr/', cat: 'Vergi', keywords: ['gib', 'vergi dairesi', 'dijital vergi', 'interaktif vergi', 'harc ode'] },
+    { id: 'uyap', name: 'UYAP Vatandaş', url: 'https://vatandas.uyap.gov.tr/', cat: 'Yargı', keywords: ['uyap', 'uyap vatandas'] },
     { id: 'yargitay', name: 'Yargıtay Karar Arama', url: 'https://karararama.yargitay.gov.tr/', cat: 'Yargı', keywords: ['yargitay', 'karar arama', 'ictihat'] }
   ];
 
   var SLOT_SHORTCUTS_KEY = 'mr_v79_slot_shortcuts_v1';
-  var EMPTY_SLOT_COUNT = 10; /* 10 hazır + 10 boş slot = 20 kısayol */
+  var EMPTY_SLOT_COUNT = 5; /* 27 hazır + 5 özelleştirilebilir boş slot = 32 kısayol */
   var editingSlotId = '';
 
   function loadCustomShortcuts() {
@@ -12498,22 +13152,25 @@
   function getAll20Slots() {
     var slotMap = loadSlotShortcuts();
     var cust = loadCustomShortcuts();
+    var baseCount = DEFAULT_SHORTCUTS.length;
     var out = DEFAULT_SHORTCUTS.map(function (s, idx) {
       return Object.assign({ slotNo: idx + 1, isSlot: false }, s);
     });
     for (var i = 0; i < EMPTY_SLOT_COUNT; i++) {
-      var sid = 'slot_' + (11 + i);
-      var saved = slotMap[sid] || cust[i] || null;
+      var num = baseCount + 1 + i;
+      var sid = 'slot_' + num;
+      var legacySid = 'slot_' + (11 + i);
+      var saved = slotMap[sid] || slotMap[legacySid] || cust[i] || null;
       if (saved && saved.name && saved.url) {
         out.push({
-          id: sid, slotNo: 11 + i, isSlot: true, filled: true,
+          id: sid, slotNo: num, isSlot: true, filled: true,
           name: saved.name, url: saved.url,
           keywords: Array.isArray(saved.keywords) ? saved.keywords : [trNorm(saved.name)]
         });
       } else {
         out.push({
-          id: sid, slotNo: 11 + i, isSlot: true, filled: false,
-          name: 'Boş Kısayol ' + (11 + i), url: '', keywords: []
+          id: sid, slotNo: num, isSlot: true, filled: false,
+          name: 'Boş Kısayol ' + num, url: '', keywords: []
         });
       }
     }
@@ -12663,10 +13320,72 @@
     syncLock();
   }
 
+  function isMobilePhoneViewport() {
+    var small = window.innerWidth <= 760;
+    var coarseOnly = false;
+    try {
+      coarseOnly = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches);
+    } catch (e) {}
+    return small || coarseOnly;
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && state.open) {
+    if (!state.open) return;
+    if (e.key === 'Escape') {
       e.preventDefault();
       closeToolsModal();
+      return;
+    }
+    if (state.tab !== 'calc') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    var ae = document.activeElement;
+    /* Hedef payda veya başka bir input odaktaysa ona müdahale etme */
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) {
+      if (ae.id !== 'v74-calc-input') return;
+      /* v74-calc-input zaten odaktaysa standart yazım çalışsın; sadece '*' -> '×' kolaylığı ekle */
+      return;
+    }
+
+    var k = e.key;
+    var handled = false;
+    var needFullRender = false;
+
+    if (/^[0-9]$/.test(k) || k === '/' || k === '(' || k === ')' || k === '%' || k === ',' || k === '.') {
+      state.calcExpr = (state.calcExpr || '') + (k === '.' ? ',' : k);
+      handled = true;
+    } else if (k === '+' || k === '-' || k === '*') {
+      var sym = k === '*' ? '×' : k;
+      state.calcExpr = (state.calcExpr || '') + ' ' + sym + ' ';
+      handled = true;
+    } else if (k === 'Backspace') {
+      state.calcExpr = String(state.calcExpr || '').slice(0, -1);
+      handled = true;
+    } else if (k === 'Delete') {
+      state.calcExpr = '';
+      handled = true;
+    } else if (k === 'Enter' || k === '=') {
+      handled = true;
+      try {
+        if (state.calcExpr.trim()) {
+          var f = evalFracExpression(state.calcExpr);
+          state.calcHistory.unshift({ expr: state.calcExpr, frac: fracToStr(f), dec: fracToDecStr(f, 6) });
+          if (state.calcHistory.length > 10) state.calcHistory = state.calcHistory.slice(0, 10);
+          state.calcExpr = state.calcMode === 'frac' ? fracToStr(f) : fracToDecStr(f, 8);
+          needFullRender = true;
+        }
+      } catch (err) {}
+    }
+
+    if (handled) {
+      e.preventDefault();
+      if (needFullRender) {
+        renderToolsModal();
+      } else {
+        var inp = document.getElementById('v74-calc-input');
+        if (inp) inp.value = state.calcExpr;
+        refreshCalcLive();
+      }
     }
   });
 
@@ -12724,7 +13443,7 @@
       editBox +
       '<div class="text-muted mt-2" style="font-size:0.74rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
         '<span>💡 Sohbet Robotuna <code>"parsel sorgu aç"</code> veya <code>"webtapu"</code> yazarak da açabilirsiniz.</span>' +
-        '<span>Boş kutulara (#11–#20) tıklayıp kendi adreslerinizi kaydedebilirsiniz.</span>' +
+        '<span>Boş kutulara (#28–#32) tıklayıp kendi adreslerinizi kaydedebilirsiniz.</span>' +
       '</div>';
   }
 
@@ -12783,10 +13502,12 @@
               '<div class="flex-row" style="gap:5px;">' +
                 '<button type="button" class="btn btn-xs ' + (state.calcMode === 'frac' ? 'btn-solid-cyan' : '') + '" id="v74-cmode-frac">Kesirli (a/b)</button>' +
                 '<button type="button" class="btn btn-xs ' + (state.calcMode === 'dec' ? 'btn-solid-cyan' : '') + '" id="v74-cmode-dec">Ondalık</button>' +
-                '<button type="button" class="btn btn-xs ' + (state.calcKbOpen ? 'btn-amber' : '') + '" id="v74-ckb-toggle" title="Mobil/tablette ekran klavyesini aç/kapat">⌨️ ' + (state.calcKbOpen ? 'Sayı Klavyesi' : 'Klavye Kapalı') + '</button>' +
+                (isMobilePhoneViewport()
+                  ? '<button type="button" class="btn btn-xs ' + (state.calcKbOpen ? 'btn-amber' : '') + '" id="v74-ckb-toggle" title="Telefonda sadece sayısal klavyeyi aç/kapat">⌨️ ' + (state.calcKbOpen ? 'Sayı Klavyesi Açık' : 'Sayı Klavyesi') + '</button>'
+                  : '') +
               '</div>' +
             '</div>' +
-            '<input type="text" inputmode="' + (state.calcKbOpen ? 'decimal' : 'none') + '" autocomplete="off" autocorrect="off" spellcheck="false" class="v74-calc-expr" id="v74-calc-input" value="' + esc(state.calcExpr) + '" placeholder="Örn: 3/4 - 2/4 veya 1/3 + 1/6">' +
+            '<input type="text" inputmode="' + (isMobilePhoneViewport() ? (state.calcKbOpen ? 'decimal' : 'none') : 'text') + '"' + (isMobilePhoneViewport() && state.calcKbOpen ? ' pattern="[0-9.,]*"' : '') + ' autocomplete="off" autocorrect="off" spellcheck="false" class="v74-calc-expr" id="v74-calc-input" value="' + esc(state.calcExpr) + '" placeholder="İşlem yazın veya tuşları kullanın">' +
             '<div class="v74-calc-main-res" id="v74-calc-main">' + esc(mainText) + '</div>' +
             '<div class="v74-calc-sub-res" id="v74-calc-sub">' + esc(subText) + '</div>' +
           '</div>' +
@@ -13393,7 +14114,7 @@
       '<div class="v74-head">' +
         '<div class="flex-row v77-head-title-wrap" style="gap:8px;min-width:0;">' +
           '<strong class="v77-head-title" style="font-size:1.02rem;">🧰 Çalışma &amp; Sınav Araçları</strong>' +
-          '<span class="badge badge-mono v77-hide-sm">v83 · Çevrim Dışı</span>' +
+          '<span class="badge badge-mono v77-hide-sm">v85 · Çevrim Dışı</span>' +
         '</div>' +
         '<button type="button" class="btn btn-xs" id="v74-close-btn" style="flex-shrink:0;">✕ Kapat</button>' +
       '</div>' +
@@ -13423,6 +14144,15 @@
     bindToolsEvents(modal);
     if (typeof window.__MR_V76_BIND_TOOLS_TAB === 'function') {
       window.__MR_V76_BIND_TOOLS_TAB(modal, state.tab, renderToolsModal);
+    }
+    if (state.tab === 'calc' && !isMobilePhoneViewport()) {
+      setTimeout(function () {
+        var ci = document.getElementById('v74-calc-input');
+        if (ci) {
+          ci.focus();
+          try { ci.setSelectionRange(ci.value.length, ci.value.length); } catch (e) {}
+        }
+      }, 25);
     }
   }
 
@@ -13512,7 +14242,7 @@
         var kws = (kwEl && kwEl.value || '').split(',').map(function (x) { return trNorm(x); }).filter(Boolean);
         if (!kws.length) kws = [trNorm(nm)];
         var map = loadSlotShortcuts();
-        var targetSlot = editingSlotId || 'slot_11';
+        var targetSlot = editingSlotId || ('slot_' + (DEFAULT_SHORTCUTS.length + 1));
         map[targetSlot] = { id: targetSlot, name: nm, url: ur, keywords: kws };
         saveSlotShortcuts(map);
         editingSlotId = '';
@@ -13605,8 +14335,7 @@
           if (inp) inp.value = state.calcExpr;
           refreshCalcLive();
         }
-        var isTouchDev = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-        if (!isTouchDev || state.calcKbOpen) {
+        if (!isMobilePhoneViewport() || state.calcKbOpen) {
           var inp2 = document.getElementById('v74-calc-input');
           if (inp2) { inp2.focus(); try { inp2.setSelectionRange(inp2.value.length, inp2.value.length); } catch (e) {} }
         }
@@ -15562,7 +16291,7 @@
       '</style></head><body>' +
       '<div class="noprint"><span><strong>🖨️ A4 Çalışma Fasikülü</strong> — Yazdır / PDF Olarak Kaydet</span>' +
       '<button onclick="window.print()" style="padding:6px 14px;font-weight:700;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Yazdır / PDF</button></div>' +
-      '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v83 · ' + esc(todayKey()) + '</small></div>' +
+      '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v85 · ' + esc(todayKey()) + '</small></div>' +
       bodyHtml +
       '</body></html>';
   }
@@ -15595,7 +16324,7 @@
       '</div>' +
       '<div class="v83-print-scroll">' +
         '<div class="v83-print-sheet" id="v83-print-sheet">' +
-          '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v83 · ' + esc(todayKey()) + '</small></div>' +
+          '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v85 · ' + esc(todayKey()) + '</small></div>' +
           bodyHtml +
         '</div>' +
       '</div>';
@@ -16376,7 +17105,7 @@
         try { el.scrollBy({ left: step, behavior: 'smooth' }); } catch (e) { el.scrollLeft += step; }
       };
       el.appendChild(rightBtn);
-    } else if (el.lastElementChild !== rightBtn) {
+    } else if (!el.classList.contains('header-status-group') && el.lastElementChild !== rightBtn) {
       el.appendChild(rightBtn);
     }
 
@@ -16422,6 +17151,108 @@
     syncAllHScrollers();
   }, { passive: true });
 
+
+  /* ==================== 12) v85 SAĞ TIK MENÜSÜNDE '🎧 SEÇİLİ METNİ DİNLE' (DÖNGÜSÜZ & ANINDA ÇALIŞAN) ==================== */
+  var v84CtxSelectedText = '';
+  var v85LastListenTs = 0;
+
+  function captureCurrentSelectionText() {
+    try {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') && typeof ae.selectionStart === 'number' && ae.selectionEnd > ae.selectionStart) {
+        return String(ae.value || '').slice(ae.selectionStart, ae.selectionEnd).trim();
+      }
+      var sel = window.getSelection ? window.getSelection() : null;
+      return sel ? String(sel.toString() || '').trim() : '';
+    } catch (e) { return ''; }
+  }
+
+  function triggerListenSelected(ev) {
+    var now = Date.now();
+    if (now - v85LastListenTs < 350) return;
+    v85LastListenTs = now;
+    if (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+    }
+    var menu = document.getElementById('mr-context-menu');
+    var btn = menu ? menu.querySelector('#v84-ctx-listen') : null;
+    var txt = (btn && btn.dataset.v85Text) ? btn.dataset.v85Text : (v84CtxSelectedText || captureCurrentSelectionText());
+    if (menu) menu.classList.remove('open');
+    if (txt && txt.trim()) {
+      startTts('Seçili Metin', txt.trim());
+    }
+  }
+
+  function injectContextMenuListenButton() {
+    var menu = document.getElementById('mr-context-menu');
+    if (!menu || !menu.classList.contains('open')) return;
+
+    var txt = (v84CtxSelectedText || captureCurrentSelectionText() || '').replace(/\s+/g, ' ').trim();
+    var existing = menu.querySelector('#v84-ctx-listen');
+    if (!txt) {
+      if (existing) existing.remove();
+      return;
+    }
+    /* Zaten aynı metinle ekliyse DOM'a dokunma (MutationObserver döngüsünü önler ve tıklamayı korur) */
+    if (existing && existing.dataset.v85Text === txt) return;
+    if (existing) existing.remove();
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v84-ctx-listen';
+    btn.className = 'ctx-item ctx-emerald';
+    btn.dataset.v85Text = txt;
+    var preview = txt.length > 26 ? (txt.slice(0, 26) + '…') : txt;
+    btn.innerHTML =
+      '<span class="ctx-item-left">🎧 Seçili Metni Dinle</span>' +
+      '<span class="ctx-kbd">TTS</span>';
+    btn.title = 'Seçili metni sesli dinle: "' + preview + '"';
+
+    var firstItem = menu.querySelector('.ctx-item');
+    if (firstItem && firstItem.parentNode) {
+      firstItem.parentNode.insertBefore(btn, firstItem);
+    } else {
+      menu.insertBefore(btn, menu.firstChild);
+    }
+  }
+
+  /* Capture aşamasında yakala: menü kapanmadan önce tıklama kesinlikle işlensin */
+  document.addEventListener('mousedown', function (e) {
+    if (e.button === 2) {
+      var cur = captureCurrentSelectionText();
+      if (cur) v84CtxSelectedText = cur;
+      return;
+    }
+    if (e.button === 0 && e.target && e.target.closest && e.target.closest('#v84-ctx-listen')) {
+      triggerListenSelected(e);
+    }
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#v84-ctx-listen')) {
+      triggerListenSelected(e);
+    }
+  }, true);
+
+  document.addEventListener('contextmenu', function () {
+    var cur = captureCurrentSelectionText();
+    if (cur) v84CtxSelectedText = cur;
+    setTimeout(injectContextMenuListenButton, 0);
+    setTimeout(injectContextMenuListenButton, 35);
+  }, true);
+
+  function markStickyQuestionNavs() {
+    document.querySelectorAll('.quiz-question-card').forEach(function (card) {
+      if (!card.querySelector('.quiz-options')) return;
+      var last = card.lastElementChild;
+      if (last && last.classList.contains('flex-between') && last.querySelectorAll('button').length >= 2) {
+        last.classList.add('v84-q-nav-sticky');
+      }
+    });
+  }
+
   var v76Scheduled = false;
   function scheduleV76() {
     if (v76Scheduled) return;
@@ -16432,6 +17263,7 @@
       mountPufKiyasTab();
       mountUnifiedRadar();
       syncAllHScrollers();
+      markStickyQuestionNavs();
       if (typeof window.__MR_V80_SYNC_VP === 'function') window.__MR_V80_SYNC_VP();
     });
   }
@@ -16442,6 +17274,7 @@
     mountPufKiyasTab();
     mountUnifiedRadar();
     syncAllHScrollers();
+    markStickyQuestionNavs();
     updateV82ScrollCollapse();
     setTimeout(syncAllHScrollers, 350);
     if (typeof MutationObserver === 'function' && document.body) {
