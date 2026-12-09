@@ -15074,12 +15074,13 @@
   }
 
   function renderLockedToolCard(title, pkgLabel) {
-    return '<div class="v74-box v104-locked-panel" style="text-align:center;padding:28px 18px;">' +
-      '<div style="font-size:2rem;margin-bottom:8px;">🔒</div>' +
-      '<strong style="font-size:1rem;display:block;margin-bottom:6px;">' + esc(title) + '</strong>' +
-      '<p class="text-muted" style="font-size:0.84rem;max-width:440px;margin:0 auto 12px;">Bu araç <strong>' + esc(pkgLabel) + '</strong> kapsamında kullanıma açıktır. Hesaplama modülü şifreli pakette korunduğu için mevcut pakette kilitlidir.</p>' +
-      '<button type="button" class="btn btn-sm btn-cyan" onclick="if(window.__MR_WARN_LOCK)window.__MR_WARN_LOCK(\'' + esc(title) + '\', \'full\')">ℹ️ Paket Bilgisi</button>' +
-    '</div>';
+    var low = String(title || '').toLowerCase();
+    var pKey = low.indexOf('harç') !== -1 ? 'harc' : (low.indexOf('hisse') !== -1 || low.indexOf('miras') !== -1 ? 'hisse' : (low.indexOf('link') !== -1 ? 'links' : 'puf'));
+    var minP = String(pkgLabel || '').indexOf('Light') !== -1 ? 'light' : 'full';
+    if (typeof window.__MR_RENDER_BLUR_LOCK === 'function') {
+      return window.__MR_RENDER_BLUR_LOCK(title, minP, pKey);
+    }
+    return '<div class="v74-box" style="text-align:center;padding:24px;">🔒 ' + esc(title) + ' (' + esc(pkgLabel) + ')</div>';
   }
   function renderHarcTab() {
     var mod = getV74FullMod();
@@ -16036,13 +16037,9 @@
       if (!rp.dataset.v104RadarLocked) {
         rp.dataset.v104RadarLocked = '1';
         rp.classList.add('v104-locked-panel');
-        rp.innerHTML =
-          '<div style="text-align:center;padding:24px 14px;">' +
-            '<div style="font-size:1.8rem;margin-bottom:6px;">🔒</div>' +
-            '<strong style="display:block;font-size:0.98rem;margin-bottom:6px;">Zayıf Nokta Radarı (Full Paket)</strong>' +
-            '<p class="text-muted" style="font-size:0.82rem;margin-bottom:10px;">Mevzuat bazlı başarı grafiği, hata yoğunluğu analizi ve tek tıkla eksik tamamlama testi <strong>Full</strong> pakette aktiftir.</p>' +
-            '<button type="button" class="btn btn-xs btn-violet" onclick="if(window.__MR_WARN_LOCK)window.__MR_WARN_LOCK(\'Zayıf Nokta Radarı\', \'full\')">ℹ️ Paket Bilgisi</button>' +
-          '</div>';
+        rp.innerHTML = (typeof window.__MR_RENDER_BLUR_LOCK === 'function')
+          ? window.__MR_RENDER_BLUR_LOCK('Zayıf Nokta Radarı & Eksik Tamamlama Analizi', 'full', 'radar')
+          : '<div style="text-align:center;padding:24px;">🔒 Zayıf Nokta Radarı (Full Paket)</div>';
       }
       return;
     }
@@ -16180,240 +16177,7 @@
       '<button onclick="window.print()" style="padding:6px 14px;font-weight:700;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Yazdır / PDF</button></div>' +
       '<div class="hdr"><h1>' + esc(title) + '</h1><small>Mevzuat Robotları v90 · ' + esc(todayKey()) + '</small></div>' +
       bodyHtml +
-      '
-<style id="mr-v104-pkg-css">
-  .v104-locked-btn {
-    opacity: 0.58 !important;
-    filter: grayscale(0.35) !important;
-    border-style: dashed !important;
-    cursor: not-allowed !important;
-  }
-  .v104-locked-card {
-    opacity: 0.64 !important;
-    filter: grayscale(0.3) !important;
-    border-style: dashed !important;
-    position: relative !important;
-  }
-  .v104-locked-card::after {
-    content: "🔒 FULL PAKET";
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 800;
-    background: var(--bg-panel);
-    border: 1px solid var(--amber);
-    color: var(--amber);
-    pointer-events: none;
-  }
-  .v104-locked-panel {
-    border: 1.5px dashed var(--border-light) !important;
-    background: color-mix(in srgb, var(--bg-panel-alt) 78%, transparent) !important;
-  }
-  html[data-mr-pkg="demo"] #btn-open-package,
-  html[data-mr-pkg="demo"] #v5-ai-hdr,
-  html[data-mr-pkg="demo"] #btn-global-concept-search,
-  html[data-mr-pkg="light"] #btn-open-package,
-  html[data-mr-pkg="light"] #v5-ai-hdr {
-    opacity: 0.54 !important;
-    filter: blur(0.45px) grayscale(0.4) !important;
-    border-style: dashed !important;
-    cursor: not-allowed !important;
-  }
-  html[data-mr-pkg="demo"] #dm-overlay {
-    display: none !important;
-  }
-</style>
-<script id="mr-v104-pkg-guard-js">
-(function () {
-  'use strict';
-  if (window.__MR_V104_GUARD_INIT) return;
-  window.__MR_V104_GUARD_INIT = true;
-
-  function getPkg() {
-    return typeof window.__MR_GET_PKG === 'function' ? window.__MR_GET_PKG() : 'locked';
-  }
-
-  var lastWarnTs = 0;
-  window.__MR_WARN_LOCK = function (featureName, minPkg) {
-    var now = Date.now();
-    if (now - lastWarnTs < 650) return;
-    lastWarnTs = now;
-    var pkg = getPkg();
-    var targetTxt = minPkg === 'light' ? 'Light veya Full' : 'Full';
-    var msg = '🔒 "' + (featureName || 'Bu özellik') + '" şu anki (' + pkg.toUpperCase() + ') paketinizde kilitlidir. Açmak için ' + targetTxt + ' paket bileti ile giriş yapabilirsiniz.';
-    var tc = document.getElementById('toast-container');
-    if (tc) {
-      var t = document.createElement('div');
-      t.className = 'toast warn';
-      t.textContent = msg;
-      tc.appendChild(t);
-      setTimeout(function () { t.remove(); }, 3400);
-    } else {
-      alert(msg);
-    }
-  };
-
-  document.addEventListener('keydown', function (e) {
-    var pkg = getPkg();
-    if (pkg === 'demo' && (e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      window.__MR_WARN_LOCK('Akıllı Kavram Arama (Ctrl+K)', 'light');
-    }
-  }, true);
-
-  document.addEventListener('click', function (e) {
-    var pkg = getPkg();
-    if (pkg === 'full' || pkg === 'locked') return;
-    var target = e.target && e.target.closest ? e.target.closest('button, a, [role="button"], .robot-card') : null;
-    if (!target) return;
-
-    var id = target.id || '';
-    var txt = (target.textContent || '').trim();
-
-    if (id === 'btn-open-package') {
-      e.preventDefault(); e.stopImmediatePropagation();
-      window.__MR_WARN_LOCK('Akıllı Paket / Yedekleme', 'full');
-      return;
-    }
-    if (id === 'v5-ai-hdr' || id === 'v56-c-ai' || target.hasAttribute('data-ai-explain') || txt.indexOf('YZ\'ye') !== -1 || txt.indexOf('YZ ile') !== -1) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      window.__MR_WARN_LOCK('Yapay Zeka Asistanı & Açıklat', 'full');
-      return;
-    }
-    if (id === 'card-sohbet') {
-      e.preventDefault(); e.stopImmediatePropagation();
-      window.__MR_WARN_LOCK('Robot 06 · Çevrim Dışı Sohbet Robotu', 'full');
-      return;
-    }
-    if (target.hasAttribute('data-hl-id') || target.hasAttribute('data-note-id') || target.hasAttribute('data-puf-id') ||
-        id === 'btn-add-article' || id === 'btn-add-question' ||
-        /fosforlu|not ekle|püf ekle|yeni madde|soru ekle/i.test(txt)) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      window.__MR_WARN_LOCK('Fosforlu Kalem, Not & İçerik Düzenleme', 'full');
-      return;
-    }
-
-    if (pkg === 'demo') {
-      if (id === 'btn-global-concept-search') {
-        e.preventDefault(); e.stopImmediatePropagation();
-        window.__MR_WARN_LOCK('Akıllı Kavram Arama', 'light');
-        return;
-      }
-      if (id === 'card-deneme') {
-        e.preventDefault(); e.stopImmediatePropagation();
-        window.__MR_WARN_LOCK('Robot 04 · Deneme Robotu', 'light');
-        return;
-      }
-      if (target.getAttribute('data-puf-tab') === 'cloze' || target.getAttribute('data-puf-tab') === 'table' ||
-          /boşluk|süreler & rakamlar/i.test(txt)) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        window.__MR_WARN_LOCK('Boşluk Çalışması & Süreler Panosu', 'light');
-        return;
-      }
-      if (id === 'btn-start-custom-quiz' || id === 'v56-start-80' || /sınavı başlat|80 soruluk/i.test(txt)) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        window.__MR_WARN_LOCK('Kaynak & Kategori Seçerek Sınav Oluşturma', 'full');
-        return;
-      }
-    }
-
-    if (pkg === 'light') {
-      if (id === 'btn-start-custom-quiz' || id === 'v56-start-80' || /80 soruluk|özel sınav/i.test(txt)) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        window.__MR_WARN_LOCK('Kaynak & Kategori Seçerek Sınav Oluşturma', 'full');
-        return;
-      }
-    }
-  }, true);
-
-  function applyVisualLocks() {
-    var pkg = getPkg();
-    if (pkg === 'full' || pkg === 'locked') return;
-
-    var lockBtn = function (el, lbl) {
-      if (!el || el.dataset.v104VisLock) return;
-      el.dataset.v104VisLock = '1';
-      el.classList.add('v104-locked-btn');
-      if (lbl) el.textContent = lbl;
-    };
-
-    lockBtn(document.getElementById('btn-open-package'), '🔒 Yedekleme');
-    lockBtn(document.getElementById('v5-ai-hdr'), '🔒 Yapay Zeka');
-
-    var cSohbet = document.getElementById('card-sohbet');
-    if (cSohbet && !cSohbet.dataset.v104VisLock) {
-      cSohbet.dataset.v104VisLock = '1';
-      cSohbet.classList.add('v104-locked-card');
-    }
-
-    if (pkg === 'demo') {
-      lockBtn(document.getElementById('btn-global-concept-search'), '🔒 Kavram Ara');
-      var cDeneme = document.getElementById('card-deneme');
-      if (cDeneme && !cDeneme.dataset.v104VisLock) {
-        cDeneme.dataset.v104VisLock = '1';
-        cDeneme.classList.add('v104-locked-card');
-        var mDen = document.getElementById('metric-deneme');
-        if (mDen) mDen.textContent = '🔒 Light / Full';
-      }
-      var mSoh = document.getElementById('metric-sohbet');
-      if (mSoh) mSoh.textContent = '🔒 Full Pakette Açık';
-    }
-
-    var ws = document.getElementById('workspace');
-    if (!ws) return;
-
-    ws.querySelectorAll('button').forEach(function (b) {
-      var t = (b.textContent || '').trim();
-      var id = b.id || '';
-      if (b.hasAttribute('data-ai-explain') || b.hasAttribute('data-hl-id') || b.hasAttribute('data-note-id') || b.hasAttribute('data-puf-id') ||
-          id === 'btn-add-article' || id === 'btn-add-question' ||
-          /yz'ye|fosforlu|not ekle|püf ekle|yeni madde|soru ekle/i.test(t)) {
-        lockBtn(b);
-      }
-      if (pkg === 'demo') {
-        if (b.getAttribute('data-puf-tab') === 'cloze' || b.getAttribute('data-puf-tab') === 'table' ||
-            /boşluk|süreler & rakamlar/i.test(t)) {
-          lockBtn(b);
-        }
-      }
-    });
-
-    var qzBox = ws.querySelector('#qz-source, #qz-leg, #qz-cat');
-    if (qzBox) {
-      var card = qzBox.closest('.article-card, .v74-box, .quiz-question-card') || qzBox.parentElement;
-      if (card && !card.dataset.v104QzLock) {
-        card.dataset.v104QzLock = '1';
-        card.classList.add('v104-locked-panel');
-        card.style.opacity = '0.62';
-        card.style.filter = 'grayscale(0.35)';
-      }
-    }
-  }
-
-  function bootGuard() {
-    applyVisualLocks();
-    if (typeof MutationObserver === 'function' && document.body) {
-      var sched = false;
-      var mo = new MutationObserver(function () {
-        if (sched) return;
-        sched = true;
-        requestAnimationFrame(function () { sched = false; applyVisualLocks(); });
-      });
-      mo.observe(document.body, { childList: true, subtree: true });
-    }
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootGuard);
-  else bootGuard();
-})();
-</script>
-
-</body></html>';
+      '</body></html>';
   }
 
   function closeA4PrintOverlay() {
@@ -21199,6 +20963,477 @@
 })();
 </script>
 <!-- MR-V103-UPGRADES-END -->
+
+
+<style id="mr-v104-pkg-css">
+  /* Kilitli sekme/butonlarda hafif soluk + kilit simgesi, ancak tıklanıp önizleme açılabilir */
+  .v104-locked-btn {
+    opacity: 0.76 !important;
+    border-style: dashed !important;
+  }
+  .v104-locked-card {
+    position: relative !important;
+    border-style: dashed !important;
+  }
+  .v104-locked-card::after {
+    content: attr(data-v104-badge);
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 800;
+    background: var(--bg-panel);
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    pointer-events: none;
+  }
+
+  /* Altta flu & tıklanamaz önizleme + üstte net kilit kartı */
+  .v104-blur-stage {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    min-height: 250px;
+    border: 1.5px dashed var(--border-light) !important;
+    background: var(--bg-panel-alt) !important;
+  }
+  .v104-blur-preview {
+    filter: blur(4.5px) saturate(0.85) !important;
+    opacity: 0.56 !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    padding: 14px;
+  }
+  .v104-blur-veil {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 15 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--bg-base) 58%, transparent), color-mix(in srgb, var(--bg-base) 80%, transparent)) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+  }
+  .v104-lock-box {
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    padding: 18px 20px;
+    border-radius: 15px;
+    background: var(--bg-panel) !important;
+    color: var(--text-main) !important;
+    border: 1.5px solid var(--amber) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  }
+  .v104-lock-box .v104-lock-ico {
+    font-size: 1.85rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .v104-lock-box strong {
+    display: block;
+    font-size: 0.98rem;
+    margin-bottom: 5px;
+    color: var(--text-main);
+  }
+  .v104-lock-box p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  .v104-lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber);
+    color: var(--amber);
+  }
+  html[data-mr-light="1"] .v104-lock-pill {
+    color: #78350f !important;
+  }
+  html[data-mr-pkg="demo"] #dm-overlay {
+    display: none !important;
+  }
+</style>
+<script id="mr-v104-pkg-guard-js">
+(function () {
+  'use strict';
+  if (window.__MR_V104_GUARD_INIT) return;
+  window.__MR_V104_GUARD_INIT = true;
+
+  function getPkg() {
+    return typeof window.__MR_GET_PKG === 'function' ? window.__MR_GET_PKG() : 'locked';
+  }
+
+  function escH(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* Kilitli alanların altında görünecek flu ama tıklanamaz gerçekçi önizleme şablonları */
+  var MOCK_PREVIEWS = {
+    sohbet:
+      '<div class="v70-chat-wrap">' +
+        '<div class="v70-msg user" style="align-self:flex-end;">İpotek terkininde bankaların düzenlediği fek yazıları elden ibraz edilebilir mi?</div>' +
+        '<div class="v70-msg bot">' +
+          '<div class="v70-bot-head"><span class="v70-src-title">Tapu Sicili Tüzüğü · Madde 88</span><span class="badge badge-cat">Yerel Mevzuat Eşleşmesi</span></div>' +
+          '<div class="v70-excerpt">Kamu kurum ve kuruluşları, meslek kuruluşları, mahkemeler, icra müdürlükleri, bankalar ve özel hukuk tüzel kişileri tarafından düzenlenen ayni veya kişisel hakkı sona erdirecek nitelikteki belgeler elden ibraz edilemez; 7201 sayılı Tebligat Kanunu hükümlerine göre tebliğ edilir.</div>' +
+          '<div class="v70-puf-note">💡 Püf Noktası: Banka ipotek fek yazıları elden kabul edilmez, resmi tebligat veya KEP/elektronik entegrasyon esastır.</div>' +
+        '</div>' +
+      '</div>',
+    deneme:
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">' +
+        '<div class="article-card"><strong>Deneme Sınavı 1</strong><div class="text-muted">80 Soru · 5 Şıklı (A–E) · 120 Dakika</div><div class="mt-2"><span class="badge badge-updated">Karma Mevzuat</span></div></div>' +
+        '<div class="article-card"><strong>Deneme Sınavı 2</strong><div class="text-muted">80 Soru · 5 Şıklı (A–E) · 120 Dakika</div><div class="mt-2"><span class="badge badge-cat">Tapu &amp; Kadastro</span></div></div>' +
+        '<div class="article-card"><strong>Deneme Sınavı 3</strong><div class="text-muted">80 Soru · 5 Şıklı (A–E) · 120 Dakika</div><div class="mt-2"><span class="badge badge-amber">Kamulaştırma &amp; İmar</span></div></div>' +
+        '<div class="article-card"><strong>Deneme Sınavı 4</strong><div class="text-muted">80 Soru · 5 Şıklı (A–E) · 120 Dakika</div></div>' +
+        '<div class="article-card"><strong>Deneme Sınavı 5</strong><div class="text-muted">80 Soru · 5 Şıklı (A–E) · 120 Dakika</div></div>' +
+        '<div class="article-card"><strong>Kasadan Karma Deneme</strong><div class="text-muted">Zayıf noktalardan özel 80 soru</div></div>' +
+      '</div>',
+    kesintisiz:
+      '<div class="mr-v56-doc-sheet">' +
+        '<div class="mr-doc-heading">BİRİNCİ BÖLÜM — Genel Hükümler ve Tescil Esasları</div>' +
+        '<p>Madde 1 – Gayrimenkullerin tescilinde o gayrimenkul Devlete ait ise bulunduğu yerdeki en büyük mal memuru, hususi idareye ait ise vali, belediyeye ait ise belediye reisi salahiyetlidir.</p>' +
+        '<p>Madde 26 – Mülkiyete, mülkiyetin gayrı ayni haklara mütedair resmi senetler tapu sicil müdürü veya tapu sicil görevlileri tarafından tanzim edilir. Şerhten itibaren beş yıl içinde satış yapılmazsa şerh re’sen terkin olunur.</p>' +
+        '<p>Madde 35 – Yabancı uyruklu gerçek kişilerin edindikleri taşınmazlar özel mülkiyete konu ilçe yüz ölçümünün yüzde onunu ve ülke genelinde otuz hektarı geçemez.</p>' +
+      '</div>',
+    harc:
+      '<div class="form-grid">' +
+        '<div class="form-group"><label>İşlem Türü</label><div class="input">Satış (Alıcı + Satıcı Binde 20 + Binde 20)</div></div>' +
+        '<div class="form-group"><label>Beyan Edilen Satış Bedeli (TL)</label><div class="input">4.500.000,00 TL</div></div>' +
+      '</div>' +
+      '<div class="v74-res-grid">' +
+        '<div class="v74-res-card"><div class="v74-res-lbl">Alıcı Harcı (%2)</div><div class="v74-res-val">90.000,00 ₺</div></div>' +
+        '<div class="v74-res-card"><div class="v74-res-lbl">Satıcı Harcı (%2)</div><div class="v74-res-val">90.000,00 ₺</div></div>' +
+        '<div class="v74-res-card hi"><div class="v74-res-lbl">Toplam Harç + Döner Sermaye</div><div class="v74-res-val">183.548,00 ₺</div></div>' +
+      '</div>',
+    hisse:
+      '<div class="form-grid">' +
+        '<div class="form-group"><label>Taşınmaz Yüzölçümü (m²)</label><div class="input">1.240,50 m²</div></div>' +
+        '<div class="form-group"><label>Pay / Payda &amp; Saklı Pay Oranı</label><div class="input">3/16 Pay · 232,59 m²</div></div>' +
+      '</div>' +
+      '<div class="v74-res-grid">' +
+        '<div class="v74-res-card"><div class="v74-res-lbl">Eş Miras Payı</div><div class="v74-res-val">1/4 (Saklı: 1/4)</div></div>' +
+        '<div class="v74-res-card"><div class="v74-res-lbl">Altsoy Payı</div><div class="v74-res-val">3/4 (Saklı: 3/8)</div></div>' +
+        '<div class="v74-res-card hi"><div class="v74-res-lbl">Kalan Payda</div><div class="v74-res-val">13/16</div></div>' +
+      '</div>',
+    links:
+      '<div class="v79-link-grid">' +
+        '<div class="v79-slot-card filled"><div class="v79-slot-title">WebTapu Portalı</div><div class="v79-slot-url">webtapu.tkgm.gov.tr</div></div>' +
+        '<div class="v79-slot-card filled"><div class="v79-slot-title">Parsel Sorgu</div><div class="v79-slot-url">parselsorgu.tkgm.gov.tr</div></div>' +
+        '<div class="v79-slot-card filled"><div class="v79-slot-title">Mevzuat Bilgi Sistemi</div><div class="v79-slot-url">mevzuat.gov.tr</div></div>' +
+        '<div class="v79-slot-card filled"><div class="v79-slot-title">Resmî Gazete</div><div class="v79-slot-url">resmigazete.gov.tr</div></div>' +
+      '</div>',
+    radar:
+      '<div class="radar-bar-row"><div class="radar-bar-head"><span>2644 Sayılı Tapu Kanunu</span><span>%84</span></div><div class="radar-track"><div class="radar-fill" style="width:84%;background:var(--emerald);"></div></div></div>' +
+      '<div class="radar-bar-row"><div class="radar-bar-head"><span>4721 Sayılı Türk Medeni Kanunu</span><span>%62</span></div><div class="radar-track"><div class="radar-fill" style="width:62%;background:var(--amber);"></div></div></div>' +
+      '<div class="radar-bar-row"><div class="radar-bar-head"><span>3402 Sayılı Kadastro Kanunu</span><span>%48</span></div><div class="radar-track"><div class="radar-fill" style="width:48%;background:var(--danger);"></div></div></div>',
+    puf:
+      '<div class="article-card"><div class="article-title">Süreler, Oranlar ve Sınav Tuzakları Panosu</div>' +
+      '<div class="article-body">• Şerh edilen satış vaadi ve arsa payı karşılığı inşaat sözleşmeleri <span class="hl hl-sure">5 yıl</span> içinde satış yapılmazsa re’sen terkin edilir.\n• Kamulaştırma idari şerhi <span class="hl hl-sure">6 ay</span> içinde dava belgesi sunulmazsa silinir.</div></div>',
+    ai:
+      '<div class="mr-ai-chat-log">' +
+        '<div class="mr-ai-msg user">Bu mevzuat maddesini sade Türkçe ile özetle ve tapu uygulamasından örnek ver.</div>' +
+        '<div class="mr-ai-msg bot">1. İpotek terkininde banka ve kamu kurumlarının yazıları elden kabul edilmez.\n2. Uygulama Örneği: Vatandaş elinde banka ipotek fek yazısıyla müdürlüğe başvurduğunda işlem doğrudan karşılanmaz; tebligat veya elektronik teyit aranır.</div>' +
+      '</div>',
+    backup:
+      '<div class="form-grid">' +
+        '<div class="article-card"><strong>📤 Tam Yedek İndir (.json)</strong><div class="text-muted">Tüm SM-2 tekrar geçmişi, vurgular ve notlar tek dosyada yedeklenir.</div></div>' +
+        '<div class="article-card"><strong>📥 Akıllı Paket Yükle / Birleştir</strong><div class="text-muted">Cihazlar arası ilerleme aktarımı ve yeni soru paketi birleştirme.</div></div>' +
+      '</div>',
+    search:
+      '<div class="concept-result-card"><strong>2644 Sayılı Tapu Kanunu · Madde 26</strong><div class="text-muted">Resmi senetlerin düzenlenmesi, şerh süreleri ve taşınmaz rehni işlemleri...</div></div>' +
+      '<div class="concept-result-card"><strong>Tapu Sicili Tüzüğü · Madde 74–76</strong><div class="text-muted">Kütükteki yazım hatalarının düzeltilmesi ve düzeltmeler sicili...</div></div>'
+  };
+
+  function buildBlurredLockHtml(title, minPkg, previewKey) {
+    var reqTxt = minPkg === 'light' ? 'Light veya Full Pakette Aktif' : 'Full Pakette Aktif';
+    var prevHtml = MOCK_PREVIEWS[previewKey] || MOCK_PREVIEWS.kesintisiz;
+    return '' +
+      '<div class="v104-blur-stage">' +
+        '<div class="v104-blur-preview" aria-hidden="true">' + prevHtml + '</div>' +
+        '<div class="v104-blur-veil">' +
+          '<div class="v104-lock-box">' +
+            '<div class="v104-lock-ico">🔒</div>' +
+            '<strong>' + escH(title) + '</strong>' +
+            '<p>Bu bölüm mevcut paketinizde önizleme modundadır. İçeriği ve hesaplama araçlarını aktif kullanmak için ilgili paket bileti ile giriş yapabilirsiniz.</p>' +
+            '<span class="v104-lock-pill">✨ ' + escH(reqTxt) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  window.__MR_RENDER_BLUR_LOCK = buildBlurredLockHtml;
+
+  /* Üst bar modalı (Yapay Zeka, Kavram Ara, Yedekleme vb.) için flu kilitli pencere aç */
+  function openBlurredPreviewModal(title, minPkg, previewKey) {
+    var mb = document.getElementById('modal-backdrop');
+    var mbox = document.getElementById('modal-box');
+    if (!mb || !mbox) return;
+    mbox.innerHTML =
+      '<div class="modal-header">' +
+        '<h3>🔒 ' + escH(title) + '</h3>' +
+        '<button type="button" class="btn btn-xs" id="v104-prev-close">✕ Kapat</button>' +
+      '</div>' +
+      buildBlurredLockHtml(title, minPkg, previewKey);
+    mb.classList.add('open');
+    document.documentElement.classList.add('mr-modal-open');
+    var cb = document.getElementById('v104-prev-close');
+    if (cb) cb.onclick = function () {
+      mb.classList.remove('open');
+      document.documentElement.classList.remove('mr-modal-open');
+    };
+  }
+
+  /* Dışarıdan çağrılan kilit uyarılarını da flu önizleme penceresi olarak aç */
+  window.__MR_WARN_LOCK = function (featureName, minPkg) {
+    var low = String(featureName || '').toLowerCase();
+    var key = 'kesintisiz';
+    if (low.indexOf('sohbet') !== -1) key = 'sohbet';
+    else if (low.indexOf('deneme') !== -1) key = 'deneme';
+    else if (low.indexOf('harç') !== -1) key = 'harc';
+    else if (low.indexOf('hisse') !== -1 || low.indexOf('miras') !== -1) key = 'hisse';
+    else if (low.indexOf('link') !== -1 || low.indexOf('kısayol') !== -1) key = 'links';
+    else if (low.indexOf('radar') !== -1) key = 'radar';
+    else if (low.indexOf('yapay zeka') !== -1 || low.indexOf('yz') !== -1) key = 'ai';
+    else if (low.indexOf('yedek') !== -1 || low.indexOf('paket') !== -1) key = 'backup';
+    else if (low.indexOf('kavram') !== -1) key = 'search';
+    else if (low.indexOf('boşluk') !== -1 || low.indexOf('süreler') !== -1 || low.indexOf('kıyas') !== -1) key = 'puf';
+    openBlurredPreviewModal(featureName || 'Kilitli Özellik', minPkg || 'full', key);
+  };
+
+  /* Kilitli robot kartlarına (Deneme Robotu / Sohbet Robotu) tıklandığında workspace içinde flu önizleme aç */
+  function openBlurredRobotInWorkspace(cardEl, title, minPkg, previewKey) {
+    document.querySelectorAll('.robot-card').forEach(function (c) { c.classList.remove('active'); });
+    if (cardEl) cardEl.classList.add('active');
+    var ws = document.getElementById('workspace');
+    if (!ws) return;
+    ws.innerHTML =
+      '<div class="section-header">' +
+        '<div class="section-title-wrap">' +
+          '<h2>' + escH(title) + '</h2>' +
+          '<p>Paket kapsamı önizleme görünümü</p>' +
+        '</div>' +
+      '</div>' +
+      buildBlurredLockHtml(title, minPkg, previewKey);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var pkg = getPkg();
+    if (pkg === 'demo' && (e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openBlurredPreviewModal('Akıllı Kavram Arama (Ctrl+K)', 'light', 'search');
+    }
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    var pkg = getPkg();
+    if (pkg === 'full' || pkg === 'locked') return;
+    var target = e.target && e.target.closest ? e.target.closest('button, a, [role="button"], .robot-card') : null;
+    if (!target) return;
+
+    var id = target.id || '';
+    var txt = (target.textContent || '').trim();
+
+    /* 1) Robot 06 (Sohbet Robotu): Girişe izin ver -> workspace'de flu kilitli önizleme aç */
+    if (id === 'card-sohbet') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openBlurredRobotInWorkspace(target, '🤖 Robot 06 · Çevrim Dışı Sohbet Robotu', 'full', 'sohbet');
+      return;
+    }
+
+    /* 2) Demo'da Robot 04 (Deneme Robotu): Girişe izin ver -> workspace'de flu kilitli önizleme aç */
+    if (pkg === 'demo' && id === 'card-deneme') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openBlurredRobotInWorkspace(target, '🤖 Robot 04 · Deneme Robotu (7 Deneme & Karma)', 'light', 'deneme');
+      return;
+    }
+
+    /* 3) Üst Bar: Yedekleme, Yapay Zeka, Kavram Ara -> Flu kilitli önizleme penceresi aç */
+    if (id === 'btn-open-package') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openBlurredPreviewModal('Akıllı Paket & Yedekleme Merkezi', 'full', 'backup');
+      return;
+    }
+    if (id === 'v5-ai-hdr' || id === 'v56-c-ai' || target.hasAttribute('data-ai-explain') || txt.indexOf('YZ\'ye') !== -1 || txt.indexOf('YZ ile') !== -1) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openBlurredPreviewModal('Çoklu Yapay Zeka Asistanı & Açıklat', 'full', 'ai');
+      return;
+    }
+    if (pkg === 'demo' && id === 'btn-global-concept-search') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openBlurredPreviewModal('Kapsamlı Akıllı Kavram Arama', 'light', 'search');
+      return;
+    }
+
+    /* 4) Arşivci: Kesintisiz Belge sekmesine tıklandığında sekmeyi aktif edip flu kilitli metin önizlemesi göster */
+    if (target.getAttribute('data-arsiv-tab') === 'cards') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var ws = document.getElementById('workspace');
+      if (ws) {
+        ws.querySelectorAll('.arsiv-mode-tab').forEach(function (t) { t.classList.remove('active'); });
+        target.classList.add('active');
+        var split = ws.querySelector('.arsiv-split');
+        var host = split ? split.children[1] : ws;
+        if (host) {
+          host.innerHTML = buildBlurredLockHtml('Kesintisiz Belge (Bölünmemiş Tam Metin Görünümü)', 'full', 'kesintisiz');
+        }
+      }
+      return;
+    }
+
+    /* 5) Püf Noktası Avcısı: Kilitli sekmelere (Boşluk, Süreler, Kıyas) girince flu önizleme göster */
+    if (pkg === 'demo' && (target.getAttribute('data-puf-tab') === 'cloze' || target.getAttribute('data-puf-tab') === 'table' || /boşluk|süreler & rakamlar/i.test(txt))) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var ws2 = document.getElementById('workspace');
+      if (ws2) {
+        ws2.querySelectorAll('.sub-tab').forEach(function (t) { t.classList.remove('active'); });
+        target.classList.add('active');
+        var listArea = ws2.querySelector('.article-list, .ref-table-wrap, .empty-state');
+        if (listArea) {
+          listArea.outerHTML = buildBlurredLockHtml(txt.replace('🔒', '').trim(), 'light', 'puf');
+        }
+      }
+      return;
+    }
+    if (id === 'v76-puf-kiyas-tab') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var ws3 = document.getElementById('workspace');
+      if (ws3) {
+        ws3.querySelectorAll('.sub-tab').forEach(function (t) { t.classList.remove('active'); });
+        target.classList.add('active');
+        var listArea3 = ws3.querySelector('.article-list, .ref-table-wrap, .empty-state, .v104-blur-stage');
+        if (listArea3) {
+          listArea3.outerHTML = buildBlurredLockHtml('Karıştırılanlar Kıyas Tabloları', 'full', 'puf');
+        }
+      }
+      return;
+    }
+
+    /* 6) Fosforlu kalem, Not ekleme, Püf ekleme, Madde/Soru ekleme */
+    if (target.hasAttribute('data-hl-id') || target.hasAttribute('data-note-id') || target.hasAttribute('data-puf-id') ||
+        id === 'btn-add-article' || id === 'btn-add-question' ||
+        /fosforlu|not ekle|püf ekle|yeni madde|soru ekle/i.test(txt)) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      openBlurredPreviewModal('Fosforlu Kalem, Kişisel Not & İçerik Düzenleme', 'full', 'kesintisiz');
+      return;
+    }
+  }, true);
+
+  /* Görsel olarak kilitli kart ve butonları işaretle + Sınavcı özel sınav kutusunu flu örtü ile kapla */
+  function applyVisualLocks() {
+    var pkg = getPkg();
+    if (pkg === 'full' || pkg === 'locked') return;
+
+    var lockBtn = function (el, lbl) {
+      if (!el || el.dataset.v104VisLock) return;
+      el.dataset.v104VisLock = '1';
+      el.classList.add('v104-locked-btn');
+      if (lbl) el.textContent = lbl;
+    };
+
+    lockBtn(document.getElementById('btn-open-package'), '🔒 Yedekleme');
+    lockBtn(document.getElementById('v5-ai-hdr'), '🔒 Yapay Zeka');
+
+    var cSohbet = document.getElementById('card-sohbet');
+    if (cSohbet && !cSohbet.dataset.v104VisLock) {
+      cSohbet.dataset.v104VisLock = '1';
+      cSohbet.classList.add('v104-locked-card');
+      cSohbet.setAttribute('data-v104-badge', '🔒 FULL');
+    }
+
+    if (pkg === 'demo') {
+      lockBtn(document.getElementById('btn-global-concept-search'), '🔒 Kavram Ara');
+      var cDeneme = document.getElementById('card-deneme');
+      if (cDeneme && !cDeneme.dataset.v104VisLock) {
+        cDeneme.dataset.v104VisLock = '1';
+        cDeneme.classList.add('v104-locked-card');
+        cDeneme.setAttribute('data-v104-badge', '🔒 LIGHT/FULL');
+        var mDen = document.getElementById('metric-deneme');
+        if (mDen) mDen.textContent = '🔒 Light / Full';
+      }
+      var mSoh = document.getElementById('metric-sohbet');
+      if (mSoh) mSoh.textContent = '🔒 Full Pakette Açık';
+    }
+
+    var ws = document.getElementById('workspace');
+    if (!ws) return;
+
+    ws.querySelectorAll('button').forEach(function (b) {
+      var t = (b.textContent || '').trim();
+      var id = b.id || '';
+      if (b.hasAttribute('data-ai-explain') || b.hasAttribute('data-hl-id') || b.hasAttribute('data-note-id') || b.hasAttribute('data-puf-id') ||
+          id === 'btn-add-article' || id === 'btn-add-question' ||
+          /yz'ye|fosforlu|not ekle|püf ekle|yeni madde|soru ekle/i.test(t)) {
+        lockBtn(b);
+      }
+      if (pkg === 'demo') {
+        if (b.getAttribute('data-puf-tab') === 'cloze' || b.getAttribute('data-puf-tab') === 'table' ||
+            /boşluk|süreler & rakamlar/i.test(t)) {
+          lockBtn(b);
+        }
+      }
+    });
+
+    /* Sınavcı: Kaynak ve kategori seçerek sınav oluşturma alanını flu + kilitli örtü ile kapla */
+    var qzBox = ws.querySelector('#qz-source, #qz-leg, #qz-cat');
+    if (qzBox) {
+      var card = qzBox.closest('.article-card, .v74-box, .quiz-question-card') || qzBox.parentElement;
+      if (card && !card.dataset.v104QzLock) {
+        card.dataset.v104QzLock = '1';
+        card.style.position = 'relative';
+        card.style.overflow = 'hidden';
+        Array.prototype.slice.call(card.children).forEach(function (ch) {
+          ch.style.filter = 'blur(3.5px)';
+          ch.style.opacity = '0.52';
+          ch.style.pointerEvents = 'none';
+          ch.style.userSelect = 'none';
+        });
+        var veil = document.createElement('div');
+        veil.className = 'v104-blur-veil';
+        veil.innerHTML =
+          '<div class="v104-lock-box" style="padding:13px 16px;">' +
+            '<div class="v104-lock-ico" style="font-size:1.45rem;">🔒</div>' +
+            '<strong style="font-size:0.9rem;">Kaynak &amp; Kategori Seçerek Özel Sınav Oluşturma</strong>' +
+            '<p style="font-size:0.78rem;">İstediğiniz kanunu ve soru sayısını seçerek özel sınav başlatma özelliği Full pakette aktiftir.</p>' +
+            '<span class="v104-lock-pill">👑 Full Pakette Aktif</span>' +
+          '</div>';
+        card.appendChild(veil);
+      }
+    }
+  }
+
+  function bootGuard() {
+    applyVisualLocks();
+    if (typeof MutationObserver === 'function' && document.body) {
+      var sched = false;
+      var mo = new MutationObserver(function () {
+        if (sched) return;
+        sched = true;
+        requestAnimationFrame(function () { sched = false; applyVisualLocks(); });
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootGuard);
+  else bootGuard();
+})();
+</script>
 
 </body>
 </html>
