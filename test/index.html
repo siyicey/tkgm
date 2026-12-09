@@ -21497,5 +21497,116 @@
 })();
 </script>
 
+
+<script id="mr-v104-test-passwords-js">
+(function () {
+  'use strict';
+  if (window.__MR_V104_TEST_PW_INIT) return;
+  window.__MR_V104_TEST_PW_INIT = true;
+
+  var SESSION_KEY = 'mr_auth_session_v3';
+  var KEEP_KEY    = 'mr_auth_keep_v5';
+  var PERSIST_KEY = 'mr_auth_persist_v5';
+  var DISC_OK_KEY = 'mr_disclaimer_ok_v1';
+  var ADM_KEYS_LS = 'mr_v104_admin_keys_v1';
+
+  /* Kullanıcı adı: siyicey için 3 test şifresi:
+     - demo123  -> Demo Paket
+     - light123 -> Light Paket
+     - full123  -> Full Paket */
+  var TEST_PW_MAP = {
+    'demo123':  { pkg: 'demo',  role: 'demo',  mode: 'demo',   label: 'siyicey (Test · Demo)' },
+    'light123': { pkg: 'light', role: 'user',  mode: 'ticket', label: 'siyicey (Test · Light)' },
+    'full123':  { pkg: 'full',  role: 'admin', mode: 'ticket', label: 'siyicey (Test · Full)' }
+  };
+  var TEST_KC = "eBO8qcywC1lM1Ifqtmb9BYHDaJCgrFZShl_pTdYXOgw";
+  var TEST_KF = "Z3rN35Q5DfH-pPKDfsBxBe66vY5QXwd2szLv0GBNLd8";
+
+  function normU(s) {
+    return String(s || '').trim().replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i').toLowerCase();
+  }
+  function getDevId() {
+    try {
+      if (window.__MR_AUTH && typeof window.__MR_AUTH.getDeviceId === 'function') {
+        var d = window.__MR_AUTH.getDeviceId();
+        if (d) return String(d);
+      }
+    } catch (e) {}
+    try { return localStorage.getItem('mr_device_id_v1') || 'TEST-DEV'; } catch (e) { return 'TEST-DEV'; }
+  }
+
+  function bindTestPasswords() {
+    var form = document.getElementById('auth-form');
+    if (!form || form.dataset.v104TestPwBound) return;
+    form.dataset.v104TestPwBound = '1';
+
+    form.addEventListener('submit', function (ev) {
+      var uEl = document.getElementById('auth-username');
+      var pEl = document.getElementById('auth-password');
+      var cb  = document.getElementById('auth-accept-cb');
+      var err = document.getElementById('auth-error');
+      var uVal = normU(uEl ? uEl.value : '');
+      var pVal = String(pEl ? pEl.value : '').trim();
+
+      if (uVal !== 'siyicey' || !TEST_PW_MAP[pVal]) return;
+
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+
+      if (cb && !cb.checked) {
+        if (err) {
+          err.textContent = 'Devam etmek için bilgilendirme kutucuğunu işaretleyin.';
+          err.classList.add('show');
+        }
+        return;
+      }
+
+      var cfg = TEST_PW_MAP[pVal];
+      var keepCb = document.getElementById('auth-keep-cb');
+      var keepOpen = !!(keepCb && keepCb.checked);
+      var devId = getDevId();
+
+      var sessionObj = {
+        user: 'siyicey',
+        role: cfg.role,
+        pkg: cfg.pkg,
+        device: devId,
+        label: cfg.label,
+        mode: cfg.mode,
+        lid: 'TEST-' + cfg.pkg.toUpperCase(),
+        exp: 0,
+        kc: cfg.pkg === 'demo' ? '' : TEST_KC,
+        kf: cfg.pkg === 'full' ? TEST_KF : '',
+        ts: Date.now()
+      };
+
+      try {
+        localStorage.setItem(DISC_OK_KEY, '1');
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        if (keepOpen) {
+          localStorage.setItem(KEEP_KEY, '1');
+          localStorage.setItem(PERSIST_KEY, JSON.stringify(sessionObj));
+        } else {
+          localStorage.setItem(KEEP_KEY, '0');
+          localStorage.removeItem(PERSIST_KEY);
+        }
+        if (cfg.pkg === 'full') {
+          localStorage.setItem(ADM_KEYS_LS, JSON.stringify({ kc: TEST_KC, kf: TEST_KF }));
+        }
+      } catch (e) {}
+
+      window.location.reload();
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindTestPasswords);
+  } else {
+    bindTestPasswords();
+  }
+  setTimeout(bindTestPasswords, 200);
+})();
+</script>
+
 </body>
 </html>
