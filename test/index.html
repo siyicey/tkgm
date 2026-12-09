@@ -14155,23 +14155,19 @@
     }
   }, true);
 
-  /* 4. TAM SÜRÜMDE OTURUM SIZINTISI ANLIK KORUMASI (DEMO MODU HARİÇ) */
-  if (!document.body.classList.contains('mr-demo-mode')) {
-    try {
-      var sRaw = sessionStorage.getItem('mr_auth_session_v3');
-      if (sRaw) {
-        var sObj = JSON.parse(sRaw);
-        var uLow = String((sObj && sObj.user) || '').toLowerCase();
-        var dUp = String((sObj && sObj.device) || '').replace(/[\s_-]+/g, '').toUpperCase();
-        var uNorm = uLow.replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i').trim();
-        if (sObj && (String(sObj.mode || '').toLowerCase() === 'demo' || dUp === 'DEMO00' || uNorm === 'demo kullanici' || uNorm === 'demo kullanicisi' || uNorm === 'demo')) {
-          sessionStorage.removeItem('mr_auth_session_v3');
-          window.location.reload();
-          return;
-        }
+  /* 4. v104 ÇOKLU PAKET MİMARİSİNDE DAHİLİ DEMO TURU İZİNLİDİR (SADECE GEÇERSİZ DEMO00 SIZINTISI ENGELLENİR) */
+  try {
+    var sRaw = sessionStorage.getItem('mr_auth_session_v3');
+    if (sRaw) {
+      var sObj = JSON.parse(sRaw);
+      var dUp = String((sObj && sObj.device) || '').replace(/[\s_-]+/g, '').toUpperCase();
+      if (sObj && dUp === 'DEMO00') {
+        sessionStorage.removeItem('mr_auth_session_v3');
+        window.location.reload();
+        return;
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 
   function bootV72() {
     syncHeaderV72();
