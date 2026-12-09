@@ -11938,7 +11938,10 @@
       } catch (e) {}
     }
     if (!kc) {
-      if (isAdmin) return;
+      if (isAdmin) {
+        promptAdminKeySetupBanner();
+        return;
+      }
       forceKick('Paket çözme anahtarı eksik. Lütfen geçerli biletinizle yeniden giriş yapın.');
       return;
     }
@@ -12345,6 +12348,79 @@
     document.getElementById('v104-tg-cp-wa').onclick = function () { copyStr(lastWa, this, '📤 WhatsApp Mesajı Kopyala'); };
   }
 
+  function promptAdminKeySetupBanner() {
+    if (document.getElementById('v104-adm-key-setup')) return;
+    var el = document.createElement('div');
+    el.id = 'v104-adm-key-setup';
+    el.style.cssText = 'position:fixed;inset:0;z-index:8850;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,9,18,0.86);backdrop-filter:blur(8px);';
+    el.innerHTML =
+      '<div style="max-width:480px;width:100%;background:var(--bg-panel);color:var(--text-main);border:1.5px solid var(--violet);border-radius:16px;padding:22px;box-shadow:0 22px 54px rgba(0,0,0,0.65);">' +
+        '<div style="font-size:2rem;text-align:center;margin-bottom:6px;">👑</div>' +
+        '<strong style="display:block;text-align:center;font-size:1.04rem;margin-bottom:8px;">Hoş Geldiniz Siyicey · Full Yönetici Kurulumu</strong>' +
+        '<p class="text-muted" style="font-size:0.83rem;line-height:1.55;margin-bottom:12px;">Klasik yönetici şifreniz doğrulandı. <strong>100 şifreli mevzuat</strong> ve <strong>Full modüllerini</strong> (Yapay Zeka, Sohbet Robotu, Harç, Hisse) bu tarayıcıya kalıcı olarak bağlamak için <code>yonetici-gizli-anahtar-v104.json</code> dosyanızı <strong>1 kez</strong> seçin. Sonraki tüm girişlerinizde otomatik açılacaktır.</p>' +
+        '<input type="file" id="v104-adm-setup-file" accept=".json,application/json" style="display:none;">' +
+        '<div class="flex-row" style="justify-content:center;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-sm btn-solid-violet" id="v104-adm-setup-pick">📂 Anahtar Dosyasını Seç (.json)</button>' +
+          '<button type="button" class="btn btn-sm" id="v104-adm-setup-skip">Şimdilik Geç</button>' +
+        '</div>' +
+        '<div id="v104-adm-setup-msg" style="margin-top:10px;font-size:0.79rem;text-align:center;"></div>' +
+      '</div>';
+    document.body.appendChild(el);
+    var fIn = document.getElementById('v104-adm-setup-file');
+    var pBtn = document.getElementById('v104-adm-setup-pick');
+    var sBtn = document.getElementById('v104-adm-setup-skip');
+    var mEl = document.getElementById('v104-adm-setup-msg');
+    if (pBtn && fIn) pBtn.onclick = function () { fIn.click(); };
+    if (sBtn) sBtn.onclick = function () { el.remove(); };
+    if (fIn) {
+      fIn.onchange = function () {
+        var file = fIn.files && fIn.files[0];
+        if (!file) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var parsed = JSON.parse(String(rd.result || ''));
+            var privJwk = parsed.imzalama_ozel_anahtari_jwk || parsed.privJwk;
+            var pa = parsed.paket_anahtarlari || parsed;
+            var kc = pa.kc_content || pa.kc || '';
+            var kf = pa.kf_full || pa.kf || '';
+            if (!kc || !kf) throw new Error('Dosyada kc_content / kf_full anahtarları bulunamadı.');
+            localStorage.setItem(ADM_KEYS_LS, JSON.stringify({ privJwk: privJwk || null, kc: kc, kf: kf }));
+            if (mEl) { mEl.style.color = 'var(--emerald)'; mEl.textContent = '✓ Anahtarlar kaydedildi, 100 mevzuat ve Full modüller açılıyor...'; }
+            setTimeout(function () { window.location.reload(); }, 450);
+          } catch (err) {
+            if (mEl) { mEl.style.color = 'var(--danger)'; mEl.textContent = 'Hata: ' + escErr(err); }
+          }
+        };
+        rd.readAsText(file, 'utf-8');
+      };
+    }
+  }
+
+  /* Klasik kullanıcı adı/şifre ile giriş yapıldığında (sayfa yenilenmeden) paket durumunu ve rozeti anında güncelle */
+  function watchClassicLoginTransition() {
+    var prevPkg = document.documentElement.getAttribute('data-mr-pkg') || 'locked';
+    setInterval(function () {
+      var sObj = null;
+      try { sObj = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) {}
+      if (!sObj) return;
+      var isAdmin = (sObj.role === 'admin' || normUser(sObj.user) === 'siyicey');
+      var curPkg = isAdmin ? 'full' : (sObj.mode === 'demo' || sObj.role === 'demo' || sObj.pkg === 'demo' ? 'demo' : (sObj.pkg === 'light' ? 'light' : 'full'));
+      if (curPkg !== prevPkg) {
+        if (prevPkg === 'demo' && curPkg !== 'demo') {
+          window.location.reload();
+          return;
+        }
+        prevPkg = curPkg;
+        document.documentElement.setAttribute('data-mr-pkg', curPkg);
+        var oldPill = document.getElementById('v65-exp-pill');
+        if (oldPill) oldPill.remove();
+        verifyActiveSessionAndDecorate();
+        hydrateEncryptedPackagesIfNeeded();
+      }
+    }, 350);
+  }
+
   function verifyActiveSessionAndDecorate() {
     var sObj = null;
     try { sObj = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) {}
@@ -12404,6 +12480,7 @@
 
   function boot() {
     mountTicketUI();
+    watchClassicLoginTransition();
     var sObj = null;
     try { sObj = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) {}
     if (sObj) {
@@ -14259,57 +14336,7 @@
     var cb = document.getElementById('auth-accept-cb');
     if (eye) eye.setAttribute('tabindex', '-1');
 
-    if (uIn && !uIn.dataset.v74Tab) {
-      uIn.dataset.v74Tab = '1';
-      uIn.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab' && !e.shiftKey) {
-          var pw = document.getElementById('auth-password');
-          if (pw && pw.offsetParent !== null) {
-            e.preventDefault();
-            e.stopPropagation();
-            pw.focus();
-            try { pw.select(); } catch (err) {}
-          }
-        }
-      }, true);
-    }
-    if (pIn && !pIn.dataset.v74Tab) {
-      pIn.dataset.v74Tab = '1';
-      pIn.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab') {
-          if (e.shiftKey) {
-            var us = document.getElementById('auth-username');
-            if (us && us.offsetParent !== null) {
-              e.preventDefault();
-              e.stopPropagation();
-              us.focus();
-            }
-          } else if (sub && sub.offsetParent !== null) {
-            e.preventDefault();
-            e.stopPropagation();
-            sub.focus();
-          }
-        }
-      }, true);
-    }
-    if (cb && !cb.dataset.v74Tab) {
-      cb.dataset.v74Tab = '1';
-      cb.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab' && !e.shiftKey) {
-          var us = document.getElementById('auth-username');
-          var tTa = document.getElementById('v65-ticket-input');
-          if (us && us.offsetParent !== null) {
-            e.preventDefault();
-            e.stopPropagation();
-            us.focus();
-          } else if (tTa && tTa.offsetParent !== null) {
-            e.preventDefault();
-            e.stopPropagation();
-            tTa.focus();
-          }
-        }
-      }, true);
-    }
+    /* Tab akışı merkezi v104 klavye motoruna devredildi */
   }
 
   /* ==================== 2. BIGINT KESİN KESİR MOTORU ==================== */
@@ -20186,6 +20213,38 @@
     return Array.prototype.slice.call(container.querySelectorAll(sel)).filter(isVisibleEl);
   }
 
+  function bindAuthGateTabDirect() {
+    var gate = document.getElementById('auth-gate');
+    if (!gate || gate.dataset.v104DirectTab) return;
+    gate.dataset.v104DirectTab = '1';
+    gate.addEventListener('keydown', function (e) {
+      var isTab = (e.key === 'Tab' || e.code === 'Tab' || e.keyCode === 9);
+      if (!isTab) return;
+      var activeEl = document.activeElement;
+      var tPanel = document.getElementById('v65-ticket-panel');
+      var isTicketMode = !!(tPanel && tPanel.classList.contains('active'));
+      var candidateIds = isTicketMode
+        ? ['auth-accept-cb', 'v104-demo-tour-btn', 'v65-ticket-input', 'v65-keep-cb', 'v65-ticket-submit']
+        : ['auth-accept-cb', 'v104-demo-tour-btn', 'auth-username', 'auth-password', 'auth-keep-cb', 'auth-submit-btn'];
+      var seq = [];
+      candidateIds.forEach(function (id) {
+        var n = document.getElementById(id);
+        if (!n || n.disabled) return;
+        var st = window.getComputedStyle(n);
+        if (!st || st.display === 'none' || st.visibility === 'hidden') return;
+        var r = n.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) seq.push(n);
+      });
+      if (seq.length > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        stepFocus(seq, activeEl, e.shiftKey);
+      }
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindAuthGateTabDirect);
+  else bindAuthGateTabDirect();
+
   function isAuthGateVisible() {
     var gate = document.getElementById('auth-gate');
     if (!gate || gate.classList.contains('hidden')) return false;
@@ -20231,7 +20290,7 @@
     if (isAuthGateVisible()) {
       if (isEnter && activeEl && activeEl.id === 'auth-username') {
         var pw0 = document.getElementById('auth-password');
-        if (pw0 && isVisibleEl(pw0) && !pw0.value) {
+        if (pw0 && !pw0.disabled && !pw0.value) {
           e.preventDefault();
           e.stopPropagation();
           focusAndSelect(pw0);
@@ -20240,21 +20299,24 @@
       }
       if (!isTab) return;
 
-      var formVisible = isVisibleEl(document.getElementById('auth-form'));
-      var cb = document.getElementById('auth-accept-cb');
+      var gate = document.getElementById('auth-gate');
+      var tPanel = document.getElementById('v65-ticket-panel');
+      var isTicketMode = !!(tPanel && tPanel.classList.contains('active'));
+      var candidateIds = isTicketMode
+        ? ['auth-accept-cb', 'v104-demo-tour-btn', 'v65-ticket-input', 'v65-keep-cb', 'v65-ticket-submit']
+        : ['auth-accept-cb', 'v104-demo-tour-btn', 'auth-username', 'auth-password', 'auth-keep-cb', 'auth-submit-btn'];
+
       var seq = [];
-      if (formVisible) {
-        if (cb && isVisibleEl(cb) && (!cb.checked || activeEl === cb)) seq.push(cb);
-        ['auth-username', 'auth-password', 'auth-submit-btn'].forEach(function (id) {
-          var n = document.getElementById(id);
-          if (n && isVisibleEl(n)) seq.push(n);
-        });
-      } else {
-        if (cb && isVisibleEl(cb) && (!cb.checked || activeEl === cb)) seq.push(cb);
-        ['v65-ticket-input', 'v65-keep-cb', 'v65-ticket-submit'].forEach(function (id) {
-          var n = document.getElementById(id);
-          if (n && isVisibleEl(n)) seq.push(n);
-        });
+      candidateIds.forEach(function (id) {
+        var n = document.getElementById(id);
+        if (!n || n.disabled) return;
+        var st = window.getComputedStyle(n);
+        if (!st || st.display === 'none' || st.visibility === 'hidden') return;
+        var r = n.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) seq.push(n);
+      });
+      if (!seq.length && gate) {
+        seq = getFocusableList(gate);
       }
       if (seq.length > 0) {
         e.preventDefault();
