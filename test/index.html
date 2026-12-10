@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MEVZUAT KOKPİTİ // v219 Çevrim Dışı Çalışma Sistemi</title>
+  <title>MEVZUAT KOKPİTİ // v220 Çevrim Dışı Çalışma Sistemi</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="mr-theme-color" content="#111d36">
   <meta name="mobile-web-app-capable" content="yes">
@@ -4962,6 +4962,108 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px;
 }
 
+  
+/* ==================== v220: TTS MODAL ÜSTÜ · iPAD FLU KORUMA · iPHONE 657 OOM FİX · TEK DS KUTUSU · 2 SATIR YATAY BAŞLIK ==================== */
+
+/* #3: Döner Sermaye & Damga Vergisi Birleşik Alt Kutuları */
+.mali-sub-box {
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 8px;
+}
+
+/* #4: Sesli Dinleme Çubuğu Her Zaman Modalların ÜSTÜNDE Görünür (Flu Arkasında Kalmaz!) */
+#tts-bar {
+  z-index: 4200 !important;
+}
+body.modal-open #tts-bar {
+  bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* #5 & #6: iOS/iPadOS WebKit GPU Bellek & Flu Koruma (657 Sayılı Kanun 376 bölümde çökme ve tablet flu kaybı KESİN FİX!) */
+.card.mev-sec-card,
+.full-doc-paper .full-doc-sec,
+html[data-theme="ipados"] .card.mev-sec-card,
+html[data-theme="ipados"] .full-doc-paper .full-doc-sec {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+html[data-theme="ipados"] .card.mev-sec-card,
+html[data-theme="ipados"] .full-doc-paper .full-doc-sec {
+  background-color: rgba(24, 28, 36, 0.72) !important;
+}
+
+/* Modal Açıkken Arka Plan Flu Efekti ASLA Kaybolmaz (Tek Geçişli GPU Blur + Okunaklı Modal Yüzeyi) */
+body.modal-open .app-shell {
+  filter: blur(8px) brightness(0.84);
+  transition: filter 0.16s ease;
+}
+.modal-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(4, 9, 20, 0.42) !important;
+}
+html[data-light="1"] .modal-backdrop {
+  background: rgba(15, 23, 42, 0.24) !important;
+}
+html[data-theme="ipados"] .modal-backdrop {
+  background: rgba(2, 4, 8, 0.42) !important;
+}
+html[data-theme="ipados"] .modal-box {
+  background-color: rgba(20, 24, 32, 0.86) !important;
+}
+.modal-box {
+  background-color: rgba(16, 26, 50, 0.88) !important;
+}
+html[data-theme="zumrut"] .modal-box { background-color: rgba(12, 36, 30, 0.88) !important; }
+html[data-theme="ametist"] .modal-box { background-color: rgba(28, 19, 58, 0.88) !important; }
+html[data-theme="kehribar"] .modal-box { background-color: rgba(40, 18, 25, 0.88) !important; }
+html[data-light="1"] .modal-box { background-color: rgba(248, 251, 255, 0.90) !important; }
+html[data-theme="seffaf"] .modal-box { background-color: rgba(240, 247, 255, 0.86) !important; }
+
+/* #7: Yatayda ve Geniş Ekranda Mevzuat Başlığı Kesin 2 Kompakt Satır (Tam Metin | Madde Madde Rozetlerle Aynı Satırda!) */
+@media (min-width: 560px) {
+  .doc-banner-sticky {
+    gap: 5px !important;
+    padding: 8px 12px !important;
+  }
+  .doc-banner-title {
+    -webkit-line-clamp: 1 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+  .doc-banner-meta {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .doc-banner-meta > .row {
+    flex-wrap: nowrap !important;
+    min-width: 0;
+    overflow: hidden;
+    gap: 4px !important;
+  }
+  .doc-banner-meta .badge {
+    font-size: 0.67rem !important;
+    padding: 2px 7px !important;
+    white-space: nowrap !important;
+  }
+  .doc-banner-meta .view-mode-seg {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .doc-banner-meta .vm-btn {
+    padding: 3px 8px !important;
+    font-size: 0.69rem !important;
+  }
+}
+
   </style>
 </head>
 <body class="auth-locked">
@@ -4970,7 +5072,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-label="Kullanıcı Girişi">
     <div class="auth-card">
       <div style="text-align:center;margin-bottom:10px">
-        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v219</span>
+        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v220</span>
         <h1 style="font-size:1.38rem;font-weight:900;letter-spacing:0.04em;color:#f8fafc">MEVZUAT KOKPİTİ</h1>
         <div class="muted" style="font-size:0.78rem;margin-top:3px">100 Tam Metin Mevzuat · 509 Püf Kartı · 438 Soru · 8 Deneme</div>
       </div>
@@ -6505,12 +6607,14 @@ window.MR_SYN_GROUPS = [
     box.style.maxWidth = isFixed ? '' : ((maxW || 820) + 'px');
     box.innerHTML = html;
     bd.classList.add('open');
+    document.body.classList.add('modal-open');
     closeContextMenu();
   }
 
   function closeModal() {
     var bd = document.getElementById('modal-backdrop');
     if (bd) bd.classList.remove('open');
+    document.body.classList.remove('modal-open');
   }
 
   /* ---------------- MERKEZİ BAĞLAM MENÜSÜ (SAĞ TIK + ⋮ İKONU) ---------------- */
@@ -6564,8 +6668,25 @@ window.MR_SYN_GROUPS = [
       ctxBd.classList.add('open');
       if (!ctxBd._bound) {
         ctxBd._bound = true;
-        ctxBd.addEventListener('pointerdown', function (ev) { ev.preventDefault(); ev.stopPropagation(); closeContextMenu(); });
-        ctxBd.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); closeContextMenu(); });
+        function swallowOnly(ev) { ev.preventDefault(); ev.stopPropagation(); }
+        function closeAndGuard(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window._mrCtxBlockUntil = Date.now() + 380;
+          setTimeout(closeContextMenu, 0);
+        }
+        ctxBd.addEventListener('pointerdown', swallowOnly);
+        ctxBd.addEventListener('mousedown', swallowOnly);
+        ctxBd.addEventListener('touchstart', swallowOnly, { passive: false });
+        ctxBd.addEventListener('pointerup', closeAndGuard);
+        ctxBd.addEventListener('click', closeAndGuard);
+        ctxBd.addEventListener('contextmenu', closeAndGuard);
+        document.addEventListener('click', function (ev) {
+          if (window._mrCtxBlockUntil && Date.now() < window._mrCtxBlockUntil) {
+            ev.preventDefault();
+            ev.stopPropagation();
+          }
+        }, true);
       }
     }
     m.querySelectorAll('[data-ctx-i]').forEach(function (btn) {
@@ -6837,7 +6958,7 @@ window.MR_SYN_GROUPS = [
     opts = opts || {};
     var resetProgress = opts.resetProgress !== false;
     try {
-      var buildStamp = todayIso() + '-v219-' + Date.now().toString(36);
+      var buildStamp = todayIso() + '-v220-' + Date.now().toString(36);
 
       /* 1) Blocklist & Özel Kullanıcılar */
       var blArr = Array.isArray(opts.blocklist) ? opts.blocklist : getBlocklist();
@@ -6947,7 +7068,7 @@ window.MR_SYN_GROUPS = [
       if (elEx) elEx.textContent = safeJsonForScript(examsCopy);
 
       var htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-      var fname = 'mevzuat-kokpiti-v219-' + todayIso() + '.html';
+      var fname = 'mevzuat-kokpiti-v220-' + todayIso() + '.html';
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }));
       a.download = fname;
@@ -7619,7 +7740,9 @@ window.MR_SYN_GROUPS = [
           var secTitle = ed.title !== undefined ? ed.title : (sec.title || '');
           var secText = ed.text !== undefined ? ed.text : (sec.text || '');
           var secLabel = sec.label || ('Bölüm ' + (idx + 1));
-          var bodyHtml = MR.highlightText(secText, { query: mevState.highlightQuery });
+          var isHugeDoc = sections.length > 150;
+          var nearJump = (typeof jumpSecIdx === 'number') ? (Math.abs(idx - jumpSecIdx) <= 18) : (idx < 35);
+          var bodyHtml = MR.highlightText(secText, { query: mevState.highlightQuery, highlights: (!isHugeDoc || nearJump) });
           var headText = (secTitle && secText.trim().slice(0, 24).toLowerCase().indexOf(secLabel.toLowerCase()) === 0)
             ? secTitle
             : (secLabel + (secTitle ? ' — ' + secTitle : ''));
@@ -7639,7 +7762,9 @@ window.MR_SYN_GROUPS = [
         var secTitle = ed.title !== undefined ? ed.title : (sec.title || '');
         var secText = ed.text !== undefined ? ed.text : (sec.text || '');
         var secLabel = sec.label || ('Bölüm ' + (idx + 1));
-        var bodyHtml = MR.highlightText(secText, { query: mevState.highlightQuery });
+        var isHugeDoc = sections.length > 150;
+          var nearJump = (typeof jumpSecIdx === 'number') ? (Math.abs(idx - jumpSecIdx) <= 18) : (idx < 35);
+          var bodyHtml = MR.highlightText(secText, { query: mevState.highlightQuery, highlights: (!isHugeDoc || nearJump) });
         return '<article class="card mev-sec-card" id="mev-sec-' + idx + '" data-sec-idx="' + idx + '">' +
           '<div class="card-head">' +
             '<div class="card-meta"><span class="badge badge-accent badge-mono">' + esc(secLabel) + '</span>' +
@@ -10665,7 +10790,7 @@ window.MR_SYN_GROUPS = [
         '<div class="calc-grid">' +
           '<div>' +
             '<div class="calc-screen calc-screen-fixed">' +
-              '<input type="text" class="input mono" id="calc-in" value="' + esc(toolsState.calcExpr) + '" placeholder="İşlem yazın (örn: 1/3 + 1/4)..." style="border:none;background:transparent;padding:0;height:28px;line-height:28px;font-size:1.02rem;font-weight:750">' +
+              '<input type="text" class="input mono" id="calc-in" value="' + esc(toolsState.calcExpr) + '" placeholder="" style="border:none;background:transparent;padding:0;height:28px;line-height:28px;font-size:1.02rem;font-weight:750">' +
               '<div class="calc-res calc-res-fixed" id="calc-res">' + esc(resStr) + '</div>' +
               '<div class="muted mono calc-sub-fixed" id="calc-sub">' + esc(subStr) + '</div>' +
             '</div>' +
@@ -10694,34 +10819,39 @@ window.MR_SYN_GROUPS = [
             '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="ds-en"' + (toolsState.dsEnabled ? ' checked' : '') + '><span>🏛 Döner Sermaye</span></label>' +
           '</div>' +
 
-          '<div class="grid-4" style="padding:8px 0;border-top:1px dashed var(--glass-border);border-bottom:1px dashed var(--glass-border);margin-bottom:8px">' +
-            '<div><label class="muted">Damga (‰)</label><input type="number" class="input mono" id="dv-rate" value="' + toolsState.damgaRate + '" min="0" step="0.01"' + (!toolsState.damgaEnabled ? ' disabled' : '') + '></div>' +
-            '<div><label class="muted">DS Taban (₺)</label><input type="number" class="input mono" id="ds-base" value="' + toolsState.dsBase + '" min="0" step="1"' + (!toolsState.dsEnabled ? ' disabled' : '') + '></div>' +
-            '<div><label class="muted">Yöresel Katsayı</label><input type="number" class="input mono" id="ds-coeff" value="' + toolsState.dsCoeff + '" min="0" step="0.25"' + (!toolsState.dsEnabled ? ' disabled' : '') + '></div>' +
-            '<div><label class="muted">İşlem Çarpanı</label><select class="select" id="ds-mult"' + (!toolsState.dsEnabled ? ' disabled' : '') + '>' +
-              '<option value="1"' + (toolsState.dsMult === 1 ? ' selected' : '') + '>1× Normal</option>' +
-              '<option value="2"' + (toolsState.dsMult === 2 ? ' selected' : '') + '>2× Yetki Dışı</option>' +
-              '<option value="3"' + (toolsState.dsMult === 3 ? ' selected' : '') + '>3× Yabancı</option>' +
-              '<option value="0"' + (toolsState.dsMult === 0 ? ' selected' : '') + '>0× Muaf</option>' +
-            '</select></div>' +
-          '</div>' +
-
-          (toolsState.damgaEnabled || toolsState.dsEnabled ? (
-            '<div class="row" style="gap:6px;margin-bottom:6px;align-items:center">' +
-              (toolsState.damgaEnabled ? '<label class="mali-toggle-row" style="margin:0;flex:1;min-width:200px"><input type="checkbox" id="dv-ex"' + (toolsState.damgaExempt ? ' checked' : '') + '><span>' + esc(dRule.exemptLabel) + '</span></label>' : '') +
-              (toolsState.damgaEnabled && dRule.hasStopaj ? '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="dv-stopaj"' + (toolsState.damgaStopaj ? ' checked' : '') + '><span>%20 Stopaj Brüt (×1,25)</span></label>' : '') +
-              (toolsState.dsEnabled ? '<div style="width:128px"><label class="muted">İlave DS (₺)</label><input type="number" class="input mono" id="ds-extra" value="' + toolsState.dsExtra + '" min="0" step="10"></div>' : '') +
+          (toolsState.damgaEnabled ? (
+            '<div class="mali-sub-box">' +
+              '<div class="row" style="gap:8px;align-items:end">' +
+                '<div style="width:110px"><label class="muted">Damga (‰)</label><input type="number" class="input mono" id="dv-rate" value="' + toolsState.damgaRate + '" min="0" step="0.01"></div>' +
+                '<label class="mali-toggle-row" style="margin:0;flex:1;min-width:190px"><input type="checkbox" id="dv-ex"' + (toolsState.damgaExempt ? ' checked' : '') + '><span>' + esc(dRule.exemptLabel) + '</span></label>' +
+                (dRule.hasStopaj ? '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="dv-stopaj"' + (toolsState.damgaStopaj ? ' checked' : '') + '><span>%20 Stopaj Brüt (×1,25)</span></label>' : '') +
+              '</div>' +
             '</div>'
           ) : '') +
 
           (toolsState.dsEnabled ? (
-            '<div class="between" style="margin:6px 0 8px;gap:6px">' +
-              '<div class="row" style="gap:4px"><span class="muted" style="font-size:0.70rem">Yöresel Katsayı:</span>' +
+            '<div class="mali-sub-box">' +
+              '<div class="between" style="margin-bottom:6px">' +
+                '<strong style="font-size:0.76rem;color:var(--accent-text)">🏛 Döner Sermaye Ayarları</strong>' +
+                '<a class="btn btn-xs" href="https://www.tkgm.gov.tr/doner-sermaye-ucretleri" target="_blank" rel="noopener" title="TKGM Güncel Döner Sermaye Tarifesi">🌐 Güncel Tarife ↗</a>' +
+              '</div>' +
+              '<div class="grid-4" style="margin-bottom:7px">' +
+                '<div><label class="muted">Esas Gösterge (₺)</label><input type="number" class="input mono" id="ds-base" value="' + toolsState.dsBase + '" min="0" step="1"></div>' +
+                '<div><label class="muted">Yöresel Katsayı</label><input type="number" class="input mono" id="ds-coeff" value="' + toolsState.dsCoeff + '" min="0" step="0.25"></div>' +
+                '<div><label class="muted">İşlem Çarpanı</label><select class="select" id="ds-mult">' +
+                  '<option value="1"' + (toolsState.dsMult === 1 ? ' selected' : '') + '>1× Normal</option>' +
+                  '<option value="2"' + (toolsState.dsMult === 2 ? ' selected' : '') + '>2× Yetki Dışı</option>' +
+                  '<option value="3"' + (toolsState.dsMult === 3 ? ' selected' : '') + '>3× Yabancı</option>' +
+                  '<option value="0"' + (toolsState.dsMult === 0 ? ' selected' : '') + '>0× Muaf</option>' +
+                '</select></div>' +
+                '<div><label class="muted">İlave DS (₺)</label><input type="number" class="input mono" id="ds-extra" value="' + toolsState.dsExtra + '" min="0" step="10"></div>' +
+              '</div>' +
+              '<div class="row" style="gap:4px">' +
+                '<span class="muted" style="font-size:0.70rem">Hızlı Katsayı:</span>' +
                 [1, 1.5, 2, 2.5, 3].map(function (c) {
                   return '<button type="button" class="btn btn-xs ' + (Math.abs(toolsState.dsCoeff - c) < 0.01 ? 'btn-primary' : '') + '" data-ds-coeff="' + c + '">' + String(c).replace('.', ',') + '×</button>';
                 }).join('') +
               '</div>' +
-              '<a class="btn btn-xs" href="https://www.tkgm.gov.tr/doner-sermaye-ucretleri" target="_blank" rel="noopener" title="TKGM Güncel Döner Sermaye Tarifesi">🌐 Güncel Tarife ↗</a>' +
             '</div>'
           ) : '') +
           '<div id="harc-out">' + computeHarcOutputHtml() + '</div>' +
