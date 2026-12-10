@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MEVZUAT KOKPİTİ // v215 Çevrim Dışı Çalışma Sistemi</title>
+  <title>MEVZUAT KOKPİTİ // v216 Çevrim Dışı Çalışma Sistemi</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="mr-theme-color" content="#111d36">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Mevzuat Kokpiti">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <script src="./pdf.min.js"></script>
@@ -4397,6 +4397,221 @@ html[data-theme="ipados"] .top-btn {
   box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
+  
+/* ==================== v216: SIFIR ZIPLAMA · TEK SATIR AYARLAR · 2 SATIR HİSSE · GHOST VURGU FİX · SORU SEÇ · ALT BOŞLUK & ÜST BUĞU FİX ==================== */
+
+/* #1: Hesap Makinesi Sabit Ekran Yüksekliği (Sonuç Değişince ASLA Zıplamaz!) */
+.calc-screen-fixed {
+  overflow: hidden;
+  padding: 10px 13px !important;
+}
+.calc-res-fixed {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  line-height: 36px !important;
+  margin-top: 4px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  scrollbar-width: none;
+}
+.calc-res-fixed::-webkit-scrollbar { display: none; }
+.calc-sub-fixed {
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  line-height: 20px !important;
+  text-align: right !important;
+  font-size: 0.72rem !important;
+  white-space: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+}
+.calc-sub-fixed::-webkit-scrollbar { display: none; }
+
+/* #2: Hisse / Miras / Süre Sonuç Alanı Sabit Yükseklik & Kaydırma Zıplama Engeli */
+.modal-body {
+  overflow-anchor: none;
+}
+.stable-out {
+  min-height: 185px;
+  overflow-anchor: none;
+}
+
+/* #3: Ayarlar Alt Sekmeleri Tek Satırda Tam Sığar (Tema · Yedek · Yapay Zeka · Yönetici) */
+.modal-subtabs.single-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 4px !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+.modal-subtabs.single-row::-webkit-scrollbar { display: none; }
+.modal-subtabs.single-row .tab-btn {
+  flex: 1 1 0;
+  justify-content: center;
+  padding: 6px 6px !important;
+  font-size: 0.75rem !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+  min-width: max-content;
+}
+@media (max-width: 460px) {
+  .modal-subtabs.single-row .tab-btn {
+    padding: 6px 4px !important;
+    font-size: 0.70rem !important;
+    gap: 3px !important;
+  }
+}
+
+/* #4: Hisse / Miras / Süre Alt Sekmeleri Tam 2 Satır (3'lü Eşit Izgara) */
+.extra-tab-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.extra-tab-row .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 4px !important;
+  min-height: 31px;
+  font-size: 0.74rem !important;
+  gap: 4px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.extra-tab-row.sub .btn {
+  min-height: 28px;
+  padding: 4px 4px !important;
+  font-size: 0.71rem !important;
+}
+@media (max-width: 420px) {
+  .extra-tab-row { gap: 4px; }
+  .extra-tab-row .btn { font-size: 0.69rem !important; padding: 5px 3px !important; }
+  .extra-tab-row.sub .btn { font-size: 0.66rem !important; }
+}
+
+/* #6: Sınav / Deneme Şıklarında Dokunmatik Hayalet Vurgu (Ghost Hover/Focus) KESİN İPTAL */
+@media (hover: none), (pointer: coarse) {
+  .opt-btn:not(.selected):not(.correct):not(.wrong):hover,
+  .opt-btn:not(.selected):not(.correct):not(.wrong):focus {
+    background: var(--glass-card) !important;
+    border-color: var(--glass-border-strong) !important;
+    color: var(--text-main) !important;
+    transform: none !important;
+    box-shadow:
+      0 3px 0 var(--glass-lip),
+      0 6px 14px -6px rgba(0, 0, 0, 0.36),
+      inset 0 1.5px 0 var(--glass-bevel-top) !important;
+  }
+  .opt-btn:not(.selected):not(.correct):not(.wrong):focus-visible {
+    outline: none !important;
+  }
+}
+
+/* #7: Dikey Modda "Soru Seç" Paneli Tüm Soruları (1–80) Kesilmeden & Kaydırılabilir Gösterir */
+@media (max-width: 1024px) {
+  .exam-col.col-map.mobile-open {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    top: max(66px, calc(env(safe-area-inset-top, 0px) + 56px)) !important;
+    bottom: max(106px, calc(env(safe-area-inset-bottom, 0px) + 96px)) !important;
+    height: auto !important;
+    max-height: none !important;
+    z-index: 2950 !important;
+    overflow: hidden !important;
+    padding: 12px 12px 10px !important;
+    background: var(--glass-surface-strong) !important;
+    border: 1.5px solid var(--accent) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+  }
+  .exam-col.col-map.mobile-open .exam-col-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 2px 2px 10px !important;
+  }
+  .exam-col.col-map.mobile-open .q-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .exam-col.col-map.mobile-open .q-grid.dense-map {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .exam-col.col-map.mobile-open .q-grid.dense-map .q-pill {
+    height: 32px !important;
+    font-size: 0.74rem !important;
+    border-radius: 7px !important;
+  }
+}
+
+/* #8: iOS PWA & Safari — Alt Boşluk SIFIR, Üst Taraf Net & Buğusuz */
+html {
+  height: 100% !important;
+  min-height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+}
+body {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: hidden;
+}
+.app-shell {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topbar {
+  padding-top: max(7px, env(safe-area-inset-top, 0px)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--glass-surface-strong) !important;
+}
+html[data-theme="ipados"] .topbar {
+  background: rgba(18, 21, 28, 0.86) !important;
+}
+html[data-club="1"] .topbar {
+  background: var(--topbar-bg) !important;
+}
+.footer-dock {
+  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+}
+@media (display-mode: standalone) {
+  .footer-dock {
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+html.is-standalone .footer-dock {
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
   </style>
 </head>
 <body class="auth-locked">
@@ -4405,7 +4620,7 @@ html[data-theme="ipados"] .top-btn {
   <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-label="Kullanıcı Girişi">
     <div class="auth-card">
       <div style="text-align:center;margin-bottom:10px">
-        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v215</span>
+        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v216</span>
         <h1 style="font-size:1.38rem;font-weight:900;letter-spacing:0.04em;color:#f8fafc">MEVZUAT KOKPİTİ</h1>
         <div class="muted" style="font-size:0.78rem;margin-top:3px">100 Tam Metin Mevzuat · 509 Püf Kartı · 438 Soru · 8 Deneme</div>
       </div>
@@ -4993,10 +5208,10 @@ window.MR_SYN_GROUPS = [
         if (ih && (ih - vh) > 130) kbOpen = true;
       }
       document.documentElement.classList.toggle('kb-open', kbOpen);
-      var h = ih ? Math.min(ih, vh || ih) : vh;
-      if (h && h > 220) {
-        document.documentElement.style.setProperty('--app-h', h + 'px');
-        document.documentElement.style.setProperty('--vv-h', (vh || h) + 'px');
+      if (kbOpen && vh > 220) {
+        document.documentElement.style.setProperty('--vv-h', vh + 'px');
+      } else {
+        document.documentElement.style.removeProperty('--vv-h');
       }
     } catch (e) {}
   }
@@ -5023,7 +5238,7 @@ window.MR_SYN_GROUPS = [
         fresh.setAttribute('content', t.themeColor);
         document.head.appendChild(fresh);
         var appleBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-        if (appleBar) appleBar.setAttribute('content', useDarkChrome ? 'black-translucent' : 'default');
+        if (appleBar) appleBar.setAttribute('content', 'default');
       } catch (e) {}
     }
     if (save !== false) {
@@ -6033,7 +6248,7 @@ window.MR_SYN_GROUPS = [
     opts = opts || {};
     var resetProgress = opts.resetProgress !== false;
     try {
-      var buildStamp = todayIso() + '-v215-' + Date.now().toString(36);
+      var buildStamp = todayIso() + '-v216-' + Date.now().toString(36);
 
       /* 1) Blocklist & Özel Kullanıcılar */
       var blArr = Array.isArray(opts.blocklist) ? opts.blocklist : getBlocklist();
@@ -6143,7 +6358,7 @@ window.MR_SYN_GROUPS = [
       if (elEx) elEx.textContent = safeJsonForScript(examsCopy);
 
       var htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-      var fname = 'mevzuat-kokpiti-v215-' + todayIso() + '.html';
+      var fname = 'mevzuat-kokpiti-v216-' + todayIso() + '.html';
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }));
       a.download = fname;
@@ -7204,21 +7419,14 @@ window.MR_SYN_GROUPS = [
     var bodyHtml = '';
 
     if (pufState.tab === 'tekrar') {
-      var cats = ['Tümü'], legs = ['Tümü'];
-      arts.forEach(function (a) {
-        if (a.category && cats.indexOf(a.category) === -1) cats.push(a.category);
-        if (a.legislation && (pufState.cat === 'Tümü' || a.category === pufState.cat) && legs.indexOf(a.legislation) === -1) legs.push(a.legislation);
-      });
-      if (!pufState.sm2Queue.length || pufState.sm2Idx >= pufState.sm2Queue.length) buildSm2Queue(pufState.sm2Mode, pufState.cat, pufState.leg);
+      pufState.cat = 'Tümü';
+      pufState.leg = 'Tümü';
+      if (!pufState.sm2Queue.length || pufState.sm2Idx >= pufState.sm2Queue.length) buildSm2Queue(pufState.sm2Mode, 'Tümü', 'Tümü');
       var curId = pufState.sm2Queue[pufState.sm2Idx];
       var curArt = arts.find(function (a) { return a.id === curId; });
 
       bodyHtml +=
         '<div class="flashcard-stage">' +
-          '<div class="toolbar-row">' +
-            '<select class="select" id="sm2-cat-sel" style="width:auto;min-width:130px">' + cats.map(function (c) { return '<option value="' + esc(c) + '"' + (pufState.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
-            '<select class="select" id="sm2-leg-sel" style="flex:1;min-width:180px">' + legs.map(function (l) { return '<option value="' + esc(l) + '"' + (pufState.leg === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select>' +
-          '</div>' +
           '<div class="between" style="margin-bottom:12px">' +
             '<div class="row">' +
               '<button type="button" class="btn btn-sm ' + (pufState.sm2Mode === 'due' ? 'btn-primary' : '') + '" id="sm2-mode-due">📅 Tekrarı Gelenler (' + dueCount + ')</button>' +
@@ -7501,7 +7709,7 @@ window.MR_SYN_GROUPS = [
   }
 
   function startExamSession(cfg) {
-    stopExamTimer();
+    stopExamTimer(); try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
     examSession = {
       origin: cfg.origin, examId: cfg.examId || null, title: cfg.title || 'Çalışma Testi',
       mode: cfg.mode || 'cozumlu', questions: (cfg.questions || []).map(shuffleQuestionOptions),
@@ -7710,10 +7918,10 @@ window.MR_SYN_GROUPS = [
       '<div class="exam-shell">' +
         '<div class="glass-panel exam-head-bar">' +
           '<div class="row"><strong style="font-size:0.88rem">' + esc(examSession.title) + '</strong><span class="badge badge-mono">' + answeredCount + ' / ' + qs.length + ' Cevaplı</span>' + (examSession.hasTimer ? '<span class="badge badge-amber badge-mono" id="ex-timer-val">⏱ ' + formatSec(examSession.secondsLeft) + '</span>' : '') + '</div>' +
-          '<div class="row"><button type="button" class="btn btn-xs mobile-map-btn" id="ex-mob-map">🗺 Harita</button><button type="button" class="btn btn-xs btn-emerald" id="ex-finish">✓ Bitir</button><button type="button" class="btn btn-xs btn-danger" id="ex-abort">✕ Çık</button></div>' +
+          '<div class="row"><button type="button" class="btn btn-xs mobile-map-btn" id="ex-mob-map">🔢 Soru Seç</button><button type="button" class="btn btn-xs btn-emerald" id="ex-finish">✓ Bitir</button><button type="button" class="btn btn-xs btn-danger" id="ex-abort">✕ Çık</button></div>' +
         '</div>' +
         '<div class="exam-3col" id="ex-3col">' +
-          '<aside class="glass-panel exam-col col-map ' + (examSession.mobileMapOpen ? 'mobile-open' : '') + '"><div class="between" style="margin-bottom:6px"><strong style="font-size:0.80rem">Soru Haritası</strong><button type="button" class="btn btn-xs mobile-map-btn" id="ex-mob-map-close">✕</button></div><div class="exam-col-scroll"><div class="q-grid' + (qs.length > 35 ? ' dense-map' : '') + '">' + mapHtml + '</div></div></aside>' +
+          '<aside class="glass-panel exam-col col-map ' + (examSession.mobileMapOpen ? 'mobile-open' : '') + '"><div class="between" style="margin-bottom:8px;flex:0 0 auto"><strong style="font-size:0.86rem">🔢 Soru Seç (' + qs.length + ' Soru)</strong><button type="button" class="btn btn-xs mobile-map-btn" id="ex-mob-map-close">✕</button></div><div class="exam-col-scroll"><div class="q-grid' + (qs.length > 35 ? ' dense-map' : '') + '">' + mapHtml + '</div></div></aside>' +
           '<section class="glass-panel exam-col col-main" id="ex-q-card"><div class="exam-col-scroll" id="ex-q-scroll"><div class="card-head"><div class="card-meta"><span class="badge badge-accent badge-mono">Soru ' + (idx + 1) + ' / ' + qs.length + '</span>' + (q.category || q.section ? '<span class="badge">' + esc(q.category || q.section) + '</span>' : '') + (examSession.flags[idx] ? '<span class="badge badge-amber">🚩 İşaretli</span>' : '') + '</div><button type="button" class="ctx-trigger" id="ex-q-ctx" title="Soru İşlemleri">⋮</button></div><div class="q-stem">' + MR.formatQuestionHtml(q.question) + '</div><div class="opts-list">' + optsHtml + '</div></div></section>' +
           '<aside class="glass-panel exam-col col-detail"><strong style="font-size:0.84rem;margin-bottom:10px">Çözüm &amp; Dayanak</strong><div class="exam-col-scroll" id="ex-detail-scroll">' + detailHtml + '</div></aside>' +
         '</div>' +
@@ -7738,6 +7946,7 @@ window.MR_SYN_GROUPS = [
     stage.querySelectorAll('[data-opt]').forEach(function (b) {
       b.onclick = function () { examSession.answers[idx] = Number(b.getAttribute('data-opt')); renderActiveExam(stage, true); };
     });
+    if (!preserveScroll) { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} }
     var prevBtn = stage.querySelector('#ex-prev'), nextBtn = stage.querySelector('#ex-next');
     if (prevBtn) prevBtn.onclick = function () { if (examSession.idx > 0) { examSession.idx--; examSession.dayanakOpen = false; renderActiveExam(stage, false); } };
     if (nextBtn) nextBtn.onclick = function () { if (examSession.idx < qs.length - 1) { examSession.idx++; examSession.dayanakOpen = false; renderActiveExam(stage, false); } };
@@ -9514,9 +9723,12 @@ window.MR_SYN_GROUPS = [
     renderToolsModal();
   }
 
+  var lastToolsRenderedTab = '';
   function renderToolsModal() {
     var prevTabs = document.getElementById('tools-tabs');
     if (prevTabs) toolsState.tabsScrollLeft = prevTabs.scrollLeft;
+    var prevBody = document.querySelector('#modal-box .modal-body');
+    var savedBodyScroll = (prevBody && lastToolsRenderedTab === toolsState.tab) ? prevBody.scrollTop : 0;
 
     var tab = toolsState.tab, body = '';
 
@@ -9562,7 +9774,7 @@ window.MR_SYN_GROUPS = [
             resStr = formatCalcDisplay(fr, toolsState.calcViewMode);
             var dec = fNum(fr);
             var fracTxt = fr.d === 1n ? fr.n.toString() : (fr.n.toString() + '/' + fr.d.toString());
-            subStr = 'Görünüm: ' + modeLbl + ' · Kesir: ' + fracTxt + ' · Ondalık: ' + (isFinite(dec) ? dec.toLocaleString('tr-TR', { maximumFractionDigits: 6 }) : '-');
+            subStr = 'Kesir: ' + fracTxt + ' · Ondalık: ' + (isFinite(dec) ? dec.toLocaleString('tr-TR', { maximumFractionDigits: 6 }) : '-');
           }
         } catch (e) { resStr = '…'; subStr = e.message; }
       } else {
@@ -9575,19 +9787,18 @@ window.MR_SYN_GROUPS = [
         { k: '0', lbl: '0' }, { k: ',', lbl: ',' }, { k: '%', lbl: '%', cls: 'k-gold' }, { k: '(', lbl: '(', cls: 'k-gold' }, { k: ')', lbl: ')', cls: 'k-gold' },
         { k: 'C', lbl: 'C', sub: 'Temizle', cls: 'k-red' }, { k: 'VIEW', lbl: 'a/b', sub: 'Görünüm', cls: 'k-cyan' }, { k: 'INV', lbl: '1/x', sub: 'Ters', cls: 'k-gold' }, { k: 'COMP', lbl: '1 - x', sub: 'Kalan', cls: 'k-gold' }, { k: '=', lbl: '=', sub: 'Kaydet', cls: 'k-eq' }
       ];
+      var histInner = toolsState.calcHist.length ? toolsState.calcHist.map(function (h) { return '<div class="between" style="padding:6px 0;border-bottom:1px solid var(--glass-border);font-size:0.79rem;cursor:pointer" data-chist="' + esc(h.e) + '"><span class="mono">' + esc(h.e) + '</span><strong class="mono" style="color:var(--accent-text)">' + esc(h.r) + '</strong></div>'; }).join('') : '<div class="muted">Eşittir (= Kaydet) tuşuna bastıkça geçmiş burada birikir.</div>';
       body =
         '<div class="calc-grid">' +
           '<div>' +
-            '<div class="calc-screen">' +
-              '<input type="text" class="input mono" id="calc-in" value="' + esc(toolsState.calcExpr) + '" placeholder="İşlem yazın (örn: 1/3 + 1/4)..." style="border:none;background:transparent;padding:0;font-size:1.05rem;font-weight:750">' +
-              '<div class="calc-res" id="calc-res" style="min-height:36px">' + esc(resStr) + '</div>' +
-              '<div class="muted mono" style="text-align:right;font-size:0.73rem;min-height:18px" id="calc-sub">' + esc(subStr) + '</div>' +
+            '<div class="calc-screen calc-screen-fixed">' +
+              '<input type="text" class="input mono" id="calc-in" value="' + esc(toolsState.calcExpr) + '" placeholder="İşlem yazın (örn: 1/3 + 1/4)..." style="border:none;background:transparent;padding:0;height:28px;line-height:28px;font-size:1.02rem;font-weight:750">' +
+              '<div class="calc-res calc-res-fixed" id="calc-res">' + esc(resStr) + '</div>' +
+              '<div class="muted mono calc-sub-fixed" id="calc-sub">' + esc(subStr) + '</div>' +
             '</div>' +
             '<div class="keypad-pro">' + keys.map(function (b) { return '<button type="button" class="kbtn-pro ' + (b.cls || '') + '" data-ck="' + esc(b.k) + '">' + esc(b.lbl) + (b.sub ? '<small>' + esc(b.sub) + '</small>' : '') + '</button>'; }).join('') + '</div>' +
           '</div>' +
-          '<div class="card"><strong style="font-size:0.84rem;display:block;margin-bottom:8px">Son Hesaplamalar</strong>' +
-            (toolsState.calcHist.length ? toolsState.calcHist.map(function (h) { return '<div class="between" style="padding:6px 0;border-bottom:1px solid var(--glass-border);font-size:0.79rem;cursor:pointer" data-chist="' + esc(h.e) + '"><span class="mono">' + esc(h.e) + '</span><strong class="mono" style="color:var(--accent-text)">' + esc(h.r) + '</strong></div>'; }).join('') : '<div class="muted">Eşittir (= Kaydet) tuşuna bastıkça geçmiş burada birikir.</div>') +
-          '</div>' +
+          '<div class="card"><strong style="font-size:0.84rem;display:block;margin-bottom:8px">Son Hesaplamalar</strong><div id="calc-hist-box">' + histInner + '</div></div>' +
         '</div>';
     }
     else if (tab === 'harc') {
@@ -9635,18 +9846,18 @@ window.MR_SYN_GROUPS = [
     }
     else if (tab === 'extra') {
       body =
-        '<div class="row" style="margin-bottom:9px;gap:6px">' +
-          '<button type="button" class="btn btn-sm ' + (toolsState.extraTab === 'hisse' ? 'btn-primary' : '') + '" data-ex-t="hisse">📐 Hisse, Payda &amp; m²</button>' +
-          '<button type="button" class="btn btn-sm ' + (toolsState.extraTab === 'miras' ? 'btn-primary' : '') + '" data-ex-t="miras">👨‍👩‍👧 Miras &amp; Saklı Pay</button>' +
-          '<button type="button" class="btn btn-sm ' + (toolsState.extraTab === 'sure' ? 'btn-primary' : '') + '" data-ex-t="sure">📅 Mevzuat Süre Hesapla</button>' +
+        '<div class="extra-tab-row">' +
+          '<button type="button" class="btn btn-sm ' + (toolsState.extraTab === 'hisse' ? 'btn-primary' : '') + '" data-ex-t="hisse">📐 Hisse &amp; m²</button>' +
+          '<button type="button" class="btn btn-sm ' + (toolsState.extraTab === 'miras' ? 'btn-primary' : '') + '" data-ex-t="miras">👨‍👩‍👧 Miras Payı</button>' +
+          '<button type="button" class="btn btn-sm ' + (toolsState.extraTab === 'sure' ? 'btn-primary' : '') + '" data-ex-t="sure">📅 Süre Hesapla</button>' +
         '</div>';
 
       if (toolsState.extraTab === 'hisse') {
         body +=
-          '<div class="row" style="margin-bottom:8px;gap:6px">' +
-            '<button type="button" class="btn btn-xs ' + (toolsState.hisseMode === 'transfer' ? 'btn-primary' : '') + '" data-hmode="transfer">🏠 Satıcı → Alıcı Hisse</button>' +
-            '<button type="button" class="btn btn-xs ' + (toolsState.hisseMode === 'sqm' ? 'btn-primary' : '') + '" data-hmode="sqm">📏 m²\'den Satış Oranı</button>' +
-            '<button type="button" class="btn btn-xs ' + (toolsState.hisseMode === 'multi' ? 'btn-primary' : '') + '" data-hmode="multi">📊 Çoklu Malik Payda</button>' +
+          '<div class="extra-tab-row sub">' +
+            '<button type="button" class="btn btn-xs ' + (toolsState.hisseMode === 'transfer' ? 'btn-primary' : '') + '" data-hmode="transfer">🏠 Satış Hisse</button>' +
+            '<button type="button" class="btn btn-xs ' + (toolsState.hisseMode === 'sqm' ? 'btn-primary' : '') + '" data-hmode="sqm">📏 m² → Oran</button>' +
+            '<button type="button" class="btn btn-xs ' + (toolsState.hisseMode === 'multi' ? 'btn-primary' : '') + '" data-hmode="multi">📊 Çoklu Malik</button>' +
           '</div>';
 
         if (toolsState.hisseMode === 'transfer') {
@@ -9675,7 +9886,7 @@ window.MR_SYN_GROUPS = [
               }).join('') +
               '</div>' +
             '</div>' +
-            '<div id="ht-out">' + computeHisseTransferOutputHtml() + '</div>' +
+            '<div id="ht-out" class="stable-out">' + computeHisseTransferOutputHtml() + '</div>' +
           '</div>';
         } else if (toolsState.hisseMode === 'sqm') {
           body += '<div class="card compact-form" style="padding:12px 14px">' +
@@ -9684,7 +9895,7 @@ window.MR_SYN_GROUPS = [
               '<div><label class="muted">Satılacak Alan (m²)</label><input class="input mono" id="hsq-sell" value="' + esc(toolsState.hSqmSell) + '"></div>' +
               '<div><label class="muted">Satıcı Hissesi</label><div class="frac-pair"><input class="input mono" id="hsq-sn" value="' + esc(toolsState.hSqmSelN) + '"><span>/</span><input class="input mono" id="hsq-sd" value="' + esc(toolsState.hSqmSelD) + '"></div></div>' +
             '</div>' +
-            '<div id="hsq-out">' + computeHisseSqmOutputHtml() + '</div>' +
+            '<div id="hsq-out" class="stable-out">' + computeHisseSqmOutputHtml() + '</div>' +
           '</div>';
         } else {
           body += '<div class="card compact-form" style="padding:12px 14px">' +
@@ -9694,7 +9905,7 @@ window.MR_SYN_GROUPS = [
               return '<div class="row" style="flex-wrap:nowrap;gap:5px"><input class="input" data-hm-f="label:' + idx + '" value="' + esc(r.label) + '" style="flex:1"><div class="frac-pair" style="width:104px;flex-shrink:0"><input class="input mono" data-hm-f="n:' + idx + '" value="' + esc(r.n) + '"><span>/</span><input class="input mono" data-hm-f="d:' + idx + '" value="' + esc(r.d) + '"></div><button type="button" class="btn btn-xs btn-danger" data-hm-del="' + idx + '"' + (toolsState.hMultiRows.length <= 1 ? ' disabled' : '') + '>✕</button></div>';
             }).join('') +
             '</div>' +
-            '<div id="hm-out">' + computeHisseMultiOutputHtml() + '</div>' +
+            '<div id="hm-out" class="stable-out">' + computeHisseMultiOutputHtml() + '</div>' +
           '</div>';
         }
       } else if (toolsState.extraTab === 'miras') {
@@ -9740,6 +9951,11 @@ window.MR_SYN_GROUPS = [
       '<div class="modal-body">' + body + '</div>', 860, { fixed: true }
     );
 
+    lastToolsRenderedTab = tab;
+    if (savedBodyScroll > 0) {
+      var nb = document.querySelector('#modal-box .modal-body');
+      if (nb) nb.scrollTop = savedBodyScroll;
+    }
     document.getElementById('m-close').onclick = MR.closeModal;
     bindUnifiedHubTabs();
 
@@ -9785,17 +10001,40 @@ window.MR_SYN_GROUPS = [
       });
     } else if (tab === 'calc') {
       var cin = document.getElementById('calc-in');
-      cin.oninput = function () {
-        toolsState.calcExpr = cin.value;
+      var cRes = document.getElementById('calc-res');
+      var cSub = document.getElementById('calc-sub');
+      var cHist = document.getElementById('calc-hist-box');
+
+      function updateCalcInPlace(syncInputVal) {
+        if (syncInputVal && cin) cin.value = toolsState.calcExpr;
         var modeLbl = toolsState.calcViewMode === 'dec' ? 'Ondalık' : (toolsState.calcViewMode === 'mixed' ? 'Tam Sayılı' : 'Kesir (a/b)');
-        if (!cin.value.trim()) { document.getElementById('calc-res').textContent = ''; document.getElementById('calc-sub').textContent = 'Görünüm: ' + modeLbl; return; }
+        if (!toolsState.calcExpr.trim()) {
+          if (cRes) cRes.textContent = '';
+          if (cSub) cSub.textContent = 'Görünüm: ' + modeLbl;
+          return;
+        }
         try {
-          var fr = evalFractionExpr(cin.value);
-          document.getElementById('calc-res').textContent = fr ? formatCalcDisplay(fr, toolsState.calcViewMode) : '';
+          var fr = evalFractionExpr(toolsState.calcExpr);
+          if (cRes) cRes.textContent = fr ? formatCalcDisplay(fr, toolsState.calcViewMode) : '';
           var fTxt = fr ? (fr.d === 1n ? fr.n.toString() : (fr.n + '/' + fr.d)) : '';
-          document.getElementById('calc-sub').textContent = fr ? ('Görünüm: ' + modeLbl + ' · Kesir: ' + fTxt + ' · Ondalık: ' + fNum(fr).toLocaleString('tr-TR', { maximumFractionDigits: 6 })) : '';
-        } catch (e) { document.getElementById('calc-res').textContent = '…'; document.getElementById('calc-sub').textContent = e.message; }
-      };
+          if (cSub) cSub.textContent = fr ? ('Kesir: ' + fTxt + ' · Ondalık: ' + fNum(fr).toLocaleString('tr-TR', { maximumFractionDigits: 6 })) : '';
+        } catch (e) {
+          if (cRes) cRes.textContent = '…';
+          if (cSub) cSub.textContent = e.message;
+        }
+      }
+
+      function renderCalcHistInPlace() {
+        if (!cHist) return;
+        cHist.innerHTML = toolsState.calcHist.length
+          ? toolsState.calcHist.map(function (h) { return '<div class="between" style="padding:6px 0;border-bottom:1px solid var(--glass-border);font-size:0.79rem;cursor:pointer" data-chist="' + esc(h.e) + '"><span class="mono">' + esc(h.e) + '</span><strong class="mono" style="color:var(--accent-text)">' + esc(h.r) + '</strong></div>'; }).join('')
+          : '<div class="muted">Eşittir (= Kaydet) tuşuna bastıkça geçmiş burada birikir.</div>';
+        cHist.querySelectorAll('[data-chist]').forEach(function (h) {
+          h.onclick = function () { toolsState.calcExpr = h.getAttribute('data-chist'); updateCalcInPlace(true); };
+        });
+      }
+
+      cin.oninput = function () { toolsState.calcExpr = cin.value; updateCalcInPlace(false); };
       document.querySelectorAll('[data-ck]').forEach(function (b) {
         b.onclick = function () {
           var k = b.getAttribute('data-ck');
@@ -9826,13 +10065,16 @@ window.MR_SYN_GROUPS = [
                 toolsState.calcHist.unshift({ e: toolsState.calcExpr, r: dispText });
                 toolsState.calcHist = toolsState.calcHist.slice(0, 12);
                 toolsState.calcExpr = rText;
+                renderCalcHistInPlace();
               }
             } catch (e) { MR.toast(e.message, 'warn'); }
           } else toolsState.calcExpr += k;
-          renderToolsModal();
+          updateCalcInPlace(true);
         };
       });
-      document.querySelectorAll('[data-chist]').forEach(function (h) { h.onclick = function () { toolsState.calcExpr = h.getAttribute('data-chist'); renderToolsModal(); }; });
+      if (cHist) cHist.querySelectorAll('[data-chist]').forEach(function (h) {
+        h.onclick = function () { toolsState.calcExpr = h.getAttribute('data-chist'); updateCalcInPlace(true); };
+      });
     } else if (tab === 'harc') {
       function updHarc() { var o = document.getElementById('harc-out'); if (o) o.innerHTML = computeHarcOutputHtml(); }
       document.getElementById('harc-sel').onchange = function (e) { toolsState.harcId = e.target.value; syncDamgaPresetForHarc(toolsState.harcId); renderToolsModal(); };
@@ -10452,10 +10694,10 @@ window.MR_SYN_GROUPS = [
     }
 
     var subTabsHtml =
-      '<div class="modal-subtabs" id="set-tabs">' +
-        '<button type="button" class="tab-btn ' + (settingsTab === 'gorunum' ? 'active' : '') + '" data-stab="gorunum">🎨 Görünüm</button>' +
-        '<button type="button" class="tab-btn ' + (settingsTab === 'yedek' ? 'active' : '') + '" data-stab="yedek">💾 Yedekleme</button>' +
-        '<button type="button" class="tab-btn ' + (settingsTab === 'ai' ? 'active' : '') + '" data-stab="ai">✨ Yapay Zeka API</button>' +
+      '<div class="modal-subtabs single-row" id="set-tabs">' +
+        '<button type="button" class="tab-btn ' + (settingsTab === 'gorunum' ? 'active' : '') + '" data-stab="gorunum">🎨 Tema</button>' +
+        '<button type="button" class="tab-btn ' + (settingsTab === 'yedek' ? 'active' : '') + '" data-stab="yedek">💾 Yedek</button>' +
+        '<button type="button" class="tab-btn ' + (settingsTab === 'ai' ? 'active' : '') + '" data-stab="ai">✨ Yapay Zeka</button>' +
         (isAdmin ? '<button type="button" class="tab-btn ' + (settingsTab === 'admin' ? 'active' : '') + '" data-stab="admin">🔑 Yönetici</button>' : '') +
       '</div>';
 
