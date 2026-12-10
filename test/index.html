@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MEVZUAT KOKPİTİ // v216 Çevrim Dışı Çalışma Sistemi</title>
+  <title>MEVZUAT KOKPİTİ // v217 Çevrim Dışı Çalışma Sistemi</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="mr-theme-color" content="#111d36">
   <meta name="mobile-web-app-capable" content="yes">
@@ -4612,6 +4612,33 @@ html.is-standalone .footer-dock {
   padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
 }
 
+  
+/* ==================== v217: SORU SEÇ TOP-LEVEL MODAL IZGARASI (iOS SAFARİ KESİLME FİX) ==================== */
+.q-grid.soru-sec-grid-8 {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+.q-grid.soru-sec-grid-8 .q-pill {
+  height: 32px;
+  font-size: 0.74rem;
+  border-radius: 7px;
+}
+.q-grid.soru-sec-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+.q-grid.soru-sec-grid-5 .q-pill {
+  height: 36px;
+  font-size: 0.80rem;
+  border-radius: 8px;
+}
+@media (max-width: 380px) {
+  .q-grid.soru-sec-grid-8 { gap: 4px; }
+  .q-grid.soru-sec-grid-8 .q-pill { height: 29px; font-size: 0.69rem; }
+}
+
   </style>
 </head>
 <body class="auth-locked">
@@ -4620,7 +4647,7 @@ html.is-standalone .footer-dock {
   <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-label="Kullanıcı Girişi">
     <div class="auth-card">
       <div style="text-align:center;margin-bottom:10px">
-        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v216</span>
+        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v217</span>
         <h1 style="font-size:1.38rem;font-weight:900;letter-spacing:0.04em;color:#f8fafc">MEVZUAT KOKPİTİ</h1>
         <div class="muted" style="font-size:0.78rem;margin-top:3px">100 Tam Metin Mevzuat · 509 Püf Kartı · 438 Soru · 8 Deneme</div>
       </div>
@@ -6248,7 +6275,7 @@ window.MR_SYN_GROUPS = [
     opts = opts || {};
     var resetProgress = opts.resetProgress !== false;
     try {
-      var buildStamp = todayIso() + '-v216-' + Date.now().toString(36);
+      var buildStamp = todayIso() + '-v217-' + Date.now().toString(36);
 
       /* 1) Blocklist & Özel Kullanıcılar */
       var blArr = Array.isArray(opts.blocklist) ? opts.blocklist : getBlocklist();
@@ -6358,7 +6385,7 @@ window.MR_SYN_GROUPS = [
       if (elEx) elEx.textContent = safeJsonForScript(examsCopy);
 
       var htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-      var fname = 'mevzuat-kokpiti-v216-' + todayIso() + '.html';
+      var fname = 'mevzuat-kokpiti-v217-' + todayIso() + '.html';
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }));
       a.download = fname;
@@ -7961,8 +7988,27 @@ window.MR_SYN_GROUPS = [
       MR.navigate(orig, { force: true });
     };
     var mapOpen = stage.querySelector('#ex-mob-map'), mapClose = stage.querySelector('#ex-mob-map-close');
-    if (mapOpen) mapOpen.onclick = function () { examSession.mobileMapOpen = !examSession.mobileMapOpen; renderActiveExam(stage, true); };
-    if (mapClose) mapClose.onclick = function () { examSession.mobileMapOpen = false; renderActiveExam(stage, true); };
+    if (mapOpen) mapOpen.onclick = function () {
+      var gridCls = qs.length > 35 ? 'soru-sec-grid-8' : 'soru-sec-grid-5';
+      MR.openModal(
+        '<div class="modal-head"><h3>🔢 Soru Seç (' + answeredCount + ' / ' + qs.length + ' Cevaplı)</h3><button type="button" class="btn btn-xs" id="m-close">✕</button></div>' +
+        '<div class="modal-body" style="padding:12px 14px 16px">' +
+          '<div class="q-grid ' + gridCls + '">' + mapHtml + '</div>' +
+        '</div>', 560
+      );
+      var mc = document.getElementById('m-close');
+      if (mc) mc.onclick = MR.closeModal;
+      document.querySelectorAll('#modal-box [data-qjump]').forEach(function (b) {
+        b.onclick = function () {
+          examSession.idx = Number(b.getAttribute('data-qjump'));
+          examSession.dayanakOpen = false;
+          examSession.mobileMapOpen = false;
+          MR.closeModal();
+          renderActiveExam(stage, false);
+        };
+      });
+    };
+    if (mapClose) mapClose.onclick = function () { examSession.mobileMapOpen = false; MR.closeModal(); renderActiveExam(stage, true); };
     var dayBtn = stage.querySelector('#ex-toggle-dayanak');
     if (dayBtn) dayBtn.onclick = function () { examSession.dayanakOpen = !examSession.dayanakOpen; renderActiveExam(stage, true); };
     var qCtx = stage.querySelector('#ex-q-ctx'), qCard = stage.querySelector('#ex-q-card');
