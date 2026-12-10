@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MEVZUAT KOKPİTİ // v217 Çevrim Dışı Çalışma Sistemi</title>
+  <title>MEVZUAT KOKPİTİ // v218 Çevrim Dışı Çalışma Sistemi</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="mr-theme-color" content="#111d36">
   <meta name="mobile-web-app-capable" content="yes">
@@ -4639,6 +4639,209 @@ html.is-standalone .footer-dock {
   .q-grid.soru-sec-grid-8 .q-pill { height: 29px; font-size: 0.69rem; }
 }
 
+  
+/* ==================== v218: LIQUID GLASS CAM KAPSÜLÜ · SAĞA-SOLA KAYDIRMA ANİMASYONU · KLAVYE KİLİTLİ YZ SOHBET · HİZALI MİRAS · TAM METİN TEK ⋮ ==================== */
+
+/* #2: Miras Payı Hizalı Tablo */
+.miras-tbl th, .miras-tbl td {
+  padding: 7px 9px !important;
+  font-size: 0.79rem !important;
+  vertical-align: middle !important;
+  white-space: nowrap;
+}
+.miras-tbl td:first-child {
+  white-space: normal;
+}
+
+/* #3: iOS Klavye Açılınca Modal Tam Görünür Alana Kilitlenir (Asla Yukarı Taşmaz!) */
+html.kb-open .modal-backdrop {
+  top: var(--vv-top, 0px) !important;
+  bottom: auto !important;
+  height: var(--vv-h, 52dvh) !important;
+  padding: 6px 10px !important;
+  align-items: stretch !important;
+}
+html.kb-open .modal-box,
+html.kb-open .modal-box.modal-fixed {
+  height: calc(var(--vv-h, 52dvh) - 12px) !important;
+  max-height: calc(var(--vv-h, 52dvh) - 12px) !important;
+}
+.modal-body.ai-chat-body {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 10px 14px 12px !important;
+  gap: 8px;
+}
+.modal-body.ai-chat-body .ai-chat-log {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-bottom: 0 !important;
+}
+.ai-chat-composer {
+  flex: 0 0 auto !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+}
+.ai-chat-composer .textarea {
+  min-height: 40px !important;
+  max-height: 92px !important;
+  height: 42px;
+  padding: 8px 11px !important;
+  resize: none;
+  flex: 1 1 auto;
+}
+html.kb-open .modal-head {
+  padding: 8px 12px !important;
+}
+html.kb-open .modal-tabs {
+  padding: 5px 10px !important;
+}
+
+/* #5: Tam Metin Başlık Sağındaki Tekil ⋮ Butonu */
+.fulldoc-ctx-btn {
+  opacity: 0.92 !important;
+  background: var(--glass-elevated) !important;
+  border: 1px solid var(--glass-border-strong) !important;
+  color: var(--text-main) !important;
+  margin-left: auto;
+}
+
+/* #6: iOS 26 Tarzı LIQUID GLASS YÜZEN CAM KAPSÜLÜ (Desktop Nav · Mobile Nav · Modal Hub Tabs · Püf Tabs) */
+.lg-bar {
+  position: relative !important;
+  isolation: isolate;
+}
+.lg-bar > .nav-btn,
+.lg-bar > .mnav-btn,
+.lg-bar > .tab-btn {
+  position: relative;
+  z-index: 2;
+  transition: color 0.22s ease, transform 0.22s cubic-bezier(0.32, 1.28, 0.56, 1) !important;
+}
+.lg-bar > .nav-btn.active,
+.lg-bar > .mnav-btn.active,
+.lg-bar > .tab-btn.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.lg-bar > .nav-btn.active {
+  color: #ffffff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+html[data-light="1"]:not([data-club="1"]) .lg-bar > .nav-btn.active {
+  color: var(--accent-text) !important;
+  text-shadow: none;
+}
+html[data-theme="fb"] .lg-bar > .nav-btn.active { color: #ffdf00 !important; }
+html[data-theme="gs"] .lg-bar > .nav-btn.active { color: #fdb912 !important; }
+html[data-theme="bjk"] .lg-bar > .nav-btn.active { color: #ffffff !important; }
+html[data-theme="ts"] .lg-bar > .nav-btn.active { color: #7dd3fc !important; }
+
+.lg-bar > .mnav-btn.active,
+.lg-bar > .tab-btn.active {
+  color: var(--accent-text) !important;
+}
+
+.lg-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 11px;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(56, 189, 248, 0.16) 100%);
+  backdrop-filter: blur(16px) saturate(210%) brightness(1.18);
+  -webkit-backdrop-filter: blur(16px) saturate(210%) brightness(1.18);
+  border: 1.2px solid rgba(255, 255, 255, 0.44);
+  box-shadow:
+    0 6px 18px -6px rgba(0, 0, 0, 0.48),
+    0 0 0 0.5px var(--accent-border),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 1px 0 0 rgba(125, 211, 252, 0.35),
+    inset -1px 0 0 rgba(196, 181, 253, 0.30),
+    inset 0 -1.2px 0 rgba(255, 255, 255, 0.24);
+  transform-origin: center center;
+  will-change: transform, width, height;
+  transition:
+    transform 0.42s cubic-bezier(0.32, 1.26, 0.56, 1),
+    width 0.38s cubic-bezier(0.32, 1.22, 0.56, 1),
+    height 0.36s cubic-bezier(0.32, 1.22, 0.56, 1),
+    opacity 0.2s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+.lg-pill.no-anim {
+  transition: none !important;
+}
+.lg-pill.gliding,
+.lg-pill.scrubbing {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(125, 211, 252, 0.14) 50%, rgba(196, 181, 253, 0.18) 100%);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 10px 26px -6px rgba(0, 0, 0, 0.58),
+    0 0 16px -4px var(--accent-border),
+    inset 0 2px 0 rgba(255, 255, 255, 0.88),
+    inset 1.5px 0 0 rgba(56, 189, 248, 0.55),
+    inset -1.5px 0 0 rgba(232, 121, 249, 0.45),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.38);
+}
+.lg-pill.scrubbing {
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.14s ease,
+    height 0.14s ease !important;
+}
+
+.mobile-nav .lg-pill {
+  border-radius: 13px;
+}
+.modal-tabs .lg-pill,
+.tabs-bar .lg-pill {
+  border-radius: 10px;
+}
+
+html[data-light="1"]:not([data-club="1"]) .lg-pill {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(224, 242, 254, 0.52) 55%, rgba(255, 255, 255, 0.68) 100%);
+  border-color: rgba(2, 132, 199, 0.42);
+  box-shadow:
+    0 6px 16px -6px rgba(15, 35, 72, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(56, 189, 248, 0.38),
+    inset -1px 0 0 rgba(168, 85, 247, 0.26);
+}
+html[data-light="1"]:not([data-club="1"]) .lg-pill.gliding,
+html[data-light="1"]:not([data-club="1"]) .lg-pill.scrubbing {
+  border-color: rgba(2, 132, 199, 0.68);
+  box-shadow:
+    0 10px 24px -6px rgba(2, 132, 199, 0.30),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 1.5px 0 0 rgba(56, 189, 248, 0.60),
+    inset -1.5px 0 0 rgba(168, 85, 247, 0.45);
+}
+
+/* Yönlü Yatay Geçiş Animasyonları (GPU translate3d) */
+@keyframes mrSlideFromRight {
+  0% { opacity: 0.35; transform: translate3d(26px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes mrSlideFromLeft {
+  0% { opacity: 0.35; transform: translate3d(-26px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.slide-from-right {
+  animation: mrSlideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.slide-from-left {
+  animation: mrSlideFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
   </style>
 </head>
 <body class="auth-locked">
@@ -4647,7 +4850,7 @@ html.is-standalone .footer-dock {
   <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-label="Kullanıcı Girişi">
     <div class="auth-card">
       <div style="text-align:center;margin-bottom:10px">
-        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v217</span>
+        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v218</span>
         <h1 style="font-size:1.38rem;font-weight:900;letter-spacing:0.04em;color:#f8fafc">MEVZUAT KOKPİTİ</h1>
         <div class="muted" style="font-size:0.78rem;margin-top:3px">100 Tam Metin Mevzuat · 509 Püf Kartı · 438 Soru · 8 Deneme</div>
       </div>
@@ -5042,6 +5245,7 @@ window.MR_SYN_GROUPS = [
     FT_CUSTOM: 'mr_v200_ft_custom_v1',
     THEME: 'mr_theme_v5',
     HL: 'mr_global_hl_v5',
+    SWIPE_NAV: 'mr_v218_swipe',
     BP_CLEAN: 'mr_v105_clean_pdf_bp',
     SESSION: 'mr_auth_session_v3',
     KEEP: 'mr_auth_keep_v5',
@@ -5229,16 +5433,26 @@ window.MR_SYN_GROUPS = [
       var vv = window.visualViewport;
       var ih = window.innerHeight || 0;
       var vh = ih;
+      var vTop = 0;
       var kbOpen = false;
       if (vv && vv.height && (!vv.scale || Math.abs(vv.scale - 1) < 0.05)) {
         vh = Math.round(vv.height);
-        if (ih && (ih - vh) > 130) kbOpen = true;
+        vTop = Math.max(0, Math.round(vv.offsetTop || 0));
+        if (ih && (ih - vh) > 120) kbOpen = true;
       }
       document.documentElement.classList.toggle('kb-open', kbOpen);
-      if (kbOpen && vh > 220) {
+      if (kbOpen && vh > 180) {
         document.documentElement.style.setProperty('--vv-h', vh + 'px');
+        document.documentElement.style.setProperty('--vv-top', vTop + 'px');
+        if (vTop > 0) {
+          var bdOpen = document.getElementById('modal-backdrop');
+          if (bdOpen && bdOpen.classList.contains('open')) {
+            try { window.scrollTo(0, 0); } catch (e2) {}
+          }
+        }
       } else {
         document.documentElement.style.removeProperty('--vv-h');
+        document.documentElement.style.removeProperty('--vv-top');
       }
     } catch (e) {}
   }
@@ -5288,6 +5502,123 @@ window.MR_SYN_GROUPS = [
     if (on) document.documentElement.classList.remove('no-hl');
     else document.documentElement.classList.add('no-hl');
     try { localStorage.setItem(K.HL, on ? '1' : '0'); } catch (e) {}
+  }
+
+  function isSwipeNavOn() {
+    try { return localStorage.getItem(K.SWIPE_NAV) !== '0'; } catch (e) { return true; }
+  }
+  function applySwipeNavPref(on) {
+    try { localStorage.setItem(K.SWIPE_NAV, on ? '1' : '0'); } catch (e) {}
+  }
+
+  /* ==================== LIQUID GLASS YÜZEN CAM KAPSÜLÜ (iOS 26 TARZI) ==================== */
+  function syncLiquidPill(container, itemSel, instant) {
+    if (!container) return;
+    if (container.offsetParent === null) return;
+    var active = container.querySelector(itemSel + '.active');
+    var pill = container.querySelector(':scope > .lg-pill');
+    if (!active) {
+      if (pill) pill.style.opacity = '0';
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'lg-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      container.classList.add('lg-bar');
+      container.insertBefore(pill, container.firstChild);
+      instant = true;
+    }
+    var x = active.offsetLeft;
+    var y = active.offsetTop;
+    var w = active.offsetWidth;
+    var h = active.offsetHeight;
+    if (w < 4 || h < 4) return;
+    if (instant) {
+      pill.classList.add('no-anim');
+      pill.style.width = w + 'px';
+      pill.style.height = h + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      pill.style.opacity = '1';
+      void pill.offsetWidth;
+      pill.classList.remove('no-anim');
+    } else {
+      pill.classList.add('gliding');
+      pill.style.width = w + 'px';
+      pill.style.height = h + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      pill.style.opacity = '1';
+      clearTimeout(pill._gt);
+      pill._gt = setTimeout(function () { pill.classList.remove('gliding'); }, 340);
+    }
+  }
+
+  function attachLiquidBar(container, itemSel, onPick) {
+    if (!container) return;
+    container.classList.add('lg-bar');
+    syncLiquidPill(container, itemSel, true);
+    if (container._lgBound) return;
+    container._lgBound = true;
+
+    var down = false, scrubbing = false, startX = 0, lastHovered = null;
+    function findBtnAt(clientX) {
+      var btns = Array.prototype.slice.call(container.querySelectorAll(itemSel));
+      var best = null, bestDist = 1e9;
+      for (var i = 0; i < btns.length; i++) {
+        var r = btns[i].getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right) return btns[i];
+        var cx = (r.left + r.right) / 2;
+        var d = Math.abs(clientX - cx);
+        if (d < bestDist) { bestDist = d; best = btns[i]; }
+      }
+      return best;
+    }
+
+    container.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      /* Yatay taşan çubuklarda dokunmatik scroll'u bozmamak için parmakla sürükleme sadece taşmayan barlarda aktif olur */
+      if (e.pointerType === 'touch' && container.scrollWidth > container.clientWidth + 12) return;
+      down = true; scrubbing = false; startX = e.clientX; lastHovered = null;
+    }, { passive: true });
+
+    container.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      if (!scrubbing && Math.abs(e.clientX - startX) > 10) {
+        scrubbing = true;
+        var p0 = container.querySelector(':scope > .lg-pill');
+        if (p0) p0.classList.add('scrubbing');
+      }
+      if (!scrubbing) return;
+      var target = findBtnAt(e.clientX);
+      if (target && target !== lastHovered) {
+        lastHovered = target;
+        var pill = container.querySelector(':scope > .lg-pill');
+        if (pill) {
+          pill.style.width = target.offsetWidth + 'px';
+          pill.style.height = target.offsetHeight + 'px';
+          pill.style.transform = 'translate3d(' + target.offsetLeft + 'px,' + target.offsetTop + 'px,0)';
+          pill.style.opacity = '1';
+        }
+      }
+    }, { passive: true });
+
+    function finishScrub() {
+      if (!down) return;
+      var wasScrub = scrubbing;
+      var picked = lastHovered;
+      down = false; scrubbing = false; lastHovered = null;
+      var pill = container.querySelector(':scope > .lg-pill');
+      if (pill) pill.classList.remove('scrubbing');
+      if (wasScrub && picked) {
+        if (onPick) onPick(picked);
+        else picked.click();
+      } else {
+        syncLiquidPill(container, itemSel, false);
+      }
+    }
+    container.addEventListener('pointerup', finishScrub, { passive: true });
+    container.addEventListener('pointercancel', finishScrub, { passive: true });
+    container.addEventListener('pointerleave', function () { if (down && scrubbing) finishScrub(); }, { passive: true });
   }
 
   function isHighlightOn() {
@@ -6275,7 +6606,7 @@ window.MR_SYN_GROUPS = [
     opts = opts || {};
     var resetProgress = opts.resetProgress !== false;
     try {
-      var buildStamp = todayIso() + '-v217-' + Date.now().toString(36);
+      var buildStamp = todayIso() + '-v218-' + Date.now().toString(36);
 
       /* 1) Blocklist & Özel Kullanıcılar */
       var blArr = Array.isArray(opts.blocklist) ? opts.blocklist : getBlocklist();
@@ -6385,7 +6716,7 @@ window.MR_SYN_GROUPS = [
       if (elEx) elEx.textContent = safeJsonForScript(examsCopy);
 
       var htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-      var fname = 'mevzuat-kokpiti-v217-' + todayIso() + '.html';
+      var fname = 'mevzuat-kokpiti-v218-' + todayIso() + '.html';
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }));
       a.download = fname;
@@ -6417,7 +6748,7 @@ window.MR_SYN_GROUPS = [
     esc: esc, normTr: normTr, normUser: normUser, normDev: normDev, formatDev: formatDev,
     todayIso: todayIso, addDaysIso: addDaysIso, uid: uid, copyText: copyText, toast: toast,
     sha256: sha256, applyTheme: applyTheme, resolveTheme: resolveTheme,
-    applyHighlightPref: applyHighlightPref, isHighlightOn: isHighlightOn,
+    applyHighlightPref: applyHighlightPref, isHighlightOn: isHighlightOn, isSwipeNavOn: isSwipeNavOn, applySwipeNavPref: applySwipeNavPref, syncLiquidPill: syncLiquidPill, attachLiquidBar: attachLiquidBar, syncViewportMode: syncViewportMode,
     isBoilerplateFilterOn: isBoilerplateFilterOn, cleanOfficialBoilerplate: cleanOfficialBoilerplate,
     getDeviceId: getDeviceId, deriveCodes: deriveCodes, getCustomUsers: getCustomUsers, setCustomPassword: setCustomPassword, removeCustomPassword: removeCustomPassword, classifyLegislation: classifyLegislation,
     getBlocklist: getBlocklist, isBlocked: isBlocked,
@@ -7012,8 +7343,10 @@ window.MR_SYN_GROUPS = [
     var isFullDoc = mevState.viewMode !== 'cards';
     var readerContentHtml = '';
 
+    var docRootEd = getDocSecEdit(curDoc.id, 0);
     if (isFullDoc) {
-      readerContentHtml = '<article class="card full-doc-paper">' +
+      readerContentHtml = '<article class="card full-doc-paper" id="mev-full-paper">' +
+        (docRootEd.docNote ? '<div class="full-doc-sec" style="padding-bottom:10px"><div class="note-box" style="margin-top:0"><strong>📝 Belge Notum:</strong> ' + esc(docRootEd.docNote) + '</div></div>' : '') +
         sections.map(function (sec, idx) {
           var ed = getDocSecEdit(curDoc.id, idx);
           var secTitle = ed.title !== undefined ? ed.title : (sec.title || '');
@@ -7023,10 +7356,9 @@ window.MR_SYN_GROUPS = [
           var headText = (secTitle && secText.trim().slice(0, 24).toLowerCase().indexOf(secLabel.toLowerCase()) === 0)
             ? secTitle
             : (secLabel + (secTitle ? ' — ' + secTitle : ''));
-          return '<div class="full-doc-sec mev-sec-card" id="mev-sec-' + idx + '" data-sec-idx="' + idx + '">' +
+          return '<div class="full-doc-sec" id="mev-sec-' + idx + '" data-sec-idx="' + idx + '">' +
             '<div class="full-doc-sec-head">' +
               '<span class="full-doc-sec-title">' + esc(headText) + '</span>' +
-              '<button type="button" class="ctx-trigger" data-sec-ctx="' + idx + '" title="İşlemler">⋮</button>' +
             '</div>' +
             '<div class="card-body">' + bodyHtml + '</div>' +
             (ed.keyNote ? '<div class="puf-box"><strong>💡 Püf Noktası:</strong> ' + esc(ed.keyNote) + '</div>' : '') +
@@ -7061,6 +7393,7 @@ window.MR_SYN_GROUPS = [
             '<div class="doc-banner-top">' +
               '<button type="button" class="btn btn-xs btn-primary mobile-map-btn" id="mev-open-sb">☰ Fihrist</button>' +
               '<h2 class="doc-banner-title" title="' + esc(curDoc.title) + '">' + esc(curDoc.title) + '</h2>' +
+              (isFullDoc ? '<button type="button" class="ctx-trigger fulldoc-ctx-btn" id="mev-fulldoc-ctx" title="Tüm Metin İşlemleri">⋮</button>' : '') +
             '</div>' +
             '<div class="doc-banner-meta">' +
               '<div class="row" style="gap:5px;min-width:0">' +
@@ -7137,6 +7470,48 @@ window.MR_SYN_GROUPS = [
         { label: '📋 Metni Kopyala', onClick: function () { MR.copyText(fullLabel + '\n' + (sTitle ? sTitle + '\n' : '') + sText, 'Madde metni'); } },
         { label: '✏️ Güncelle / Düzenle', onClick: function () { saveCurrentMevScroll(); openEditTextModal(fullLabel, sTitle, sText, function (nt, nx) { setDocSecEdit(curDoc.id, idx, { title: nt, text: nx }); renderMevzuat(stage); }); } }
       ]);
+    }
+
+    function buildFullDocPlainText() {
+      return curDoc.title + '\n\n' + sections.map(function (sec, idx) {
+        var ed = getDocSecEdit(curDoc.id, idx);
+        var sTitle = ed.title !== undefined ? ed.title : (sec.title || '');
+        var sText = ed.text !== undefined ? ed.text : (sec.text || '');
+        var lbl = sec.label || ('Bölüm ' + (idx + 1));
+        return lbl + (sTitle ? ' — ' + sTitle : '') + '\n' + sText;
+      }).join('\n\n');
+    }
+
+    function openFullDocMenu(x, y) {
+      var curEd0 = getDocSecEdit(curDoc.id, 0);
+      MR.openContextMenu(x, y, curDoc.title + ' (Tam Metin)', [
+        { label: '🔊 Tüm Metni Baştan Sona Dinle', onClick: function () { MR.TTS.speak(curDoc.title + ' (Tam Metin)', buildFullDocPlainText()); } },
+        { label: '📝 Belge Notu Ekle / Düzenle', onClick: function () { saveCurrentMevScroll(); openNoteModal(curDoc.title + ' — Genel Belge Notu', curEd0.docNote || '', function (val) { setDocSecEdit(curDoc.id, 0, { docNote: val }); renderMevzuat(stage); }); } },
+        'sep',
+        { label: '📋 Tüm Metni Kopyala', onClick: function () { MR.copyText(buildFullDocPlainText(), 'Tüm mevzuat metni'); } },
+        { label: '✨ Yapay Zekaya Sor (Belge Analizi)', onClick: function () {
+          var fullT = buildFullDocPlainText();
+          if (fullT.length > 14000) fullT = fullT.slice(0, 14000) + '\n\n[... belgenin devamı kısaltıldı ...]';
+          MR.openAiExplain(curDoc.title + ' (Tam Metin Özeti ve Sınav Noktaları)', fullT);
+        } }
+      ]);
+    }
+
+    var fullCtxBtn = document.getElementById('mev-fulldoc-ctx');
+    if (fullCtxBtn) {
+      fullCtxBtn.onclick = function (e) {
+        e.stopPropagation();
+        var r = fullCtxBtn.getBoundingClientRect();
+        openFullDocMenu(r.right - 245, r.bottom + 4);
+      };
+    }
+    var fullPaper = document.getElementById('mev-full-paper');
+    if (fullPaper) {
+      fullPaper.addEventListener('contextmenu', function (e) {
+        if (e.shiftKey) return;
+        e.preventDefault();
+        openFullDocMenu(e.clientX, e.clientY);
+      });
     }
 
     stage.querySelectorAll('[data-sec-ctx]').forEach(function (btn) {
@@ -7573,6 +7948,15 @@ window.MR_SYN_GROUPS = [
         renderPuf(stage);
       };
     });
+    var pufTBar = document.getElementById('puf-tabs-bar');
+    if (pufTBar && MR.attachLiquidBar) {
+      MR.attachLiquidBar(pufTBar, '.tab-btn', function (btn) {
+        saveCurrentPufScroll();
+        pufState.tab = btn.getAttribute('data-ptab');
+        renderPuf(stage);
+      });
+      requestAnimationFrame(function () { MR.syncLiquidPill(pufTBar, '.tab-btn', false); });
+    }
 
     var cSel = stage.querySelector('#sm2-cat-sel'), lSel = stage.querySelector('#sm2-leg-sel');
     var mDue = stage.querySelector('#sm2-mode-due'), mRnd = stage.querySelector('#sm2-mode-rnd');
@@ -8139,6 +8523,7 @@ window.MR_SYN_GROUPS = [
   MR.renderPuf = renderPuf;
   MR.renderSoruBankasi = renderSoruBankasi;
   MR.renderSinavSalonu = renderSinavSalonu;
+  MR.isExamActive = function () { return !!(examSession && !examSession.finished); };
   MR.transferToSpecialCard = transferToSpecialCard;
 })();
 
@@ -9555,12 +9940,42 @@ window.MR_SYN_GROUPS = [
     var hasEs = toolsState.mirasSpouse === '1', z = Number(toolsState.mirasZumre), cnt = Math.max(1, Math.min(20, Number(toolsState.mirasCnt) || 1));
     var esY = !hasEs ? mkFrac(0n, 1n) : (z === 1 ? mkFrac(1n, 4n) : (z === 2 ? mkFrac(1n, 2n) : mkFrac(3n, 4n)));
     var esS = fMul(esY, z === 3 ? mkFrac(3n, 4n) : mkFrac(1n, 1n));
-    var eachY = fDiv(fSub(mkFrac(1n, 1n), esY), mkFrac(BigInt(cnt), 1n));
+    var zumreTot = fSub(mkFrac(1n, 1n), esY);
+    var eachY = fDiv(zumreTot, mkFrac(BigInt(cnt), 1n));
     var eachS = fMul(eachY, z === 1 ? mkFrac(1n, 2n) : (z === 2 ? mkFrac(1n, 4n) : mkFrac(0n, 1n)));
     var lcm = bgLcm(esY.d, eachY.d);
-    return '<div class="puf-box">' +
-      (hasEs ? '<strong>Sağ Kalan Eş:</strong> Yasal <strong>' + fStr(esY) + '</strong> (' + (esY.n * (lcm / esY.d)) + '/' + lcm + ') · Saklı Pay: <strong>' + fStr(esS) + '</strong><br>' : '') +
-      '<strong>' + z + '. Zümre Her Paydaş (' + cnt + ' kişi):</strong> Yasal <strong>' + fStr(eachY) + '</strong> (' + (eachY.n * (lcm / eachY.d)) + '/' + lcm + ') · Saklı Pay: <strong>' + (z === 3 ? 'Yok (TMK m.506)' : fStr(eachS)) + '</strong></div>';
+    var rows = [];
+    if (hasEs) {
+      rows.push({
+        label: 'Sağ Kalan Eş', cls: 'badge-accent',
+        yasal: fStr(esY), ortak: (esY.n * (lcm / esY.d)) + '/' + lcm,
+        sakli: fStr(esS)
+      });
+    }
+    rows.push({
+      label: z + '. Zümre (Her Biri · ' + cnt + ' kişi)', cls: 'badge-emerald',
+      yasal: fStr(eachY), ortak: (eachY.n * (lcm / eachY.d)) + '/' + lcm,
+      sakli: z === 3 ? 'Yok (TMK 506)' : fStr(eachS)
+    });
+    if (cnt > 1) {
+      rows.push({
+        label: z + '. Zümre Toplam', cls: 'badge',
+        yasal: fStr(zumreTot), ortak: (zumreTot.n * (lcm / zumreTot.d)) + '/' + lcm,
+        sakli: z === 3 ? 'Yok' : fStr(fMul(eachS, mkFrac(BigInt(cnt), 1n)))
+      });
+    }
+    return '<div class="tbl-wrap" style="margin-top:8px"><table class="data-tbl miras-tbl"><thead><tr>' +
+      '<th>Mirasçı / Taraf</th><th style="text-align:right">Yasal Pay</th><th style="text-align:right">Ortak Payda</th><th style="text-align:right">Saklı Pay</th>' +
+      '</tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr>' +
+          '<td><span class="badge ' + r.cls + '">' + esc(r.label) + '</span></td>' +
+          '<td class="mono" style="text-align:right;font-weight:850;color:var(--text-main)">' + esc(r.yasal) + '</td>' +
+          '<td class="mono" style="text-align:right;color:var(--accent-text)">' + esc(r.ortak) + '</td>' +
+          '<td class="mono" style="text-align:right;font-weight:800;color:var(--amber-text)">' + esc(r.sakli) + '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table></div>';
   }
 
   function computeSureOutputHtml() {
@@ -9746,20 +10161,45 @@ window.MR_SYN_GROUPS = [
     '</div>';
   }
 
+  var HUB_ORDER = ['links', 'calc', 'harc', 'extra', 'aichat', 'settings'];
+  var activeHubKey = null;
+  var pendingModalSlideDir = 0;
+
+  function openHubByKey(h, slideDir) {
+    var tBar = document.getElementById('tools-tabs');
+    if (tBar) toolsState.tabsScrollLeft = tBar.scrollLeft;
+    pendingModalSlideDir = slideDir || 0;
+    if (h === 'aichat') openAiChatModal();
+    else if (h === 'settings') openSettingsModal();
+    else openToolsModal(h);
+  }
+
   function bindUnifiedHubTabs() {
     var tBar = document.getElementById('tools-tabs');
+    var actBtn = tBar ? tBar.querySelector('.tab-btn.active') : null;
+    activeHubKey = actBtn ? actBtn.getAttribute('data-hub') : null;
     if (tBar) {
       tBar.scrollLeft = toolsState.tabsScrollLeft || 0;
-      var actBtn = tBar.querySelector('.tab-btn.active');
       if (actBtn && actBtn.scrollIntoView) actBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      if (MR.attachLiquidBar) {
+        MR.attachLiquidBar(tBar, '.tab-btn', function (btn) { openHubByKey(btn.getAttribute('data-hub'), 0); });
+        requestAnimationFrame(function () { MR.syncLiquidPill(tBar, '.tab-btn', false); });
+      }
+    }
+    if (pendingModalSlideDir) {
+      var mb = document.querySelector('#modal-box .modal-body');
+      if (mb) {
+        var cls = pendingModalSlideDir > 0 ? 'slide-from-right' : 'slide-from-left';
+        mb.classList.add(cls);
+        setTimeout(function () { mb.classList.remove(cls); }, 260);
+      }
+      pendingModalSlideDir = 0;
     }
     document.querySelectorAll('[data-hub]').forEach(function (b) {
       b.onclick = function () {
-        if (tBar) toolsState.tabsScrollLeft = tBar.scrollLeft;
         var h = b.getAttribute('data-hub');
-        if (h === 'aichat') openAiChatModal();
-        else if (h === 'settings') openSettingsModal();
-        else openToolsModal(h);
+        var curI = HUB_ORDER.indexOf(activeHubKey), nxtI = HUB_ORDER.indexOf(h);
+        openHubByKey(h, (curI !== -1 && nxtI !== -1 && curI !== nxtI) ? (nxtI > curI ? 1 : -1) : 0);
       };
     });
   }
@@ -9782,13 +10222,6 @@ window.MR_SYN_GROUPS = [
       /* #15: Orijinal site simgeleri (Favicon) + Sağ tık/⋮ düzenleme + Sürükle-bırak sıralama */
       var scList = loadShortcutsList();
       body =
-        '<div class="between" style="margin-bottom:10px">' +
-          '<span class="muted" style="font-size:0.78rem">Sürükle-bırak ile sıralayın · Düzenlemek için sağ tıklayın veya ⋮ ikonuna dokunun.</span>' +
-          '<div class="row">' +
-            '<button type="button" class="btn btn-xs btn-primary" id="sc-add-btn">＋ Yeni Ekle</button>' +
-            '<button type="button" class="btn btn-xs" id="sc-reset-btn" title="Varsayılan listeyi geri yükle">↺ Sıfırla</button>' +
-          '</div>' +
-        '</div>' +
         '<div class="slot-grid" id="sc-grid">' +
           scList.map(function (s, idx) {
             var host = getHostOf(s.url);
@@ -9808,6 +10241,13 @@ window.MR_SYN_GROUPS = [
               '<button type="button" class="slot-ctx-btn" data-sc-ctx="' + idx + '" title="Düzenle / Taşı / Sil">⋮</button>' +
             '</div>';
           }).join('') +
+        '</div>' +
+        '<div class="between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--glass-border);gap:8px">' +
+          '<span class="muted" style="font-size:0.74rem;flex:1;min-width:180px">Sürükle-bırak ile sıralayın · Düzenlemek için sağ tıklayın veya ⋮ ikonuna dokunun.</span>' +
+          '<div class="row">' +
+            '<button type="button" class="btn btn-xs btn-primary" id="sc-add-btn">＋ Yeni Ekle</button>' +
+            '<button type="button" class="btn btn-xs" id="sc-reset-btn" title="Varsayılan listeyi geri yükle">↺ Sıfırla</button>' +
+          '</div>' +
         '</div>';
     }
     else if (tab === 'calc') {
@@ -10220,26 +10660,87 @@ window.MR_SYN_GROUPS = [
   }
   function saveAiCfg(cfg) { try { localStorage.setItem(MR.K.AI_CFG, JSON.stringify(cfg)); } catch (e) {} }
 
+  async function probeSingleModel(provider, apiKey, customUrl, modelId) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 6500) : null;
+    var t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    try {
+      if (provider === 'gemini') {
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelId) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        var r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'ok' }] }], generationConfig: { maxOutputTokens: 4 } })
+        });
+        if (!r.ok) return null;
+        var j = await r.json();
+        if (!j || !j.candidates || !j.candidates.length) return null;
+      } else {
+        var endpoint = provider === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions'
+          : (provider === 'openrouter' ? 'https://openrouter.ai/api/v1/chat/completions'
+          : (provider === 'custom' ? customUrl : 'https://api.openai.com/v1/chat/completions'));
+        var r2 = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+          signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({ model: modelId, max_tokens: 4, messages: [{ role: 'user', content: 'ok' }] })
+        });
+        if (!r2.ok) return null;
+      }
+      var t1 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      return { id: modelId, ms: Math.max(1, Math.round(t1 - t0)) };
+    } catch (e) {
+      return null;
+    } finally {
+      if (to) clearTimeout(to);
+    }
+  }
+
   async function fetchAvailableModels(provider, apiKey, customUrl) {
     if (!apiKey) throw new Error('Önce API anahtarınızı girin.');
+    var candidates = [];
     if (provider === 'gemini') {
       var r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey));
       var j = await r.json();
       if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
-      var exRx = /embedding|tts|imagen|veo|live|audio|image|transcribe|robotics|aqa|vision|learnlm/i;
-      return (j.models || [])
+      var exRx = /embedding|tts|imagen|veo|live|audio|image|transcribe|robotics|aqa|vision|learnlm|computer-use|deep-research|nano|gemma|bis|exp-0|thinking-exp/i;
+      var rawList = (j.models || [])
         .filter(function (m) { return m && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.indexOf('generateContent') !== -1; })
         .map(function (m) { return String(m.name || '').replace(/^models\//, '').trim(); })
-        .filter(function (nm) { return /^gemini-/i.test(nm) && !exRx.test(nm); })
-        .sort().reverse().slice(0, 24);
+        .filter(function (nm) { return /^gemini-/i.test(nm) && !exRx.test(nm); });
+      rawList.sort(function (a, b) {
+        function sc(s) {
+          var v = 0;
+          if (/flash-lite/i.test(s)) v += 30;
+          else if (/flash/i.test(s)) v += 25;
+          else if (/pro/i.test(s)) v += 15;
+          if (/2\.5|3\./.test(s)) v += 20;
+          else if (/2\.0/.test(s)) v += 10;
+          if (/preview|exp|-00\d|-\d{4}/i.test(s)) v -= 8;
+          return v;
+        }
+        return sc(b) - sc(a);
+      });
+      candidates = rawList.slice(0, 12);
+    } else {
+      var base = provider === 'groq' ? 'https://api.groq.com/openai/v1/models'
+        : (provider === 'openrouter' ? 'https://openrouter.ai/api/v1/models'
+        : (provider === 'custom' ? customUrl.replace(/\/chat\/completions.*$/, '/models') : 'https://api.openai.com/v1/models'));
+      var r2 = await fetch(base, { headers: { 'Authorization': 'Bearer ' + apiKey } });
+      var j2 = await r2.json();
+      if (!r2.ok) throw new Error((j2.error && j2.error.message) || ('HTTP ' + r2.status));
+      var exOai = /whisper|tts|dall-e|embedding|moderation|realtime|audio|transcribe|babbage|davinci|sora|guard/i;
+      var raw2 = (j2.data || []).map(function (m) { return m.id; }).filter(function (id) { return id && !exOai.test(id); });
+      if (provider === 'openai') raw2 = raw2.filter(function (id) { return /^(gpt-|o[134])/i.test(id); });
+      candidates = raw2.slice(0, 10);
     }
-    var base = provider === 'groq' ? 'https://api.groq.com/openai/v1/models'
-      : (provider === 'openrouter' ? 'https://openrouter.ai/api/v1/models'
-      : (provider === 'custom' ? customUrl.replace(/\/chat\/completions.*$/, '/models') : 'https://api.openai.com/v1/models'));
-    var r2 = await fetch(base, { headers: { 'Authorization': 'Bearer ' + apiKey } });
-    var j2 = await r2.json();
-    if (!r2.ok) throw new Error((j2.error && j2.error.message) || ('HTTP ' + r2.status));
-    return (j2.data || []).map(function (m) { return m.id; }).filter(Boolean).slice(0, 30);
+    if (!candidates.length) return [];
+
+    /* Her adayı canlı test et: yalnızca gerçekten yanıt veren modelleri hız sırasına göre döndür! */
+    var results = await Promise.all(candidates.map(function (id) { return probeSingleModel(provider, apiKey, customUrl, id); }));
+    var working = results.filter(Boolean).sort(function (a, b) { return a.ms - b.ms; });
+    return working;
   }
 
   async function callAiMessages(messages) {
@@ -10279,10 +10780,10 @@ window.MR_SYN_GROUPS = [
         '<div class="row"><button type="button" class="btn btn-xs" id="aic-cfg">⚙️ API &amp; Model</button><button type="button" class="btn btn-xs" id="aic-clr">🗑</button><button type="button" class="btn btn-xs" id="m-close">✕</button></div>' +
       '</div>' +
       buildUnifiedHubTabsHtml('aichat') +
-      '<div class="modal-body">' +
+      '<div class="modal-body ai-chat-body">' +
         '<div class="ai-chat-log" id="aic-log"></div>' +
-        '<form id="aic-form" class="row" style="align-items:stretch">' +
-          '<textarea class="textarea" id="aic-in" style="min-height:52px;flex:1" placeholder="Mesajınızı yazıp Enter\'a basın (Alt satır için Shift+Enter)..."></textarea>' +
+        '<form id="aic-form" class="row ai-chat-composer">' +
+          '<textarea class="textarea" id="aic-in" rows="1" placeholder="Mesajınızı yazın..."></textarea>' +
           '<button type="submit" class="btn btn-primary" id="aic-send">Gönder</button>' +
         '</form>' +
       '</div>', 860, { fixed: true }
@@ -10302,6 +10803,19 @@ window.MR_SYN_GROUPS = [
 
     var aicForm = document.getElementById('aic-form');
     var aicIn = document.getElementById('aic-in');
+    /* iOS Safari'de klavye açılınca pencerenin yukarı kaymasını anında kilitle */
+    aicIn.addEventListener('focus', function () {
+      setTimeout(function () {
+        try { window.scrollTo(0, 0); } catch (e) {}
+        if (MR.syncViewportMode) MR.syncViewportMode();
+        var lg = document.getElementById('aic-log');
+        if (lg) lg.scrollTop = lg.scrollHeight;
+      }, 90);
+      setTimeout(function () {
+        try { window.scrollTo(0, 0); } catch (e) {}
+        if (MR.syncViewportMode) MR.syncViewportMode();
+      }, 320);
+    });
     /* #11: Enter'a basınca direkt gönder (Shift+Enter yeni satır) */
     aicIn.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) {
@@ -10659,7 +11173,10 @@ window.MR_SYN_GROUPS = [
           list.map(function (t) { return '<button type="button" class="theme-tile ' + (curTheme === t.id ? 'active' : '') + '" data-set-theme="' + t.id + '"><span class="theme-swatch" style="background:' + t.swatch + '"></span><span>' + esc(t.name) + '</span></button>'; }).join('') +
         '</div></div>';
       });
-      body += '<div class="card"><div class="between"><div><strong style="font-size:0.86rem">✨ Kritik Vurgular</strong><div class="muted" style="font-size:0.76rem">Süre, oran, tuzak ve makam kelimelerini renkli vurgular.</div></div><button type="button" class="btn btn-sm ' + (MR.isHighlightOn() ? 'btn-primary' : '') + '" id="set-toggle-hl">' + (MR.isHighlightOn() ? 'AÇIK' : 'KAPALI') + '</button></div></div>';
+      body += '<div class="card" style="display:flex;flex-direction:column;gap:10px">' +
+        '<div class="between"><div><strong style="font-size:0.86rem">✨ Kritik Vurgular</strong><div class="muted" style="font-size:0.76rem">Süre, oran, tuzak ve makam kelimelerini renkli vurgular.</div></div><button type="button" class="btn btn-sm ' + (MR.isHighlightOn() ? 'btn-primary' : '') + '" id="set-toggle-hl">' + (MR.isHighlightOn() ? 'AÇIK' : 'KAPALI') + '</button></div>' +
+        '<div class="between" style="padding-top:10px;border-top:1px solid var(--glass-border)"><div><strong style="font-size:0.86rem">👆 Kaydırarak Sekme Değiştir</strong><div class="muted" style="font-size:0.76rem">Ana ekranı veya araç pencerelerini sağa-sola kaydırarak sekmeler arası geçiş yapın.</div></div><button type="button" class="btn btn-sm ' + (MR.isSwipeNavOn() ? 'btn-primary' : '') + '" id="set-toggle-swipe">' + (MR.isSwipeNavOn() ? 'AÇIK' : 'KAPALI') + '</button></div>' +
+      '</div>';
     }
     else if (settingsTab === 'yedek') {
       var customExamsList = ((APP.examsData && APP.examsData.exams) || []).filter(function (ex) {
@@ -10688,10 +11205,14 @@ window.MR_SYN_GROUPS = [
             '<div><label class="muted">Sağlayıcı</label><select class="select" id="ai-prov">' + AI_PROVIDERS.map(function (p) { return '<option value="' + p.id + '"' + (cfg.provider === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></div>' +
             '<div><label class="muted">Aktif Model</label><input class="input mono" id="ai-model" value="' + esc(cfg.model || '') + '"></div>' +
           '</div>' +
-          '<div style="margin-bottom:10px"><label class="muted">API Anahtarı</label><div class="row"><input type="password" class="input mono" id="ai-key" style="flex:1" value="' + esc(cfg.apiKey || '') + '" placeholder="AIza... / gsk_... / sk-..."><button type="button" class="btn btn-sm btn-amber" id="ai-fetch-models">🔍 Modelleri Getir</button></div></div>' +
+          '<div style="margin-bottom:10px"><label class="muted">API Anahtarı</label><div class="row"><input type="password" class="input mono" id="ai-key" style="flex:1" value="' + esc(cfg.apiKey || '') + '" placeholder="AIza... / gsk_... / sk-..."><button type="button" class="btn btn-sm btn-amber" id="ai-fetch-models">⚡ Hızlı Modelleri Bul</button></div></div>' +
           '<div id="ai-curl-wrap" style="margin-bottom:10px;' + (cfg.provider === 'custom' ? '' : 'display:none') + '"><label class="muted">Özel Endpoint URL</label><input class="input mono" id="ai-url" value="' + esc(cfg.customUrl || '') + '" placeholder="https://.../v1/chat/completions"></div>' +
           '<div id="ai-models-box" style="margin-bottom:12px">' +
-            (discoveredModels.length ? ('<div class="muted" style="font-size:0.74rem;margin-bottom:6px">Anahtarınız için kullanılabilir modeller (seçmek için tıklayın):</div><div class="preset-chips">' + discoveredModels.map(function (m) { return '<button type="button" class="preset-chip ' + (cfg.model === m ? 'active' : '') + '" data-pick-m="' + esc(m) + '">' + esc(m) + '</button>'; }).join('') + '</div>') : '') +
+            (discoveredModels.length ? ('<div class="muted" style="font-size:0.74rem;margin-bottom:6px">⚡ Doğrulanmış çalışır modeller (en hızlıdan yavaşa):</div><div class="preset-chips">' + discoveredModels.map(function (m, idx) {
+              var mid = typeof m === 'string' ? m : m.id;
+              var mms = typeof m === 'object' && m.ms ? (' · ' + m.ms + 'ms') : '';
+              return '<button type="button" class="preset-chip ' + (cfg.model === mid ? 'active' : '') + '" data-pick-m="' + esc(mid) + '">' + (idx === 0 ? '⚡ ' : '') + esc(mid) + '<span class="muted mono" style="font-size:0.65rem">' + esc(mms) + '</span></button>';
+            }).join('') + '</div>') : '') +
           '</div>' +
           '<button type="button" class="btn btn-primary btn-sm" id="ai-save">💾 API Ayarlarını Kaydet</button>' +
         '</div>';
@@ -10760,6 +11281,8 @@ window.MR_SYN_GROUPS = [
     if (settingsTab === 'gorunum') {
       document.querySelectorAll('[data-set-theme]').forEach(function (b) { b.onclick = function () { MR.applyTheme(b.getAttribute('data-set-theme')); renderSettingsModal(); }; });
       document.getElementById('set-toggle-hl').onclick = function () { MR.applyHighlightPref(!MR.isHighlightOn()); renderSettingsModal(); };
+      var swBtn = document.getElementById('set-toggle-swipe');
+      if (swBtn) swBtn.onclick = function () { MR.applySwipeNavPref(!MR.isSwipeNavOn()); renderSettingsModal(); };
     }
     else if (settingsTab === 'yedek') {
       document.getElementById('bk-export').onclick = function () {
@@ -10847,19 +11370,23 @@ window.MR_SYN_GROUPS = [
       bindPickChips();
       async function runModelFetch() {
         var k = keyIn.value.trim(); if (!k) { MR.toast('Önce API anahtarınızı yapıştırın.', 'warn'); return; }
-        fetchBtn.disabled = true; fetchBtn.textContent = '⏳ Sorgulanıyor...';
+        fetchBtn.disabled = true; fetchBtn.textContent = '⚡ Test ediliyor...';
+        mBox.innerHTML = '<div class="muted" style="font-size:0.75rem">⏳ Anahtarınızla gerçekten çalışan modeller test ediliyor ve en hızlısı ölçülüyor...</div>';
         try {
           discoveredModels = await fetchAvailableModels(provSel.value, k, urlIn.value.trim());
-          if (!discoveredModels.length) throw new Error('Bu anahtar için uyumlu sohbet modeli bulunamadı.');
-          if (discoveredModels.indexOf(modIn.value.trim()) === -1) modIn.value = discoveredModels[0];
-          saveAiCfg({ provider: provSel.value, model: modIn.value.trim(), apiKey: k, customUrl: urlIn.value.trim() });
-          mBox.innerHTML = '<div class="muted" style="font-size:0.74rem;margin-bottom:6px">✅ ' + discoveredModels.length + ' kullanılabilir model bulundu (seçmek için tıklayın):</div><div class="preset-chips">' +
-            discoveredModels.map(function (m) { return '<button type="button" class="preset-chip ' + (modIn.value.trim() === m ? 'active' : '') + '" data-pick-m="' + esc(m) + '">' + esc(m) + '</button>'; }).join('') + '</div>';
+          if (!discoveredModels.length) throw new Error('Bu anahtar ile aktif yanıt veren sohbet modeli bulunamadı (kota veya yetki kontrol edin).');
+          var fastest = discoveredModels[0];
+          modIn.value = fastest.id;
+          saveAiCfg({ provider: provSel.value, model: fastest.id, apiKey: k, customUrl: urlIn.value.trim() });
+          mBox.innerHTML = '<div class="muted" style="font-size:0.74rem;margin-bottom:6px">⚡ <strong>' + discoveredModels.length + '</strong> çalışır model doğrulandı · En hızlısı otomatik seçildi: <strong>' + esc(fastest.id) + ' (' + fastest.ms + ' ms)</strong></div><div class="preset-chips">' +
+            discoveredModels.map(function (m, idx) {
+              return '<button type="button" class="preset-chip ' + (modIn.value.trim() === m.id ? 'active' : '') + '" data-pick-m="' + esc(m.id) + '">' + (idx === 0 ? '⚡ ' : '') + esc(m.id) + ' <span class="muted mono" style="font-size:0.65rem">· ' + m.ms + 'ms</span></button>';
+            }).join('') + '</div>';
           bindPickChips();
-          MR.toast(discoveredModels.length + ' model listelendi.', 'ok');
+          MR.toast('En hızlı model seçildi: ' + fastest.id + ' (' + fastest.ms + ' ms)', 'ok');
         } catch (err) {
           mBox.innerHTML = '<div class="badge badge-danger">⚠️ ' + esc(err.message || err) + '</div>';
-        } finally { fetchBtn.disabled = false; fetchBtn.textContent = '🔍 Modelleri Getir'; }
+        } finally { fetchBtn.disabled = false; fetchBtn.textContent = '⚡ Hızlı Modelleri Bul'; }
       }
       fetchBtn.onclick = runModelFetch;
       /* #11: API anahtarı yapıştırılınca modelleri otomatik sorgula */
@@ -10975,6 +11502,14 @@ window.MR_SYN_GROUPS = [
     return false;
   }
 
+  var NAV_ORDER = ['mevzuat', 'puf', 'soru', 'salon', 'sor', 'egilim'];
+  function syncAllNavLiquidPills(instant) {
+    var dNav = document.querySelector('.desktop-nav');
+    var mNav = document.querySelector('.mobile-nav');
+    if (dNav && MR.syncLiquidPill) MR.syncLiquidPill(dNav, '.nav-btn', !!instant);
+    if (mNav && MR.syncLiquidPill) MR.syncLiquidPill(mNav, '.mnav-btn', !!instant);
+  }
+
   function navigate(viewId, opts) {
     viewId = viewId === 'gidisat' ? 'egilim' : (viewId || 'mevzuat');
     /* Kullanıcı zaten o ana sekmedeyse ve opts yoksa sayfanın en başına dön */
@@ -10982,10 +11517,17 @@ window.MR_SYN_GROUPS = [
       scrollActiveViewToTop();
       return;
     }
+    var prevIdx = NAV_ORDER.indexOf(APP.view);
+    var nextIdx = NAV_ORDER.indexOf(viewId);
+    var slideDir = (opts && opts.slideDir) || ((prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) ? (nextIdx > prevIdx ? 1 : -1) : 0);
+
     /* #2: Sekme değiştirmeden önce aktif görünümün tam kaydırma konumunu kaydet */
     saveAllActiveScrolls();
     APP.view = viewId;
     document.querySelectorAll('[data-nav]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nav') === APP.view); });
+    syncAllNavLiquidPills(prevIdx === -1);
+    requestAnimationFrame(function () { syncAllNavLiquidPills(prevIdx === -1); });
+
     var stage = document.getElementById('main-stage'); if (!stage) return;
     if (APP.view === 'mevzuat') MR.renderMevzuat(stage, opts && opts.jumpSecIdx, opts && opts.queryHighlight);
     else if (APP.view === 'puf') MR.renderPuf(stage, opts);
@@ -10993,6 +11535,12 @@ window.MR_SYN_GROUPS = [
     else if (APP.view === 'salon') MR.renderSinavSalonu(stage);
     else if (APP.view === 'sor') renderBanaSor(stage);
     else if (APP.view === 'egilim') renderEgilimlerim(stage);
+
+    if (slideDir && stage.firstElementChild) {
+      var cls = slideDir > 0 ? 'slide-from-right' : 'slide-from-left';
+      stage.firstElementChild.classList.add(cls);
+      setTimeout(function () { if (stage.firstElementChild) stage.firstElementChild.classList.remove(cls); }, 260);
+    }
   }
 
   /* ==================== GİRİŞ & BAŞLATMA (#7 KÜÇÜK HARF · #17 BACKDROP KORUMASI) ==================== */
@@ -11075,6 +11623,92 @@ window.MR_SYN_GROUPS = [
       if (e.target === bd && downOnBd) MR.closeModal();
       downOnBd = false;
     });
+
+    /* Liquid Glass yüzen cam kapsülü: üst ve alt ana sekme barlarına bağla */
+    var dNav = document.querySelector('.desktop-nav');
+    var mNav = document.querySelector('.mobile-nav');
+    if (dNav && MR.attachLiquidBar) MR.attachLiquidBar(dNav, '.nav-btn', function (btn) { navigate(btn.getAttribute('data-nav')); });
+    if (mNav && MR.attachLiquidBar) MR.attachLiquidBar(mNav, '.mnav-btn', function (btn) { navigate(btn.getAttribute('data-nav')); });
+    window.addEventListener('resize', function () {
+      syncAllNavLiquidPills(true);
+      var tBar = document.getElementById('tools-tabs');
+      if (tBar && MR.syncLiquidPill) MR.syncLiquidPill(tBar, '.tab-btn', true);
+      var pBar = document.getElementById('puf-tabs-bar');
+      if (pBar && MR.syncLiquidPill) MR.syncLiquidPill(pBar, '.tab-btn', true);
+    });
+
+    /* Akıllı Yatay Kaydırma (Swipe) Yardımcıları */
+    function isHorizScrollableTarget(el, stopEl) {
+      while (el && el !== stopEl && el !== document.body) {
+        var tag = (el.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable) return true;
+        if (el.classList && (el.classList.contains('calc-res-fixed') || el.classList.contains('calc-sub-fixed') || el.classList.contains('slot-card'))) return true;
+        try {
+          var cs = getComputedStyle(el);
+          if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 8) return true;
+        } catch (e) {}
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    /* 1) Ana Ekranda Sağa-Sola Kaydırarak Modül Değiştirme */
+    var stageEl = document.getElementById('main-stage');
+    if (stageEl) {
+      var stTouch = null;
+      stageEl.addEventListener('touchstart', function (e) {
+        if (!MR.isSwipeNavOn() || !e.touches || e.touches.length !== 1) { stTouch = null; return; }
+        var bdEl = document.getElementById('modal-backdrop');
+        if (bdEl && bdEl.classList.contains('open')) { stTouch = null; return; }
+        var ctxEl = document.getElementById('ctx-menu');
+        if (ctxEl && ctxEl.classList.contains('open')) { stTouch = null; return; }
+        if (document.querySelector('.sidebar-pane.mobile-open')) { stTouch = null; return; }
+        if (MR.isExamActive && MR.isExamActive()) { stTouch = null; return; }
+        var t = e.touches[0];
+        if (t.clientX < 24 || t.clientX > (window.innerWidth - 24)) { stTouch = null; return; }
+        if (isHorizScrollableTarget(e.target, stageEl)) { stTouch = null; return; }
+        stTouch = { x: t.clientX, y: t.clientY, ts: Date.now() };
+      }, { passive: true });
+      stageEl.addEventListener('touchend', function (e) {
+        if (!stTouch || !e.changedTouches || !e.changedTouches.length) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - stTouch.x, dy = t.clientY - stTouch.y, dt = Date.now() - stTouch.ts;
+        stTouch = null;
+        if (dt > 650 || Math.abs(dx) < 62 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+        var ci = NAV_ORDER.indexOf(APP.view);
+        if (ci === -1) return;
+        var dir = dx < 0 ? 1 : -1;
+        var ni = ci + dir;
+        if (ni >= 0 && ni < NAV_ORDER.length) navigate(NAV_ORDER[ni], { slideDir: dir });
+      }, { passive: true });
+    }
+
+    /* 2) Pencere (Modal) İçinde Sağa-Sola Kaydırarak Araçlar Arası Geçiş */
+    var mBox = document.getElementById('modal-box');
+    if (mBox) {
+      var mTouch = null;
+      mBox.addEventListener('touchstart', function (e) {
+        if (!MR.isSwipeNavOn() || !e.touches || e.touches.length !== 1) { mTouch = null; return; }
+        if (!document.getElementById('tools-tabs')) { mTouch = null; return; }
+        if (!e.target || !e.target.closest('.modal-body')) { mTouch = null; return; }
+        var t = e.touches[0];
+        if (t.clientX < 20 || t.clientX > (window.innerWidth - 20)) { mTouch = null; return; }
+        if (isHorizScrollableTarget(e.target, mBox)) { mTouch = null; return; }
+        mTouch = { x: t.clientX, y: t.clientY, ts: Date.now() };
+      }, { passive: true });
+      mBox.addEventListener('touchend', function (e) {
+        if (!mTouch || !e.changedTouches || !e.changedTouches.length) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - mTouch.x, dy = t.clientY - mTouch.y, dt = Date.now() - mTouch.ts;
+        mTouch = null;
+        if (dt > 650 || Math.abs(dx) < 62 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+        var ci = HUB_ORDER.indexOf(activeHubKey);
+        if (ci === -1) return;
+        var dir = dx < 0 ? 1 : -1;
+        var ni = ci + dir;
+        if (ni >= 0 && ni < HUB_ORDER.length) openHubByKey(HUB_ORDER[ni], dir);
+      }, { passive: true });
+    }
 
     setInterval(updateBottomStrip, 1000);
     var sess = MR.loadSession();
