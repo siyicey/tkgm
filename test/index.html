@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MEVZUAT KOKPİTİ // v220 Çevrim Dışı Çalışma Sistemi</title>
+  <title>MEVZUAT KOKPİTİ // v222 Çevrim Dışı Çalışma Sistemi</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="mr-theme-color" content="#111d36">
   <meta name="mobile-web-app-capable" content="yes">
@@ -4989,8 +4989,7 @@ html[data-theme="ipados"] .card.mev-sec-card,
 html[data-theme="ipados"] .full-doc-paper .full-doc-sec {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 160px;
+
 }
 html[data-theme="ipados"] .card.mev-sec-card,
 html[data-theme="ipados"] .full-doc-paper .full-doc-sec {
@@ -5064,6 +5063,140 @@ html[data-theme="seffaf"] .modal-box { background-color: rgba(240, 247, 255, 0.8
   }
 }
 
+  
+/* ==================== v221: ARAMADAN GELİNEN HEDEF MADDEDE KIRMIZI ÇERÇEVE ==================== */
+@keyframes mrJumpRedPulse {
+  0%   { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.55), 0 0 26px rgba(239, 68, 68, 0.36); }
+  50%  { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25), 0 0 14px rgba(239, 68, 68, 0.18); }
+  100% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.50), 0 0 22px rgba(239, 68, 68, 0.30); }
+}
+.card.jump-target-red,
+.full-doc-paper .full-doc-sec.jump-target-red {
+  border: 2.5px solid #ef4444 !important;
+  border-radius: 12px !important;
+  background-color: rgba(239, 68, 68, 0.11) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.34), 0 0 22px rgba(239, 68, 68, 0.26) !important;
+  animation: mrJumpRedPulse 1.5s ease-in-out 2;
+  position: relative;
+  z-index: 2;
+}
+html[data-light="1"] .card.jump-target-red,
+html[data-light="1"] .full-doc-paper .full-doc-sec.jump-target-red {
+  border-color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.08) !important;
+}
+
+  
+/* ==================== v222: TEMA UYUMLU GİRİŞ EKRANI & VERGİ DAİRESİ (VİV) KARTI ==================== */
+.auth-gate {
+  background-color: var(--bg-base) !important;
+  background-image:
+    radial-gradient(ellipse 62% 52% at 10% 8%, var(--bg-mesh-1) 0%, transparent 64%),
+    radial-gradient(ellipse 56% 50% at 92% 16%, var(--bg-mesh-2) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 48% at 50% 96%, var(--bg-mesh-3) 0%, transparent 66%) !important;
+}
+html[data-theme="seffaf"] .auth-gate {
+  background-image:
+    radial-gradient(ellipse 56% 50% at 8% 8%, rgba(56, 189, 248, 0.52) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 48% at 92% 14%, rgba(192, 132, 252, 0.44) 0%, transparent 62%),
+    radial-gradient(ellipse 54% 48% at 52% 94%, rgba(52, 211, 153, 0.36) 0%, transparent 64%),
+    linear-gradient(135deg, #e0f2fe 0%, #ede9fe 52%, #dcfce7 100%) !important;
+}
+html[data-theme="ipados"] .auth-gate {
+  background-image:
+    radial-gradient(circle at 50% 44%, transparent 15.5%, rgba(255, 255, 255, 0.08) 16.0%, rgba(255, 255, 255, 0.08) 16.9%, transparent 17.5%),
+    radial-gradient(circle at 50% 44%, transparent 28.5%, rgba(255, 255, 255, 0.065) 29.0%, rgba(255, 255, 255, 0.065) 30.1%, transparent 30.8%),
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(82, 92, 110, 0.36) 0%, rgba(22, 26, 36, 0.24) 56%, #040508 100%) !important;
+}
+.auth-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--glass-surface-strong) !important;
+  background-image: var(--glass-sheen) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1.5px solid var(--accent-border) !important;
+  color: var(--text-main) !important;
+  box-shadow:
+    0 6px 0 var(--glass-lip),
+    0 26px 68px -12px rgba(0, 0, 0, 0.56),
+    inset 0 1.5px 0 var(--glass-bevel-top) !important;
+}
+html[data-light="1"] .auth-card {
+  box-shadow:
+    0 5px 0 var(--glass-lip),
+    0 22px 54px -14px rgba(15, 23, 42, 0.24),
+    inset 0 1.5px 0 var(--glass-bevel-top) !important;
+}
+html[data-club="1"] .auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--topbar-bg);
+  border-bottom: 2px solid var(--topbar-border);
+}
+.auth-hero {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.auth-title {
+  font-size: 1.38rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+.auth-disclaimer {
+  background: var(--amber-soft) !important;
+  border: 1px solid var(--amber) !important;
+  border-left: 4px solid var(--amber) !important;
+  color: var(--amber-text) !important;
+}
+.auth-disc-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--text-main);
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.auth-device-bar {
+  background: var(--accent-soft) !important;
+  border: 1px dashed var(--accent-border) !important;
+}
+.auth-keep-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--emerald-text);
+  cursor: pointer;
+}
+.auth-err {
+  background: var(--danger-soft) !important;
+  border: 1px solid var(--danger) !important;
+  color: var(--danger-text) !important;
+}
+
+/* Vergi Dairesi VİV Kutusu (Tapu Harç & Mali) */
+.mali-viv-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--glass-card);
+  border: 1.5px solid var(--pink);
+}
+
   </style>
 </head>
 <body class="auth-locked">
@@ -5071,25 +5204,25 @@ html[data-theme="seffaf"] .modal-box { background-color: rgba(240, 247, 255, 0.8
   <!-- GİRİŞ EKRANI -->
   <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-label="Kullanıcı Girişi">
     <div class="auth-card">
-      <div style="text-align:center;margin-bottom:10px">
-        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v220</span>
-        <h1 style="font-size:1.38rem;font-weight:900;letter-spacing:0.04em;color:#f8fafc">MEVZUAT KOKPİTİ</h1>
-        <div class="muted" style="font-size:0.78rem;margin-top:3px">100 Tam Metin Mevzuat · 509 Püf Kartı · 438 Soru · 8 Deneme</div>
+      <div class="auth-hero">
+        <span class="badge badge-accent" style="margin-bottom:8px">📚 BAĞIMSIZ MEVZUAT &amp; SINAV HAZIRLIK SİSTEMİ · v222</span>
+        <h1 class="auth-title">MEVZUAT KOKPİTİ</h1>
+        <div class="muted" style="font-size:0.78rem;margin-top:3px">Binlerce Sayfalık Güncel Mevzuat · Yüzlerce Püf Kartı &amp; Soru · Çoklu Deneme Sınavları</div>
       </div>
 
       <div class="auth-disclaimer">
-        BU UYGULAMA SINAVLARA HAZIRLIK AMACIYLA GELİŞTİRİLMİŞ BAĞIMSIZ BİR DİJİTAL ÇALIŞMA ARACIDIR; HERHANGİ BİR RESMÎ KURUM VEYA KURULUŞA AİT DEĞİLDİR. MEVZUAT METİNLERİNİN GÜNCELLİĞİNİ RESMÎ KAYNAKLARDAN TEYİT ETMENİZ ÖNEMLE RİCA OLUNUR. İLETİŞİM: <a href="mailto:siyicey@gmail.com" style="color:#67e8f9">siyicey@gmail.com</a>
+        BU UYGULAMA SINAVLARA HAZIRLIK AMACIYLA GELİŞTİRİLMİŞ BAĞIMSIZ BİR DİJİTAL ÇALIŞMA ARACIDIR; HERHANGİ BİR RESMÎ KURUM VEYA KURULUŞA AİT DEĞİLDİR. MEVZUAT METİNLERİNİN GÜNCELLİĞİNİ RESMÎ KAYNAKLARDAN TEYİT ETMENİZ ÖNEMLE RİCA OLUNUR. İLETİŞİM: <a href="mailto:siyicey@gmail.com" style="color:var(--accent-text);font-weight:750">siyicey@gmail.com</a>
       </div>
 
-      <label style="display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.35);cursor:pointer;margin-bottom:10px;font-size:0.82rem;font-weight:700">
-        <input type="checkbox" id="auth-disc-cb" style="width:17px;height:17px;accent-color:#10b981">
+      <label class="auth-disc-row">
+        <input type="checkbox" id="auth-disc-cb" style="width:17px;height:17px;accent-color:var(--emerald)">
         <span>Okudum, anladım, kabul ediyorum.</span>
       </label>
 
       <div class="auth-device-bar">
         <div>
-          <div style="font-size:0.7rem;color:#94a3b8;font-weight:650">📱 BU CİHAZIN KODU</div>
-          <div class="mono" id="auth-dev-val" style="font-size:1.05rem;font-weight:900;letter-spacing:0.12em;color:#67e8f9">---- --</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);font-weight:700">📱 BU CİHAZIN KODU</div>
+          <div class="mono" id="auth-dev-val" style="font-size:1.05rem;font-weight:900;letter-spacing:0.12em;color:var(--accent-text)">---- --</div>
         </div>
         <button type="button" class="btn btn-xs btn-primary" id="auth-copy-dev">📋 Kopyala</button>
       </div>
@@ -5112,8 +5245,8 @@ html[data-theme="seffaf"] .modal-box { background-color: rgba(240, 247, 255, 0.8
             <input type="password" id="auth-pass" class="input" placeholder="Bu cihaza özel şifre" autocapitalize="none" autocorrect="off" spellcheck="false">
           </div>
         </div>
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.8rem;color:#6ee7b7;cursor:pointer">
-          <input type="checkbox" id="auth-keep-cb" style="width:16px;height:16px;accent-color:#10b981">
+        <label class="auth-keep-row">
+          <input type="checkbox" id="auth-keep-cb" style="width:16px;height:16px;accent-color:var(--emerald)">
           <span>Bu cihazda oturumu açık tut</span>
         </label>
         <button type="submit" class="btn btn-primary" style="width:100%;min-height:42px;font-size:0.92rem">🔐 Sisteme Giriş Yap</button>
@@ -5128,7 +5261,7 @@ html[data-theme="seffaf"] .modal-box { background-color: rgba(240, 247, 255, 0.8
         </div>
       </div>
 
-      <div class="mono" style="text-align:center;font-size:0.7rem;color:#94a3b8;margin-top:10px">🔒 Cihaz kilidi ve kullanıcı filigranı aktiftir · %100 Çevrim Dışı Mimari</div>
+      <div class="mono" style="text-align:center;font-size:0.7rem;color:var(--text-muted);margin-top:10px">🔒 Cihaz kilidi ve kullanıcı filigranı aktiftir · %100 Çevrim Dışı Mimari</div>
     </div>
   </div>
 
@@ -5371,6 +5504,7 @@ window.MR_DEFAULT_SHORTCUTS = [
 window.MR_HARC_ITEMS = [
     { id: '20a', code: '20.a', title: 'Satış / İvaz Karşılığı Devir / Ölünceye Kadar Bakma / Trampa', type: 'nispi', rate: 20, bothSides: true, note: '7566 s.K. m.9 (Yürürlük: 10.12.2025): Emlak vergisi değerinden az olmamak üzere beyan edilen devir ve iktisap bedeli üzerinden DEVİR EDEN ve DEVİR ALAN için ayrı ayrı Binde 20 (Toplam Binde 40).' },
     { id: '4',   code: '4',    title: 'Bağışlama (Hibe) / İvazsız İntifa Feragati / Süreli İntifa Sona Ermesi', type: 'nispi', rate: 68.31, bothSides: false, note: 'Kayıtlı değer üzerinden Binde 68,31 (kanuni mirasçılar dışında intifa hakkından kuru mülkiyet sahibi lehine ivazsız feragat ve süreli intifada süre dolması dâhil).' },
+    { id: 'INTIKAL', code: '3 / VİV', title: 'Miras İntikali (Tapu Harcı Yok · Vergi Dairesi Veraset Vergisi)', type: 'zero', rate: 0, bothSides: false, note: '492 s.K. (4) Sayılı Tarife m.3 uyarınca miras yoluyla intikalde tapu harcı ALINMAZ (0 ₺); yalnızca Döner Sermaye hizmet bedeli ile şartları oluşursa Vergi Dairesinde Veraset ve İntikal Vergisi (7338 s.K.) tahsil edilir.' },
     { id: '7a',  code: '7.a',  title: 'İpotek Tesisi (Sağlanan Borç Miktarı Üzerinden)', type: 'nispi', rate: 4.55, bothSides: false, tacirHalf: true, note: 'İpotekte sağlanan borç miktarı üzerinden Binde 4,55. (6728 s.K. m.38 gereği tacirler arası ipotek tesisinde %50 indirimli: Binde 2,275).' },
     { id: '7b',  code: '7.b',  title: 'İpoteğe Dahil Gayrimenkul Değiştirme / Teminat İlavesi', type: 'nispi', rate: 4.55, bothSides: false, tacirHalf: true, note: 'Borç miktarı üzerinden Binde 4,55. (Tacirler arası %50 indirimli).' },
     { id: '7c',  code: '7.c',  title: 'Mevcut İpotek Derecelerinin Sonradan Değişikliği', type: 'nispi', rate: 2.27, bothSides: false, tacirHalf: true, note: 'Borç miktarı üzerinden Binde 2,27. (Tacirler arası %50 indirimli).' },
@@ -6958,7 +7092,7 @@ window.MR_SYN_GROUPS = [
     opts = opts || {};
     var resetProgress = opts.resetProgress !== false;
     try {
-      var buildStamp = todayIso() + '-v220-' + Date.now().toString(36);
+      var buildStamp = todayIso() + '-v222-' + Date.now().toString(36);
 
       /* 1) Blocklist & Özel Kullanıcılar */
       var blArr = Array.isArray(opts.blocklist) ? opts.blocklist : getBlocklist();
@@ -7068,7 +7202,7 @@ window.MR_SYN_GROUPS = [
       if (elEx) elEx.textContent = safeJsonForScript(examsCopy);
 
       var htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-      var fname = 'mevzuat-kokpiti-v220-' + todayIso() + '.html';
+      var fname = 'mevzuat-kokpiti-v222-' + todayIso() + '.html';
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }));
       a.download = fname;
@@ -7938,21 +8072,29 @@ window.MR_SYN_GROUPS = [
     });
 
     if (typeof jumpSecIdx === 'number') {
-      setTimeout(function () {
-        var target = document.getElementById('mev-sec-' + jumpSecIdx);
-        var scroller = document.getElementById('mev-reader-scroll');
-        if (target && scroller) {
-          var topY = Math.max(0, scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 16);
-          scroller.scrollTo({ top: topY, behavior: 'smooth' });
-          mevState.readerScrollByDoc[curDoc.id] = topY;
-          target.classList.add('flash-target');
-          setTimeout(function () { target.classList.remove('flash-target'); }, 2800);
-        } else if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          target.classList.add('flash-target');
-          setTimeout(function () { target.classList.remove('flash-target'); }, 2800);
+      (function (targetIdx, targetDocId) {
+        function alignExact(addBorder) {
+          var target = document.getElementById('mev-sec-' + targetIdx);
+          var scroller = document.getElementById('mev-reader-scroll');
+          if (!target) return;
+          if (scroller) {
+            var topY = Math.max(0, scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 10);
+            scroller.scrollTop = topY;
+            mevState.readerScrollByDoc[targetDocId] = topY;
+          } else {
+            target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+          if (addBorder) {
+            stage.querySelectorAll('.jump-target-red').forEach(function (el) { el.classList.remove('jump-target-red'); });
+            target.classList.add('jump-target-red');
+            clearTimeout(target._jrt);
+            target._jrt = setTimeout(function () { target.classList.remove('jump-target-red'); }, 12000);
+          }
         }
-      }, 80);
+        requestAnimationFrame(function () { alignExact(true); });
+        setTimeout(function () { alignExact(false); }, 70);
+        setTimeout(function () { alignExact(false); }, 220);
+      })(jumpSecIdx, curDoc.id);
     } else if (rdScroll && mevState.readerScrollByDoc[curDoc.id]) {
       var rTop = mevState.readerScrollByDoc[curDoc.id];
       rdScroll.scrollTop = rTop;
@@ -9031,13 +9173,50 @@ window.MR_SYN_GROUPS = [
 
   /* ---------- BANA SOR AKILLI KOMUT & HESAPLAMA MOTORU (v215) ---------- */
   function parseTurkishMoney(str) {
-    var s = String(str || '').toLowerCase();
-    var mMil = s.match(/(\d+(?:[.,]\d+)?)\s*(?:milyon|mln|m\b)/i);
+    var s = MR.normTr(str || '');
+    /* Kanun numaraları, yıllar, katsayı ve adet ifadelerini paradan ayır */
+    s = s.replace(/\b(?:6306|492|2644|3402|4721|6098|634|657|7566|6728|6361|5737|2942|5403|3194)\b(?:\s*sayili|\s*s\.?k\.?|\s*kanun|\s*kapsam|\s*muaf)?/g, ' ');
+    s = s.replace(/\b(?:202[0-9]|203[0-9])\b(?:\s*yili|\s*yilinda)?/g, ' ');
+    s = s.replace(/katsayi\w*\s*\d+(?:[.,]\d+)?/g, ' ');
+    s = s.replace(/\d+(?:[.,]\d+)?\s*(?:katsayi|carpan|x\b|kat\b|daire|bagimsiz\s*bolum|sayfa|parsel|adet|tane|kisi|m2|metrekare|gun|ay|yil|madde)/g, ' ');
+    s = s.replace(/\d+\s*\/\s*\d+/g, ' ');
+
+    /* "yarım milyon" / "bir buçuk milyon" / "2 buçuk milyon" */
+    if (/yarim\s*milyon/.test(s)) return 500000;
+    var mBucuk = s.match(/\b(bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|\d+)\s*bucuk\s*(milyon|mln|bin)\b/);
+    if (mBucuk) {
+      var wMap = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10 };
+      var baseN = wMap[mBucuk[1]] || parseFloat(mBucuk[1]) || 0;
+      if (baseN > 0) return Math.round((baseN + 0.5) * (mBucuk[2] === 'bin' ? 1000 : 1000000));
+    }
+
+    /* Bileşik ifade: "2 milyon 500 bin" veya "1 milyon 250 bin 500" */
+    var mComp = s.match(/(\d+(?:[.,]\d+)?)\s*(?:milyon|mln)\s*(\d+(?:[.,]\d+)?)\s*bin(?:\s*(\d{1,3}))?/);
+    if (mComp) {
+      var tot = parseFloat(mComp[1].replace(',', '.')) * 1000000 + parseFloat(mComp[2].replace(',', '.')) * 1000;
+      if (mComp[3]) tot += parseFloat(mComp[3]);
+      return Math.round(tot);
+    }
+
+    /* Tekil milyon: "3,5 milyon", "2 mln", "4m" */
+    var mMil = s.match(/(\d+(?:[.,]\d+)?)\s*(?:milyon|mln|m\b)/);
     if (mMil) return Math.round(parseFloat(mMil[1].replace(',', '.')) * 1000000);
-    var mBin = s.match(/(\d+(?:[.,]\d+)?)\s*(?:bin|k\b)/i);
+
+    /* Tekil bin: "750 bin", "1250 bin", "850k" */
+    var mBin = s.match(/(\d+(?:[.,]\d+)?)\s*(?:bin|k\b)/);
     if (mBin) return Math.round(parseFloat(mBin[1].replace(',', '.')) * 1000);
+
+    /* Noktalı veya boşluklu Türk para formatı: "2.500.000" veya "2 500 000" */
     var mDot = s.match(/\b(\d{1,3}(?:\.\d{3})+(?:,\d+)?)\b/);
     if (mDot) return Math.round(parseFloat(mDot[1].replace(/\./g, '').replace(',', '.')));
+    var mSp = s.match(/\b(\d{1,3}(?:\s\d{3})+)\b/);
+    if (mSp) return Math.round(parseFloat(mSp[1].replace(/\s+/g, '')));
+
+    /* Açıkça TL / lira / ₺ ile yazılmış tutarlar: "5000 tl", "750 lira" */
+    var mTl = s.match(/\b(\d+(?:[.,]\d+)?)\s*(?:tl|lira|turk\s*lirasi|₺)/);
+    if (mTl) return Math.round(parseFloat(mTl[1].replace(',', '.')));
+
+    /* Düz 4+ basamaklı sayı (örn. 1500000, 850000) */
     var mPlain = s.match(/\b(\d{4,12})(?:,\d+)?\b/);
     if (mPlain) return Math.round(parseFloat(mPlain[1]));
     return 0;
@@ -9156,52 +9335,370 @@ window.MR_SYN_GROUPS = [
     return { kind: 'stats', html: html };
   }
 
-  function trySmartHarcAnswer(q) {
-    var qn = MR.normTr(q);
-    var hasHarcKw = /(tapu\s*harc|harci|harc\s*hesap|harc\s*ne\s*kadar|doner\s*sermaye|damga\s*vergi|mali\s*hesap)/.test(qn);
-    var amount = parseTurkishMoney(q);
-    if (!hasHarcKw || amount <= 0) return null;
+  var smartChatCtx = { kind: null, harc: null, ts: 0 };
 
+  /* 492 s.K. (4) Sayılı Tarife — Tüm 33 İşlem + Özel Harçsız Tapu İşlemleri (İntikal, Kat İrtifakı) Eşleştirici */
+  var HARC_SYNONYM_RULES = [
+    { id: 'INTIKAL', score: 115, rx: /\b(?:miras\s*)?intikal(?:i|inde|in|de)?\b/, anti: /taksim|paylas|bolus/ },
+    { id: 'KAT_IRTIFAKI', score: 115, rx: /kat\s*irtifak/ },
+    { id: '14',   score: 120, rx: /\b(?:terkin|fekki?|fekk|ipotek\s*(?:kaldir|sil|coz|fekk|terkin)|serh\s*(?:kaldir|sil|terkin)|haciz\s*(?:kaldir|fekk|sil)|intifa\s*terkin)/ },
+    { id: '7c',   score: 118, rx: /(?:ipotek.*derece|derece\s*degis|serbest\s*derece)/ },
+    { id: '7b',   score: 116, rx: /(?:teminat\s*ilave|ipoteg\w*\s*dahil|ipotek.*degistir|ek\s*teminat)/ },
+    { id: '7a',   score: 105, rx: /\b(?:ipotek|ipote[gk]|rehin|konut\s*kredi\w*\s*ipotek)/, anti: /fekk|terkin|kaldir|sil|coz|derece/ },
+    { id: '12',   score: 115, rx: /(?:satis\s*vaad|irtifak\w*\s*vaad|\bgsvs\b|vaadi?\s*serh)/ },
+    { id: '20g',  score: 118, rx: /(?:satip\s*geri\s*kirala|finansal\s*kirala|leasing)/ },
+    { id: '10',   score: 105, rx: /(?:kira\s*(?:serh|sozlesme|tapu)|hasilat\s*kira|adi\s*kira|\bkira\b)/, anti: /finansal|geri\s*kirala/ },
+    { id: '4',    score: 110, rx: /\b(?:bagis|bagislama|hibe|bedelsiz\s*devir|ivazsiz\s*(?:devir|intifa|feragat)|sureli\s*intifa\s*sona)/, anti: /rucu/ },
+    { id: '3b',   score: 115, rx: /(?:bagistan\s*rucu|rucu|vasiyet\w*\s*(?:infaz|tescil)|piyango|ikramiye)/ },
+    { id: '3a',   score: 112, rx: /(?:miras\w*\s*(?:taksim|paylas|bolus)|tereke\w*\s*taksim|mirascilar\s*arasi\s*taksim)/ },
+    { id: '6b',   score: 112, rx: /(?:imar\s*parselasyon|suyulan\w*|suyulandirma).*taksim/ },
+    { id: '6c',   score: 110, rx: /(?:musterek\s*mulkiyet|payli\s*mulkiyet|paydas\w*\s*arasi|rizaen\s*taksim|hukmen\s*taksim)/ },
+    { id: '6a',   score: 102, rx: /\b(?:ifraz|tevhit|birlestirme|ayirma|parsel\s*ayir|parsel\s*birlestir|taksim)\b/ },
+    { id: '13as', score: 118, rx: /(?:sosyal\s*mesken|isci\s*evi)/ },
+    { id: '13c',  score: 112, rx: /(?:kayit\s*tashih|isim\s*duzelt|vasif\s*degis|yikim|bina\s*yikim|bahceden\s*arsaya|tarladan\s*arsaya|diger.*cins)/ },
+    { id: '13a',  score: 108, rx: /(?:cins\s*degis|cins\s*tashih|kat\s*mulkiyet|bina\s*tescil|yapi\s*tescil|tesis\s*tescil|mesken\s*tescil|iskan)/ },
+    { id: '16',   score: 112, rx: /(?:harita\s*kopya|pafta\s*kopya|plan\s*ornegi|harita\s*ornegi)/ },
+    { id: '17',   score: 112, rx: /(?:kayit\s*ornegi|belge\s*ornegi|tapu\s*suret|resmi\s*senet\s*orneg|fotokopi|\bsuret\b)/ },
+    { id: '20f',  score: 114, rx: /(?:kuru\s*mulkiyet|ciplak\s*mulkiyet)/ },
+    { id: '20d',  score: 114, rx: /(?:ust\s*hakk|daimi\s*ve\s*mustakil|bagimsiz\s*ve\s*surekli)/ },
+    { id: '20e',  score: 106, rx: /\b(?:intifa|irtifak|gecit\s*hakk|sukna|oturma\s*hakk|kaynak\s*hakk)/, anti: /kat\s*irtifak|vaad|terkin|feragat/ },
+    { id: '20b',  score: 112, rx: /(?:ayni\s*sermaye|sermaye\s*sirket\w*.*sermaye|sirkete\s*sermaye)/ },
+    { id: '20c',  score: 112, rx: /(?:gayrimenkul\s*mukellefiyet|tasinmaz\s*yuku)/ },
+    { id: '13b',  score: 112, rx: /(?:sufa|suf'a|onalim|mesfu\s*pay)/ },
+    { id: '15',   score: 112, rx: /(?:kooperatif|ferdilesme)/ },
+    { id: '8',    score: 110, rx: /(?:muvakkat\s*tescil|gecici\s*tescil)/ },
+    { id: '9',    score: 110, rx: /(?:aile\s*yurdu|mal\s*birligi|mal\s*ortakligi|\bvefa\b|geri\s*alim|\bistira\b|alim\s*hakki)/ },
+    { id: '11',   score: 110, rx: /(?:teferruat|eklenti\s*kayd)/ },
+    { id: '18',   score: 110, rx: /(?:taksim\s*hakkinin\s*bertaraf|paylasmayi\s*isteme)/ },
+    { id: '19',   score: 112, rx: /(?:muvazaa)/ },
+    { id: '1',    score: 108, rx: /(?:kayit\s*harici)/ },
+    { id: '2',    score: 108, rx: /(?:deniz.*doldur|gol.*doldur|kiyi.*doldur|doldurma)/ },
+    { id: '5',    score: 108, rx: /(?:dalyan|voli)/ },
+    { id: '20a',  score: 98,  rx: /\b(?:satis|sati[cs]|satin\s*al|ev\s*al|daire\s*al|arsa\s*al|tarla\s*al|devir|olunceye\s*kadar\s*bakma|\bokb\b|\boksa\b|trampa|becayis|mal\s*degisim|ivazli|alim\s*satim)\b/, anti: /vaad|geri\s*kirala/ }
+  ];
+
+  var SPECIAL_ZERO_HARC_ITEMS = {
+    INTIKAL: {
+      id: 'INTIKAL', code: '3 / VİV', title: 'Miras İntikali (Tapuda İntikal İşlemi)',
+      type: 'zero', rate: 0, bothSides: false,
+      note: '492 s.K. (4) Sayılı Tarife m.3 uyarınca miras yoluyla intikalde tapu harcı ALINMAZ (0 ₺); veraset ve intikal vergisi ilişiği aranır ve yalnızca Döner Sermaye hizmet bedeli tahsil edilir.'
+    },
+    KAT_IRTIFAKI: {
+      id: 'KAT_IRTIFAKI', code: '492 İst.', title: 'Kat İrtifakı Tesisi',
+      type: 'zero', rate: 0, bothSides: false,
+      note: '492 s.K. (4) Sayılı Tarife m.20/e parantez içi hükmü gereğince kat irtifakı tesisi tapu harcından muaftır (0 ₺); yalnızca Döner Sermaye ücreti alınır.'
+    }
+  };
+
+  function getHarcItemById(id) {
+    if (SPECIAL_ZERO_HARC_ITEMS[id]) return SPECIAL_ZERO_HARC_ITEMS[id];
     var items = window.MR_HARC_ITEMS || [];
-    var chosen = items[0];
-    if (/bagis|hibe/.test(qn)) chosen = items.find(function (x) { return x.id === '4'; }) || chosen;
-    else if (/derece/.test(qn) && /ipotek/.test(qn)) chosen = items.find(function (x) { return x.id === '7c'; }) || chosen;
-    else if (/ipotek/.test(qn)) chosen = items.find(function (x) { return x.id === '7a'; }) || chosen;
-    else if (/satis\s*vaad|vaadi/.test(qn)) chosen = items.find(function (x) { return x.id === '12'; }) || chosen;
-    else if (/kira/.test(qn)) chosen = items.find(function (x) { return x.id === '10'; }) || chosen;
-    else if (/ifraz|tevhit|birlestirme|taksim/.test(qn)) chosen = items.find(function (x) { return x.id === '6a'; }) || chosen;
-    else if (/intifa|irtifak/.test(qn)) chosen = items.find(function (x) { return x.id === '20e'; }) || chosen;
-    else if (/trampa|mal\s*degisim/.test(qn)) chosen = items.find(function (x) { return x.id === '20a'; }) || chosen;
+    return items.find(function (x) { return x.id === id; }) || items[0];
+  }
 
-    var isTacir = /tacir/.test(qn) && !!chosen.tacirHalf;
-    var isExempt = /muaf|6306|kentsel\s*donusum/.test(qn);
+  function matchHarcCandidates(qn) {
+    var hits = [];
+    HARC_SYNONYM_RULES.forEach(function (r) {
+      if (r.rx.test(qn) && (!r.anti || !r.anti.test(qn))) {
+        hits.push({ id: r.id, score: r.score });
+      }
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+    var uniq = [];
+    hits.forEach(function (h) { if (uniq.indexOf(h.id) === -1) uniq.push(h.id); });
+    return uniq;
+  }
+
+  function parseUnitQuantity(qn) {
+    var m = qn.match(/\b(\d{1,4})\s*(?:adet|tane|daire|bagimsiz\s*bolum|bb\b|sayfa|parsel|islem|tesis|bina|ev|mesken|kopya|suret)\b/);
+    if (m) return Math.max(1, Math.min(9999, parseInt(m[1], 10) || 1));
+    return 0;
+  }
+
+  function parseCoeffOverride(qn) {
+    var m = qn.match(/(?:katsayi\w*|yoresel\w*)\s*(?:=|:)?\s*(\d+(?:[.,]\d+)?)/);
+    if (!m) m = qn.match(/(\d+(?:[.,]\d+)?)\s*(?:katsayi|carpan|kat\s*doner)/);
+    if (m) {
+      var v = parseFloat(m[1].replace(',', '.'));
+      if (v > 0 && v <= 20) return v;
+    }
+    return null;
+  }
+
+  function buildSmartHarcCard(st, meta) {
+    meta = meta || {};
+    var chosen = getHarcItemById(st.itemId);
+    var isZero = chosen.type === 'zero';
+    var isMaktu = chosen.type === 'maktu';
+    var amount = st.amount || 0;
+    var isSample = (!isZero && !isMaktu && amount <= 0);
+    var calcAmount = isSample ? 1000000 : amount;
+    var qty = Math.max(1, st.qty || 1);
+
+    var isTacir = !!st.isTacir && !!chosen.tacirHalf;
+    var isExempt = !!st.isExempt;
+    var dsMult = st.dsMult != null ? st.dsMult : 1;
+    if (isExempt) dsMult = 0;
+    var dsBase = toolsState.dsBase || 2227;
+    var dsCoeff = st.dsCoeffOverride != null ? st.dsCoeffOverride : (toolsState.dsCoeff || 1);
+    var includeDs = st.includeDs !== false;
+
     var rate = chosen.type === 'nispi' ? (chosen.rate || 0) : 0;
     if (isTacir) rate = rate / 2;
-    var sideHarc = isExempt ? 0 : (amount * rate / 1000);
-    var totalHarc = chosen.bothSides ? sideHarc * 2 : sideHarc;
 
-    var dRule = getDefaultDamgaRule(chosen.id);
-    var damgaExempt = isExempt || /banka|kredi|finansman|istisna/.test(qn);
-    var damgaAmt = (dRule.enabled && !damgaExempt) ? (amount * dRule.rate / 1000) : 0;
-    var dsAmt = isExempt ? 0 : (toolsState.dsBase || 2227) * (toolsState.dsCoeff || 1);
-    var grand = totalHarc + damgaAmt + dsAmt;
+    var sideHarc = 0, totalHarc = 0;
+    if (isZero || isExempt) {
+      totalHarc = 0;
+    } else if (isMaktu) {
+      totalHarc = (chosen.fixed || 0) * qty;
+    } else {
+      sideHarc = calcAmount * rate / 1000;
+      totalHarc = chosen.bothSides ? sideHarc * 2 : sideHarc;
+    }
+
+    var dRule = isZero ? { enabled: false, rate: 0 } : getDefaultDamgaRule(chosen.id);
+    var damgaExempt = isExempt || !!st.damgaExempt;
+    var damgaAmt = (dRule.enabled && !damgaExempt && !isMaktu && !isZero) ? (calcAmount * dRule.rate / 1000) : 0;
+    var dsAmt = (includeDs && dsMult > 0) ? (dsBase * dsCoeff * dsMult) : 0;
+
+    /* Bağış [4], Miras İntikali [INTIKAL] ve Vasiyet/Piyango [3b] için Vergi Dairesi VİV (2026) */
+    var hasViv = (chosen.id === '4' || chosen.id === 'INTIKAL' || chosen.id === '3b');
+    var vivModeKey = st.vivMode || (chosen.id === 'INTIKAL' ? 'veraset_es_cocuk' : 'bagis_yakin');
+    var vivShareCnt = Math.max(1, st.vivShareCount || 1);
+    var vivRes = hasViv ? calcViv2026(calcAmount, vivModeKey, vivShareCnt, null) : null;
+    var vivAltRes = (chosen.id === '4' && !st.vivExplicitRel) ? calcViv2026(calcAmount, 'bagis_diger', vivShareCnt, null) : null;
+    var vivAmt = vivRes ? vivRes.totalTax : 0;
+
+    var tapuOnlyGrand = totalHarc + damgaAmt + dsAmt;
+    var grand = tapuOnlyGrand + vivAmt;
+
     function tl(v) { return v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; }
+
+    var dsMultLbl = dsMult === 2 ? '2× Yetki Dışı' : (dsMult === 3 ? '3× Yabancı' : (dsMult === 0 ? 'Muaf' : '1× Normal'));
+    var coeffStr = String(dsCoeff).replace('.', ',');
+
+    var subLine = '';
+    if (isZero) {
+      subLine = 'Tapu Harcı: <strong>0,00 ₺ (Harçsız İşlem)</strong> · Döner Sermaye: <strong>' + dsBase.toLocaleString('tr-TR') + ' ₺ × ' + coeffStr + ' × ' + dsMultLbl + '</strong>';
+    } else if (isMaktu) {
+      subLine = 'Maktu Tarife: <strong>' + tl(chosen.fixed || 0) + '</strong> × <strong>' + qty + ' ' + esc(chosen.unitLabel || 'Adet') + '</strong>' + (isExempt ? ' · <strong>Harç/DS Muaf</strong>' : '');
+    } else {
+      subLine = (isSample ? '<span style="color:var(--amber-text)">Örnek Bedel: <strong>1.000.000,00 ₺</strong></span>' : ('Esas Bedel: <strong>' + tl(calcAmount) + '</strong>')) +
+        ' · Oran: <strong>Binde ' + rate.toLocaleString('tr-TR') + (chosen.bothSides ? ' × 2 (Alıcı + Satıcı)' : '') + '</strong>' +
+        (isTacir ? ' · <strong>Tacirler %50 İndirim</strong>' : '') +
+        (isExempt ? ' · <strong>Harç/DS Muaf</strong>' : '');
+    }
+
+    var focusNote = '';
+    if (meta.focusSide === 'alici' && chosen.bothSides) {
+      focusNote = '<div class="puf-box" style="margin-top:8px">👤 <strong>Alıcı Ödemesi:</strong> Tapu Harcı <strong>' + tl(sideHarc) + '</strong>' + (dsAmt > 0 ? (' (Döner Sermaye ' + tl(dsAmt) + ' dâhil edilirse <strong>' + tl(sideHarc + dsAmt) + '</strong>)') : '') + '</div>';
+    } else if (meta.focusSide === 'satici' && chosen.bothSides) {
+      focusNote = '<div class="puf-box" style="margin-top:8px">👤 <strong>Satıcı Ödemesi:</strong> Tapu Harcı <strong>' + tl(sideHarc) + '</strong></div>';
+    }
+
+    var altIds = (meta.altIds || []).slice(0, 3);
+    if (!altIds.length && chosen.id === '6a') altIds = ['6c', '3a'];
+    else if (!altIds.length && chosen.id === '13a') altIds = ['13c', 'KAT_IRTIFAKI'];
+
+    var altChipsHtml = altIds.length ? (
+      '<div class="row" style="margin-top:8px;gap:5px"><span class="muted" style="font-size:0.71rem">Yakın işlem:</span>' +
+      altIds.map(function (aid) {
+        var ai = getHarcItemById(aid);
+        var shortN = ai.title.split('(')[0].split('/')[0].trim();
+        return '<button type="button" class="btn btn-xs" data-csug="Peki ' + esc(shortN) + ' olsa?">' + esc(shortN) + '</button>';
+      }).join('') + '</div>'
+    ) : '';
+
+    var sampleBtnsHtml = isSample ? (
+      '<div class="row" style="margin-top:8px;gap:5px"><span class="muted" style="font-size:0.71rem">Tutar seçin:</span>' +
+      ['500 bin TL', '1 milyon TL', '2 milyon 500 bin TL', '5 milyon TL'].map(function (lbl) {
+        return '<button type="button" class="btn btn-xs btn-primary" data-csug="' + esc(lbl) + ' olsa?">' + esc(lbl) + '</button>';
+      }).join('') + '</div>'
+    ) : '';
+
+    var vivBoxHtml = '';
+    if (vivRes) {
+      vivBoxHtml =
+        '<div class="note-box" style="margin-top:8px">' +
+          '<div class="between" style="margin-bottom:4px"><strong>🧾 Vergi Dairesi — Veraset ve İntikal Vergisi (2026)</strong><span class="badge badge-pink badge-mono">' + esc(vivRes.ratesUsed) + '</span></div>' +
+          '<div>İstisna: <strong>' + tl(vivRes.totalEx) + '</strong> · Matrah: <strong>' + tl(vivRes.totalMatrah) + '</strong>' + (vivShareCnt > 1 ? (' (' + vivShareCnt + ' kişi)') : '') + '</div>' +
+          (vivAltRes
+            ? ('<div style="margin-top:4px">• <strong>Anne / Baba / Eş / Çocuk (%50 indirimli):</strong> <strong>' + tl(vivRes.totalTax) + '</strong> (Genel Toplam: <strong>' + tl(tapuOnlyGrand + vivRes.totalTax) + '</strong>)<br>• <strong>Diğer Kişilerden Bağış (Tam oran):</strong> <strong>' + tl(vivAltRes.totalTax) + '</strong> (Genel Toplam: <strong>' + tl(tapuOnlyGrand + vivAltRes.totalTax) + '</strong>)</div>')
+            : ('<div style="margin-top:4px"><strong>' + esc(vivRes.cfg.label) + ':</strong> <strong>' + tl(vivAmt) + '</strong>' + (vivAmt > 0 ? (' · 3 yılda 6 taksit: ' + tl(vivRes.installment6)) : ' (İstisna altında)') + '</div>')) +
+        '</div>';
+    }
+
+    var quickVarBtns =
+      '<div class="row" style="margin-top:8px;gap:5px">' +
+        '<span class="muted" style="font-size:0.71rem">Hızlı varyasyon:</span>' +
+        (chosen.id === '4' ? '<button type="button" class="btn btn-xs" data-csug="Anne/babadan bağış olursa?">Yakın (%5)</button><button type="button" class="btn btn-xs" data-csug="Diğer kişiden bağış olursa?">Diğer (%10)</button>' : '') +
+        (chosen.id === 'INTIKAL' ? '<button type="button" class="btn btn-xs" data-csug="Çocuksuz eş miras intikali olursa?">Çocuksuz Eş</button><button type="button" class="btn btn-xs" data-csug="Kardeş/diğer mirasçı olursa?">Diğer Mirasçı</button>' : '') +
+        (dsMult !== 2 ? '<button type="button" class="btn btn-xs" data-csug="Yetki dışı olursa?">Yetki Dışı (2× DS)</button>' : '<button type="button" class="btn btn-xs" data-csug="Normal müdürlük olsa?">Normal (1× DS)</button>') +
+        (dsMult !== 3 ? '<button type="button" class="btn btn-xs" data-csug="Yabancı olursa?">Yabancı (3× DS)</button>' : '') +
+        (!isExempt && !isZero ? '<button type="button" class="btn btn-xs" data-csug="6306 kentsel dönüşüm muafiyetli olursa?">6306 Muaf</button>' : '') +
+        (isExempt ? '<button type="button" class="btn btn-xs" data-csug="Muafiyetsiz normal olsa?">Muafiyetsiz</button>' : '') +
+        '<button type="button" class="btn btn-xs btn-violet" data-chat-ai="' + esc(meta.origQuery || chosen.title) + '">✨ YZ\'ye Sor</button>' +
+      '</div>';
+
+    var syncPayload = esc(JSON.stringify({ id: chosen.id === 'KAT_IRTIFAKI' ? '20e' : chosen.id, val: calcAmount, qty: qty, mult: dsMult, ex: isExempt, tacir: isTacir, coeff: dsCoeff, vivOn: hasViv, vivMode: vivModeKey, vivCnt: vivShareCnt }));
 
     var html =
       '<div class="smart-card emerald">' +
-        '<div class="between"><strong style="font-size:0.9rem">🏛 Tapu Harcı &amp; Mali Hesaplama — [' + esc(chosen.code) + '] ' + esc(chosen.title) + '</strong>' +
-        '<button type="button" class="btn btn-xs btn-emerald" data-open-tool="harc">Aracı Aç →</button></div>' +
-        '<div class="muted" style="font-size:0.78rem;margin-top:4px">Esas Bedel: <strong>' + tl(amount) + '</strong> · Oran: <strong>Binde ' + rate.toLocaleString('tr-TR') + (chosen.bothSides ? ' × 2 (Alıcı + Satıcı)' : '') + '</strong>' + (isTacir ? ' (Tacirler arası %50 indirimli)' : '') + (isExempt ? ' (Harç/DS Muaf)' : '') + '</div>' +
+        '<div class="between" style="gap:6px"><strong style="font-size:0.89rem">🏛 Tapu Mali Hesabı — [' + esc(chosen.code) + '] ' + esc(chosen.title) + '</strong>' +
+        '<button type="button" class="btn btn-xs btn-emerald" data-open-harc-prefill="' + syncPayload + '">Aracı Aç →</button></div>' +
+        (meta.changeNote ? '<div class="badge badge-accent" style="margin-top:6px;font-size:0.71rem">🔄 Önceki hesaptan güncellendi: ' + esc(meta.changeNote) + '</div>' : '') +
+        '<div class="muted" style="font-size:0.78rem;margin-top:5px">' + subLine + '</div>' +
         '<div class="smart-kv-grid">' +
-          (chosen.bothSides ? '<div class="smart-kv"><div class="smart-kv-lbl">Alıcı / Satıcı (Ayrı Ayrı)</div><div class="smart-kv-val">' + tl(sideHarc) + '</div></div>' : '') +
-          '<div class="smart-kv"><div class="smart-kv-lbl">Toplam Tapu Harcı</div><div class="smart-kv-val" style="color:var(--accent-text)">' + tl(totalHarc) + '</div></div>' +
-          '<div class="smart-kv"><div class="smart-kv-lbl">Damga Vergisi</div><div class="smart-kv-val">' + tl(damgaAmt) + '</div></div>' +
-          '<div class="smart-kv"><div class="smart-kv-lbl">Döner Sermaye (1x)</div><div class="smart-kv-val">' + tl(dsAmt) + '</div></div>' +
-          '<div class="smart-kv" style="border-color:var(--emerald)"><div class="smart-kv-lbl">Genel Toplam</div><div class="smart-kv-val" style="color:var(--emerald-text)">' + tl(grand) + '</div></div>' +
+          (chosen.bothSides ? '<div class="smart-kv"><div class="smart-kv-lbl">Alıcı / Satıcı (Ayrı)</div><div class="smart-kv-val">' + tl(sideHarc) + '</div></div>' : '') +
+          '<div class="smart-kv"><div class="smart-kv-lbl">' + (isZero ? 'Tapu Harcı (Harçsız)' : (isMaktu ? ('Maktu Harç (' + qty + ' adet)') : 'Toplam Tapu Harcı')) + '</div><div class="smart-kv-val" style="color:var(--accent-text)">' + tl(totalHarc) + '</div></div>' +
+          (damgaAmt > 0 || dRule.enabled ? '<div class="smart-kv"><div class="smart-kv-lbl">Damga Vergisi</div><div class="smart-kv-val">' + tl(damgaAmt) + '</div></div>' : '') +
+          '<div class="smart-kv"><div class="smart-kv-lbl">Döner Sermaye (' + coeffStr + '× · ' + dsMultLbl + ')</div><div class="smart-kv-val">' + (includeDs ? tl(dsAmt) : 'Hariç (0 ₺)') + '</div></div>' +
+          (vivRes ? '<div class="smart-kv" style="border-color:var(--pink)"><div class="smart-kv-lbl" style="color:var(--pink-text)">Vergi Dairesi (VİV)</div><div class="smart-kv-val" style="color:var(--pink-text)">' + (vivAltRes ? (tl(vivRes.totalTax) + ' / ' + tl(vivAltRes.totalTax)) : tl(vivAmt)) + '</div></div>' : '') +
+          '<div class="smart-kv" style="border-color:var(--emerald)"><div class="smart-kv-lbl">' + (vivRes ? 'Tapu + Vergi Dairesi' : 'Genel Toplam') + '</div><div class="smart-kv-val" style="color:var(--emerald-text)">' + (vivAltRes ? (tl(tapuOnlyGrand + vivRes.totalTax) + ' – ' + tl(tapuOnlyGrand + vivAltRes.totalTax)) : tl(grand)) + '</div></div>' +
         '</div>' +
-        '<div class="muted" style="font-size:0.73rem;margin-top:7px">Dayanak: 492 sayılı Harçlar Kanunu (4) Sayılı Tarife [' + esc(chosen.code) + '] · ' + esc(chosen.note || '') + '</div>' +
+        vivBoxHtml +
+        focusNote +
+        sampleBtnsHtml +
+        altChipsHtml +
+        quickVarBtns +
+        '<div class="muted" style="font-size:0.72rem;margin-top:8px">Dayanak: 492 s.K. (4) Sayılı Tarife [' + esc(chosen.code) + '] · ' + esc(chosen.note || '') + '</div>' +
+        '<div class="muted" style="font-size:0.70rem;margin-top:4px;opacity:0.85">💡 Takip sorusu sorabilirsiniz: <em>"Peki bağış olsa?"</em>, <em>"Yetki dışı olursa?"</em>, <em>"4 milyon yap"</em>, <em>"Katsayı 2,5 olsa?"</em></div>' +
       '</div>';
+
     return { kind: 'harc', html: html };
+  }
+
+  function trySmartHarcAnswer(q) {
+    var qn = MR.normTr(q);
+    var words = qn.split(/\s+/).filter(Boolean);
+
+    /* Hisse/m² sorusuysa ve harç/masraf istemiyorsa Hisse motoruna bırak */
+    var hasCostKw = /(harc|masraf|ucret|maliyet|tutar|ne\s*kadar|kac\s*(?:tl|lira|para|tutar)|ne\s*oder|ne\s*cikar|ne\s*keser|keser|kesiyor|odeyeceg|hesapla|doner\s*sermaye|damga|vergi\s*dairesi|veraset|ivazsiz|mali\s*hesap|kaca\s*patlar|kaca\s*mal|ilisik)/.test(qn);
+    if (/\d+\s*\/\s*\d+/.test(qn) && !hasCostKw) return null;
+
+    var amount = parseTurkishMoney(q);
+    var qty = parseUnitQuantity(qn);
+    var coeffOv = parseCoeffOverride(qn);
+    var matchedIds = matchHarcCandidates(qn);
+
+    /* Hukuki bilgi / madde / süre sorusunu yanlışlıkla harç hesabına çekme */
+    var isLegalInfoQuery = /\b(?:madde|maddesi|kanunu|tuzugu|genelge|suresi|kac\s*yil|kac\s*gun|kac\s*ay|zamanasimi|sartlari|nedir|nasil\s*(?:yapilir|kurulur|silinir)|kimler|hangisi|hukmu)\b/.test(qn);
+    if (isLegalInfoQuery && !hasCostKw && amount <= 0) return null;
+
+    var hasModYetki = /yetki\s*disi|farkli\s*mudurluk|yetki\s*al/.test(qn);
+    var hasModYabanci = /yabanci/.test(qn);
+    var hasModNormalDs = /\b(?:normal|yerinde|yetki\s*ici)\b/.test(qn) && !hasModYetki && !hasModYabanci;
+    var hasModTacir = /tacir|sirketler\s*arasi/.test(qn);
+    var hasModExempt = /\b(?:muaf|6306|kentsel\s*donusum|kamu\s*muaf)\b/.test(qn) && !/muafiyetsiz/.test(qn);
+    var hasModUnexempt = /muafiyetsiz|muaf\s*olmadan|normal\s*olsa/.test(qn);
+    var hasModDamgaEx = /banka|kredi|finansman|istisna|damga\s*haric|damgasiz/.test(qn);
+    var hasModDsEx = /doner\s*sermaye\s*haric|ds\s*haric|sadece\s*harc/.test(qn);
+    var hasModDsIn = /doner\s*sermaye\s*dahil|ds\s*dahil/.test(qn);
+    var focusSide = /\balici\b/.test(qn) && !/\bsatici\b/.test(qn) ? 'alici' : (/\bsatici\b/.test(qn) && !/\balici\b/.test(qn) ? 'satici' : null);
+
+    var hasRelYakin = /\b(?:anne|baba|annem|babam|esim|esten|ese|cocuk|cocug|ogul|oglu|kiz|kizi|evlat|altsoy|yakin|yuzde\s*5|%5)\b/.test(qn) && !/cocuksuz/.test(qn);
+    var hasRelDiger = /\b(?:kardes|abi|abla|amca|dayi|hala|teyze|yegen|arkadas|ucuncu|diger\s*(?:kisi|mirasci)|tam\s*oran|yuzde\s*10|%10)\b/.test(qn);
+    var hasRelEsTek = /cocuksuz\s*es|altsoy\s*yok|tek\s*es/.test(qn);
+    var vivExplicitRel = hasRelYakin || hasRelDiger || hasRelEsTek;
+    var vivShareM = qn.match(/\b(\d{1,2})\s*(?:kisiye|kisi|mirasci|cocuk|cocuga|evlada)\b/);
+    var vivShareCntIn = vivShareM ? Math.max(1, Math.min(30, parseInt(vivShareM[1], 10) || 1)) : 0;
+
+    var anyModifier = hasModYetki || hasModYabanci || hasModNormalDs || hasModTacir || hasModExempt || hasModUnexempt || hasModDamgaEx || hasModDsEx || hasModDsIn || coeffOv !== null || !!focusSide || vivExplicitRel || vivShareCntIn > 0;
+
+    /* 1) ÖNCEKİ HARÇ HESABININ TAKİP SORUSU (KONUŞMA HAFIZASI) */
+    var hasFollowUpCue = /(?:^|\b)(?:peki|ya\s|olsa|olursa|yaparsak|yapsak|yap|ise|durumunda|halinde|haric|dahil|olunca|yerine|bunun|ayni|tekrar)(?:\b|$)/.test(qn);
+    var canFollowUp = !!(smartChatCtx.kind === 'harc' && smartChatCtx.harc && !isLegalInfoQuery);
+    var isFreshStandalone = !hasFollowUpCue && matchedIds.length > 0 && (matchedIds[0] !== (smartChatCtx.harc && smartChatCtx.harc.itemId)) && (hasCostKw || amount > 0 || qty > 0);
+    if (canFollowUp && !isFreshStandalone && (hasFollowUpCue || (words.length <= 6 && (amount > 0 || qty > 0 || anyModifier || matchedIds.length > 0)))) {
+      var prev = smartChatCtx.harc;
+      var switchedItem = matchedIds.length > 0 && matchedIds[0] !== prev.itemId;
+      var nextItemId = matchedIds.length ? matchedIds[0] : prev.itemId;
+      var nextVivMode = prev.vivMode || (nextItemId === 'INTIKAL' ? 'veraset_es_cocuk' : 'bagis_yakin');
+      var nextVivExp = switchedItem ? vivExplicitRel : (vivExplicitRel ? true : !!prev.vivExplicitRel);
+      if (nextItemId === 'INTIKAL') {
+        if (hasRelEsTek) nextVivMode = 'veraset_es_tek';
+        else if (hasRelDiger) nextVivMode = 'veraset_diger';
+        else if (hasRelYakin || switchedItem) nextVivMode = 'veraset_es_cocuk';
+      } else {
+        if (hasRelDiger) nextVivMode = 'bagis_diger';
+        else if (hasRelYakin || switchedItem) nextVivMode = 'bagis_yakin';
+      }
+      var nextSt = {
+        itemId: nextItemId,
+        amount: amount > 0 ? amount : prev.amount,
+        qty: qty > 0 ? qty : (switchedItem ? 1 : prev.qty),
+        isTacir: hasModTacir ? true : (hasModUnexempt ? false : prev.isTacir),
+        isExempt: hasModExempt ? true : (hasModUnexempt ? false : prev.isExempt),
+        dsMult: hasModYetki ? 2 : (hasModYabanci ? 3 : (hasModNormalDs ? 1 : prev.dsMult)),
+        dsCoeffOverride: coeffOv !== null ? coeffOv : prev.dsCoeffOverride,
+        damgaExempt: hasModDamgaEx ? true : (hasModUnexempt ? false : prev.damgaExempt),
+        includeDs: hasModDsEx ? false : (hasModDsIn ? true : prev.includeDs),
+        vivMode: nextVivMode,
+        vivExplicitRel: nextVivExp,
+        vivShareCount: vivShareCntIn > 0 ? vivShareCntIn : (prev.vivShareCount || 1)
+      };
+      var changes = [];
+      if (matchedIds.length && matchedIds[0] !== prev.itemId) changes.push('İşlem → ' + getHarcItemById(nextSt.itemId).title.split('(')[0].trim());
+      if (amount > 0 && amount !== prev.amount) changes.push('Bedel → ' + amount.toLocaleString('tr-TR') + ' ₺');
+      if (qty > 0 && qty !== prev.qty) changes.push('Adet → ' + qty);
+      if (hasModYetki) changes.push('Yetki Dışı (2× DS)');
+      if (hasModYabanci) changes.push('Yabancı (3× DS)');
+      if (hasModNormalDs) changes.push('Normal (1× DS)');
+      if (hasModTacir) changes.push('Tacirler Arası %50 İndirim');
+      if (hasModExempt) changes.push('Harç/DS Muafiyeti');
+      if (hasModUnexempt) changes.push('Muafiyetsiz Normal');
+      if (hasModDamgaEx) changes.push('Damga İstisnası/Hariç');
+      if (hasModDsEx) changes.push('Döner Sermaye Hariç');
+      if (coeffOv !== null) changes.push('Yöresel Katsayı → ' + String(coeffOv).replace('.', ',') + '×');
+      if (focusSide === 'alici') changes.push('Alıcı Payı');
+      if (focusSide === 'satici') changes.push('Satıcı Payı');
+      if (vivExplicitRel) changes.push('VİV → ' + (VIV_2026_MODES[nextVivMode] ? VIV_2026_MODES[nextVivMode].label : nextVivMode));
+      if (vivShareCntIn > 0) changes.push(vivShareCntIn + ' Kişi / Paydaş');
+
+      if (changes.length || hasCostKw) {
+        smartChatCtx = { kind: 'harc', harc: nextSt, ts: Date.now() };
+        return buildSmartHarcCard(nextSt, {
+          changeNote: changes.length ? changes.join(' · ') : 'Güncel parametreler',
+          altIds: matchedIds.slice(1),
+          focusSide: focusSide,
+          origQuery: q
+        });
+      }
+    }
+
+    /* 2) YENİ HARÇ / MASRAF / ÜCRET SORGUSU */
+    var hasStrongTapuAction = matchedIds.length > 0;
+    var hasTapuOrFeeWord = /(tapu|harc|doner\s*sermaye|damga)/.test(qn);
+    var shouldTriggerNew = (hasCostKw && (hasStrongTapuAction || hasTapuOrFeeWord)) ||
+      (amount > 0 && hasStrongTapuAction) ||
+      (qty > 0 && hasStrongTapuAction && (getHarcItemById(matchedIds[0]).type === 'maktu'));
+
+    if (!shouldTriggerNew) return null;
+
+    var chosenId = matchedIds.length ? matchedIds[0] : '20a';
+    var initVivMode = chosenId === 'INTIKAL'
+      ? (hasRelEsTek ? 'veraset_es_tek' : (hasRelDiger ? 'veraset_diger' : 'veraset_es_cocuk'))
+      : (hasRelDiger ? 'bagis_diger' : 'bagis_yakin');
+    var st = {
+      itemId: chosenId,
+      amount: amount,
+      qty: qty || 1,
+      isTacir: hasModTacir,
+      isExempt: hasModExempt,
+      dsMult: hasModYetki ? 2 : (hasModYabanci ? 3 : 1),
+      dsCoeffOverride: coeffOv,
+      damgaExempt: hasModDamgaEx,
+      includeDs: !hasModDsEx,
+      vivMode: initVivMode,
+      vivExplicitRel: vivExplicitRel,
+      vivShareCount: vivShareCntIn || 1
+    };
+    smartChatCtx = { kind: 'harc', harc: st, ts: Date.now() };
+    return buildSmartHarcCard(st, {
+      altIds: matchedIds.slice(1),
+      focusSide: focusSide,
+      origQuery: q
+    });
   }
 
   function trySmartSureCalcAnswer(q) {
@@ -9395,12 +9892,12 @@ window.MR_SYN_GROUPS = [
 
   function renderBanaSor(stage, focusUserMsgIdx) {
     var suggestions = [
-      'İstatistiklerim nasıl?',
-      'WebTapu aç',
+      '2 milyon 500 bin TL satış masrafı ne kadar tutar?',
+      'İpotek fekki ne kadar tutar?',
+      '4 daire bina tescili cins değişikliği masrafı',
       '1200 m2 parselde 1/2 hissenin 1/3 ünü 2 kişiye eşit satacak',
-      '2.500.000 TL satış tapu harcı ne kadar?',
-      '10.12.2026 tarihinden itibaren 15 gün sonrası',
-      'Tapu Sicil Tüzüğü madde 49'
+      'İstatistiklerim nasıl?',
+      'WebTapu aç'
     ];
     var feedHtml = '';
     if (!chatHistory.length) {
@@ -9467,9 +9964,37 @@ window.MR_SYN_GROUPS = [
 
     stage.querySelector('#chat-form').onsubmit = function (e) { e.preventDefault(); ask(stage.querySelector('#chat-input').value); };
     var clr = stage.querySelector('#chat-clear');
-    if (clr) clr.onclick = function () { chatHistory = []; renderBanaSor(stage); };
+    if (clr) clr.onclick = function () { chatHistory = []; smartChatCtx = { kind: null, harc: null, ts: 0 }; renderBanaSor(stage); };
     stage.querySelectorAll('[data-csug]').forEach(function (b) { b.onclick = function () { ask(b.getAttribute('data-csug')); }; });
     stage.querySelectorAll('[data-open-tool]').forEach(function (b) { b.onclick = function () { openToolsModal(b.getAttribute('data-open-tool')); }; });
+    stage.querySelectorAll('[data-open-harc-prefill]').forEach(function (b) {
+      b.onclick = function () {
+        var raw = b.getAttribute('data-open-harc-prefill');
+        if (raw) {
+          try {
+            var p = JSON.parse(raw);
+            if (p.id) toolsState.harcId = p.id;
+            if (p.val > 0) toolsState.harcVal = p.val;
+            if (p.qty > 0) toolsState.harcQty = p.qty;
+            if (p.mult != null) toolsState.dsMult = p.mult;
+            if (p.ex != null) toolsState.harcExempt = !!p.ex;
+            if (p.tacir != null) toolsState.harcTacir = !!p.tacir;
+            if (p.coeff > 0) { toolsState.dsCoeff = p.coeff; saveMaliPrefs(); }
+            if (p.vivOn != null) toolsState.vivEnabled = !!p.vivOn;
+            if (p.vivMode) toolsState.vivMode = p.vivMode;
+            if (p.vivCnt > 0) toolsState.vivShareCount = p.vivCnt;
+            toolsState.vivCustomEx = null;
+          } catch (e) {}
+        }
+        openToolsModal('harc');
+      };
+    });
+    stage.querySelectorAll('[data-chat-ai]').forEach(function (b) {
+      b.onclick = function () {
+        var qTxt = b.getAttribute('data-chat-ai') || '';
+        openAiExplain('Tapu Harç / Masraf Danışmanı', qTxt + '\n(492 sayılı Harçlar Kanunu 4 Sayılı Tarife, Damga Vergisi ve Döner Sermaye yönünden olası istisnalar ve dikkat edilecek noktalar nelerdir?)');
+      };
+    });
     stage.querySelectorAll('[data-chat-nav]').forEach(function (b) { b.onclick = function () { MR.navigate(b.getAttribute('data-chat-nav')); }; });
     stage.querySelectorAll('[data-cjump]').forEach(function (b) {
       b.onclick = function () {
@@ -10338,6 +10863,7 @@ window.MR_SYN_GROUPS = [
     harcId: '20a', harcVal: 1000000, harcQty: 1, harcTacir: false, harcExempt: false,
     damgaEnabled: false, damgaRate: 0, damgaExempt: false, damgaStopaj: false, damgaRuleNote: '',
     dsEnabled: true, dsBase: 2227, dsCoeff: 1.0, dsMult: 1, dsExtra: 0,
+    vivEnabled: false, vivMode: 'bagis_yakin', vivShareCount: 1, vivCustomEx: null,
     extraTab: 'hisse',
     hisseMode: 'transfer',
     hArea: '1000',
@@ -10558,6 +11084,55 @@ window.MR_SYN_GROUPS = [
     };
   }
 
+  /* 2026 Yılı Veraset ve İntikal Vergisi (7338 s.K. · 57 Seri No'lu Tebliğ · 31.12.2025 RG) */
+  var VIV_2026_MODES = {
+    bagis_yakin:      { label: 'Bağış — Anne, Baba, Eş veya Çocuktan (%50 İndirimli)', kind: 'ivazsiz', half: true,  ex: 66935 },
+    bagis_diger:      { label: 'Bağış — Diğer Kişilerden (Tam Oran %10–%30)',           kind: 'ivazsiz', half: false, ex: 66935 },
+    veraset_es_cocuk: { label: 'Miras İntikali — Eş veya Çocuk / Evlatlık',            kind: 'veraset', half: false, ex: 2907136 },
+    veraset_es_tek:   { label: 'Miras İntikali — Çocuk (Altsoy) Yoksa Eş',             kind: 'veraset', half: false, ex: 5817845 },
+    veraset_diger:    { label: 'Miras İntikali — Diğer Mirasçılar (Anne/Baba/Kardeş)', kind: 'veraset', half: false, ex: 0 }
+  };
+
+  function calcViv2026(totalValue, modeKey, shareCount, customEx) {
+    var cfg = VIV_2026_MODES[modeKey] || VIV_2026_MODES.bagis_yakin;
+    var cnt = Math.max(1, parseInt(shareCount, 10) || 1);
+    var perPersonVal = Math.max(0, Number(totalValue) || 0) / cnt;
+    var exPerPerson = (customEx != null && customEx !== '' && !isNaN(Number(customEx))) ? Math.max(0, Number(customEx)) : cfg.ex;
+    var matrahPerPerson = Math.max(0, perPersonVal - exPerPerson);
+
+    var brackets = cfg.kind === 'veraset'
+      ? [ { lim: 3000000, r: 0.01 }, { lim: 7000000, r: 0.03 }, { lim: 15000000, r: 0.05 }, { lim: 30000000, r: 0.07 }, { lim: Infinity, r: 0.10 } ]
+      : [ { lim: 3000000, r: 0.10 }, { lim: 7000000, r: 0.15 }, { lim: 15000000, r: 0.20 }, { lim: 30000000, r: 0.25 }, { lim: Infinity, r: 0.30 } ];
+
+    var rem = matrahPerPerson;
+    var taxPerPerson = 0;
+    var parts = [];
+    for (var i = 0; i < brackets.length && rem > 0; i++) {
+      var slice = Math.min(rem, brackets[i].lim);
+      var effR = brackets[i].r * (cfg.half ? 0.5 : 1);
+      var sliceTax = slice * effR;
+      taxPerPerson += sliceTax;
+      parts.push((effR * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + '%');
+      rem -= slice;
+    }
+
+    var totalTax = taxPerPerson * cnt;
+    return {
+      cfg: cfg,
+      modeKey: modeKey,
+      shareCount: cnt,
+      perPersonVal: perPersonVal,
+      exPerPerson: exPerPerson,
+      totalEx: exPerPerson * cnt,
+      matrahPerPerson: matrahPerPerson,
+      totalMatrah: matrahPerPerson * cnt,
+      taxPerPerson: taxPerPerson,
+      totalTax: totalTax,
+      installment6: totalTax / 6,
+      ratesUsed: parts.length ? parts.join(' → ') : '%0'
+    };
+  }
+
   function syncDamgaPresetForHarc(harcId) {
     var rule = getDefaultDamgaRule(harcId);
     toolsState.damgaEnabled = !!rule.enabled;
@@ -10568,6 +11143,23 @@ window.MR_SYN_GROUPS = [
     toolsState.harcTacir = false;
     toolsState.harcExempt = false;
     toolsState.dsMult = (harcId === '14' || harcId === '16' || harcId === '17') ? 0 : 1;
+
+    /* Bağış [4], Miras İntikali [INTIKAL] ve Vasiyet/Piyango [3b] için Vergi Dairesi VİV otomatik açılır */
+    if (harcId === '4') {
+      toolsState.vivEnabled = true;
+      toolsState.vivMode = 'bagis_yakin';
+      toolsState.vivCustomEx = null;
+    } else if (harcId === 'INTIKAL') {
+      toolsState.vivEnabled = true;
+      toolsState.vivMode = 'veraset_es_cocuk';
+      toolsState.vivCustomEx = null;
+    } else if (harcId === '3b') {
+      toolsState.vivEnabled = true;
+      toolsState.vivMode = 'bagis_diger';
+      toolsState.vivCustomEx = null;
+    } else {
+      toolsState.vivEnabled = false;
+    }
   }
   syncDamgaPresetForHarc(toolsState.harcId);
 
@@ -10581,7 +11173,7 @@ window.MR_SYN_GROUPS = [
     /* 1. Tapu Harcı */
     var effRate = cur.type === 'nispi' ? (cur.rate || 0) * ((cur.tacirHalf && toolsState.harcTacir) ? 0.5 : 1) : 0;
     var harcOne = 0, harcTotal = 0;
-    if (!toolsState.harcExempt) {
+    if (!toolsState.harcExempt && cur.type !== 'zero') {
       if (cur.type === 'maktu') {
         harcOne = (cur.fixed || cur.maktu || 0);
         harcTotal = harcOne * qty;
@@ -10602,17 +11194,52 @@ window.MR_SYN_GROUPS = [
     var dsExtra = Math.max(0, Number(toolsState.dsExtra) || 0);
     var dsTotal = toolsState.dsEnabled ? (dsBase * dsCoeff * dsMult + dsExtra) : 0;
 
-    var grandTotal = harcTotal + damgaTotal + dsTotal;
+    /* 4. Vergi Dairesi — Veraset ve İntikal Vergisi (7338 s.K. · 2026) */
+    var vivRes = toolsState.vivEnabled ? calcViv2026(rawVal, toolsState.vivMode, toolsState.vivShareCount, toolsState.vivCustomEx) : null;
+    var vivTotal = vivRes ? vivRes.totalTax : 0;
+
+    var tapuSubTotal = harcTotal + damgaTotal + dsTotal;
+    var grandTotal = tapuSubTotal + vivTotal;
     var fmtTL = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; };
+
+    var vivCardHtml = '';
+    if (vivRes) {
+      var altHint = '';
+      if (vivRes.modeKey === 'bagis_yakin') {
+        var altD = calcViv2026(rawVal, 'bagis_diger', toolsState.vivShareCount, toolsState.vivCustomEx);
+        altHint = 'Diğer kişilerden (tam oran %10–%30) olsaydı: <strong>' + fmtTL(altD.totalTax) + '</strong>';
+      } else if (vivRes.modeKey === 'bagis_diger') {
+        var altY = calcViv2026(rawVal, 'bagis_yakin', toolsState.vivShareCount, toolsState.vivCustomEx);
+        altHint = 'Anne, baba, eş veya çocuktan (%50 indirimli) olsaydı: <strong>' + fmtTL(altY.totalTax) + '</strong>';
+      }
+      vivCardHtml =
+        '<div class="mali-viv-card">' +
+          '<div class="between" style="margin-bottom:6px">' +
+            '<strong style="font-size:0.80rem;color:var(--pink-text)">🧾 Vergi Dairesi — Veraset ve İntikal Vergisi (2026 Tarifesi)</strong>' +
+            '<span class="badge badge-pink badge-mono">Oran: ' + esc(vivRes.ratesUsed) + '</span>' +
+          '</div>' +
+          '<div class="res-grid" style="margin-top:4px">' +
+            '<div class="res-box"><div class="kpi-lbl">2026 İstisna' + (vivRes.shareCount > 1 ? (' (' + vivRes.shareCount + ' kişi)') : '') + '</div><div class="mono" style="font-size:0.95rem;font-weight:800">' + fmtTL(vivRes.totalEx) + '</div>' + (vivRes.shareCount > 1 ? '<div class="muted mono" style="font-size:0.68rem">Kişi başı: ' + fmtTL(vivRes.exPerPerson) + '</div>' : '') + '</div>' +
+            '<div class="res-box"><div class="kpi-lbl">Vergi Matrahı</div><div class="mono" style="font-size:0.95rem;font-weight:800">' + fmtTL(vivRes.totalMatrah) + '</div>' + (vivRes.shareCount > 1 ? '<div class="muted mono" style="font-size:0.68rem">Kişi başı: ' + fmtTL(vivRes.matrahPerPerson) + '</div>' : '') + '</div>' +
+            '<div class="res-box" style="border-color:var(--pink);background:var(--pink-soft)"><div class="kpi-lbl" style="color:var(--pink-text)">Vergi Dairesi VİV</div><div class="mono" style="font-size:1.05rem;font-weight:900;color:var(--pink-text)">' + fmtTL(vivTotal) + '</div>' + (vivTotal > 0 ? '<div class="muted mono" style="font-size:0.68rem">6 Taksit (3 Yıl): ' + fmtTL(vivRes.installment6) + '</div>' : '<div class="muted mono" style="font-size:0.68rem">İstisna altında (0 ₺)</div>') + '</div>' +
+          '</div>' +
+          (altHint ? '<div class="muted" style="font-size:0.73rem;margin-top:6px">↔️ ' + altHint + '</div>' : '') +
+          '<div class="muted" style="font-size:0.71rem;margin-top:4px">7338 s.K. (Seri No: 57 · 2026): ' + (vivRes.cfg.kind === 'ivazsiz' ? 'Bağışta tescilden itibaren 1 ay içinde beyanname verilir; tahakkuk eden vergi 3 yılda (Mayıs & Kasım) 6 eşit taksitte ödenir. İlişik kesme belgesi için verginin tahakkuku/teminatı gerekir.' : 'Veraset intikalinde 4 ay içinde beyanname verilir; vergi 3 yılda (Mayıs & Kasım) 6 eşit taksitte ödenir.') + '</div>' +
+        '</div>';
+    }
 
     return '' +
       '<div class="res-grid">' +
-        '<div class="res-box"><div class="kpi-lbl">Tapu Harcı (' + (toolsState.harcExempt ? 'Muaf' : (cur.type === 'maktu' ? ('Maktu ×' + qty) : ('Binde ' + effRate + (cur.bothSides ? ' ×2' : '')))) + ')</div><div class="mono" style="font-size:1.05rem;font-weight:850;color:var(--accent-text)">' + fmtTL(harcTotal) + '</div>' + (cur.bothSides && !toolsState.harcExempt ? '<div class="muted mono" style="font-size:0.7rem">Taraf başına: ' + fmtTL(harcOne) + '</div>' : '') + '</div>' +
+        '<div class="res-box"><div class="kpi-lbl">Tapu Harcı (' + (cur.type === 'zero' ? 'Harçsız' : (toolsState.harcExempt ? 'Muaf' : (cur.type === 'maktu' ? ('Maktu ×' + qty) : ('Binde ' + effRate + (cur.bothSides ? ' ×2' : ''))))) + ')</div><div class="mono" style="font-size:1.05rem;font-weight:850;color:var(--accent-text)">' + fmtTL(harcTotal) + '</div>' + (cur.bothSides && !toolsState.harcExempt ? '<div class="muted mono" style="font-size:0.7rem">Taraf başına: ' + fmtTL(harcOne) + '</div>' : '') + '</div>' +
         '<div class="res-box"><div class="kpi-lbl">Damga Vergisi (' + ((toolsState.damgaEnabled && !toolsState.damgaExempt && dRate > 0) ? ('Binde ' + dRate) : 'Muaf / Yok') + ')</div><div class="mono" style="font-size:1.05rem;font-weight:850;color:var(--amber-text)">' + fmtTL(damgaTotal) + '</div>' + (cur.id === '10' && toolsState.damgaStopaj ? '<div class="muted mono" style="font-size:0.7rem">Brüt Matrah: ' + fmtTL(matrah) + '</div>' : '') + '</div>' +
         '<div class="res-box"><div class="kpi-lbl">Döner Sermaye (' + (toolsState.dsEnabled ? (dsCoeff + '×' + dsMult) : 'Hariç') + ')</div><div class="mono" style="font-size:1.05rem;font-weight:850;color:var(--violet-text)">' + fmtTL(dsTotal) + '</div></div>' +
       '</div>' +
+      vivCardHtml +
       '<div class="res-box hi" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">' +
-        '<div><div class="kpi-lbl" style="color:var(--emerald-text)">TOPLAM MALİ YÜK (HARÇ + DAMGA + DÖNER SERMAYE)</div></div>' +
+        '<div>' +
+          '<div class="kpi-lbl" style="color:var(--emerald-text)">' + (vivRes ? 'GENEL MALİ TOPLAM (TAPU + VERGİ DAİRESİ)' : 'TOPLAM MALİ YÜK (HARÇ + DAMGA + DÖNER SERMAYE)') + '</div>' +
+          (vivRes ? '<div class="muted mono" style="font-size:0.72rem;margin-top:2px">Tapu Müdürlüğü: <strong>' + fmtTL(tapuSubTotal) + '</strong> · Vergi Dairesi: <strong>' + fmtTL(vivTotal) + '</strong></div>' : '') +
+        '</div>' +
         '<div class="mono" style="font-size:1.35rem;font-weight:950;color:var(--emerald-text)">' + fmtTL(grandTotal) + '</div>' +
       '</div>' +
       (cur.note ? '<div class="puf-box"><strong>⚖️ Harç Dayanağı:</strong> ' + esc(cur.note) + '</div>' : '') +
@@ -10817,7 +11444,22 @@ window.MR_SYN_GROUPS = [
             '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="harc-exempt"' + (toolsState.harcExempt ? ' checked' : '') + '><span>Harç Muaf (6306 / Kamu)</span></label>' +
             '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="dv-en"' + (toolsState.damgaEnabled ? ' checked' : '') + '><span>📑 Damga Vergisi</span></label>' +
             '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="ds-en"' + (toolsState.dsEnabled ? ' checked' : '') + '><span>🏛 Döner Sermaye</span></label>' +
+            '<label class="mali-toggle-row" style="margin:0"><input type="checkbox" id="viv-en"' + (toolsState.vivEnabled ? ' checked' : '') + '><span>🧾 Vergi Dairesi (VİV)</span></label>' +
           '</div>' +
+
+          (toolsState.vivEnabled ? (
+            '<div class="mali-sub-box" style="border-color:var(--pink)">' +
+              '<div class="grid-4" style="align-items:end">' +
+                '<div style="grid-column:span 2"><label class="muted">Vergi Dairesi VİV Yakınlık / Tür (2026)</label><select class="select" id="viv-mode">' +
+                  Object.keys(VIV_2026_MODES).map(function (mk) {
+                    return '<option value="' + mk + '"' + (toolsState.vivMode === mk ? ' selected' : '') + '>' + esc(VIV_2026_MODES[mk].label) + '</option>';
+                  }).join('') +
+                '</select></div>' +
+                '<div><label class="muted">Kişi / Paydaş Sayısı</label><input type="number" class="input mono" id="viv-cnt" value="' + (toolsState.vivShareCount || 1) + '" min="1" max="50" step="1"></div>' +
+                '<div><label class="muted">İstisna / Kişi (₺)</label><input type="number" class="input mono" id="viv-ex" value="' + (toolsState.vivCustomEx != null ? toolsState.vivCustomEx : (VIV_2026_MODES[toolsState.vivMode] ? VIV_2026_MODES[toolsState.vivMode].ex : 66935)) + '" min="0" step="1"></div>' +
+              '</div>' +
+            '</div>'
+          ) : '') +
 
           (toolsState.damgaEnabled ? (
             '<div class="mali-sub-box">' +
@@ -11113,6 +11755,10 @@ window.MR_SYN_GROUPS = [
       });
       var dsm = document.getElementById('ds-mult'); if (dsm) dsm.onchange = function () { toolsState.dsMult = Number(dsm.value) || 0; updHarc(); };
       var dsx = document.getElementById('ds-extra'); if (dsx) dsx.oninput = function () { toolsState.dsExtra = Number(dsx.value) || 0; updHarc(); };
+      var vive = document.getElementById('viv-en'); if (vive) vive.onchange = function () { toolsState.vivEnabled = vive.checked; renderToolsModal(); };
+      var vivm = document.getElementById('viv-mode'); if (vivm) vivm.onchange = function () { toolsState.vivMode = vivm.value; toolsState.vivCustomEx = null; renderToolsModal(); };
+      var vivc = document.getElementById('viv-cnt'); if (vivc) vivc.oninput = function () { toolsState.vivShareCount = Math.max(1, parseInt(vivc.value, 10) || 1); updHarc(); };
+      var vivx = document.getElementById('viv-ex'); if (vivx) vivx.oninput = function () { toolsState.vivCustomEx = vivx.value === '' ? null : Math.max(0, Number(vivx.value) || 0); updHarc(); };
     } else if (tab === 'extra') {
       document.querySelectorAll('[data-ex-t]').forEach(function (b) { b.onclick = function () { toolsState.extraTab = b.getAttribute('data-ex-t'); renderToolsModal(); }; });
       document.querySelectorAll('[data-hmode]').forEach(function (b) { b.onclick = function () { toolsState.hisseMode = b.getAttribute('data-hmode'); renderToolsModal(); }; });
@@ -11711,7 +12357,7 @@ window.MR_SYN_GROUPS = [
       });
       body += '<div class="card" style="display:flex;flex-direction:column;gap:10px">' +
         '<div class="between"><div><strong style="font-size:0.86rem">✨ Kritik Vurgular</strong><div class="muted" style="font-size:0.76rem">Süre, oran, tuzak ve makam kelimelerini renkli vurgular.</div></div><button type="button" class="btn btn-sm ' + (MR.isHighlightOn() ? 'btn-primary' : '') + '" id="set-toggle-hl">' + (MR.isHighlightOn() ? 'AÇIK' : 'KAPALI') + '</button></div>' +
-        '<div class="between" style="padding-top:10px;border-top:1px solid var(--glass-border)"><div><strong style="font-size:0.86rem">👆 Kaydırarak Sekme Değiştir</strong><div class="muted" style="font-size:0.76rem">Ana ekranı veya araç pencerelerini sağa-sola kaydırarak sekmeler arası geçiş yapın.</div></div><button type="button" class="btn btn-sm ' + (MR.isSwipeNavOn() ? 'btn-primary' : '') + '" id="set-toggle-swipe">' + (MR.isSwipeNavOn() ? 'AÇIK' : 'KAPALI') + '</button></div>' +
+        '<div class="between" style="padding-top:10px;border-top:1px solid var(--glass-border)"><div><strong style="font-size:0.86rem">👆 Kaydırarak Sekme Değiştir</strong><div class="muted" style="font-size:0.76rem">Dokunmatik, trackpad çift parmak veya fare sürükleme ile ana ekran ve araç sekmeleri arasında geçiş yapın.</div></div><button type="button" class="btn btn-sm ' + (MR.isSwipeNavOn() ? 'btn-primary' : '') + '" id="set-toggle-swipe">' + (MR.isSwipeNavOn() ? 'AÇIK' : 'KAPALI') + '</button></div>' +
       '</div>';
     }
     else if (settingsTab === 'yedek') {
@@ -12188,63 +12834,108 @@ window.MR_SYN_GROUPS = [
       return false;
     }
 
+    function isSelectableTextTarget(el) {
+      return !!(el && el.closest && el.closest('.card-body, .chat-excerpt, .q-stem, .opt-btn, .data-tbl, .ai-bubble, button, a'));
+    }
+
+    function attachHorizontalSwipeSuite(el, canSwipeFn, stepFn) {
+      if (!el) return;
+      /* A) Dokunmatik Tek Parmak Kaydırma (Telefon / Tablet) */
+      var tState = null;
+      el.addEventListener('touchstart', function (e) {
+        if (!MR.isSwipeNavOn() || !e.touches || e.touches.length !== 1) { tState = null; return; }
+        if (!canSwipeFn(e.target)) { tState = null; return; }
+        var t = e.touches[0];
+        if (t.clientX < 22 || t.clientX > (window.innerWidth - 22)) { tState = null; return; }
+        if (isHorizScrollableTarget(e.target, el)) { tState = null; return; }
+        tState = { x: t.clientX, y: t.clientY, ts: Date.now() };
+      }, { passive: true });
+      el.addEventListener('touchend', function (e) {
+        if (!tState || !e.changedTouches || !e.changedTouches.length) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - tState.x, dy = t.clientY - tState.y, dt = Date.now() - tState.ts;
+        tState = null;
+        if (dt > 650 || Math.abs(dx) < 62 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+        stepFn(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      /* B) Trackpad / Mousepad Çift Parmak Sağa-Sola Kaydırma (iPad Magic Keyboard & PC Touchpad) */
+      var wAccX = 0, wLastTs = 0, wCoolUntil = 0;
+      el.addEventListener('wheel', function (e) {
+        if (!MR.isSwipeNavOn()) return;
+        var now = Date.now();
+        if (now < wCoolUntil) return;
+        if (Math.abs(e.deltaX) < 4 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.35) {
+          if (Math.abs(e.deltaY) > 6) wAccX = 0;
+          return;
+        }
+        if (!canSwipeFn(e.target)) return;
+        if (isHorizScrollableTarget(e.target, el)) return;
+        if (now - wLastTs > 220) wAccX = 0;
+        wLastTs = now;
+        wAccX += e.deltaX;
+        if (Math.abs(wAccX) >= 75) {
+          var dir = wAccX > 0 ? 1 : -1;
+          wAccX = 0;
+          wCoolUntil = now + 560;
+          stepFn(dir);
+        }
+      }, { passive: true });
+
+      /* C) Fare ile Tutup Sağa-Sola Sürükleme (Mouse Drag Swipe — Yavaş Metin Seçimini Bozmadan!) */
+      var mState = null;
+      el.addEventListener('pointerdown', function (e) {
+        if (!MR.isSwipeNavOn() || e.pointerType !== 'mouse' || e.button !== 0 || e.shiftKey) { mState = null; return; }
+        if (!canSwipeFn(e.target)) { mState = null; return; }
+        if (isHorizScrollableTarget(e.target, el)) { mState = null; return; }
+        mState = { x: e.clientX, y: e.clientY, ts: Date.now(), onText: isSelectableTextTarget(e.target) };
+      });
+      el.addEventListener('pointerup', function (e) {
+        if (!mState || e.pointerType !== 'mouse') return;
+        var dx = e.clientX - mState.x, dy = e.clientY - mState.y, dt = Date.now() - mState.ts;
+        var onText = mState.onText;
+        mState = null;
+        if (Math.abs(dx) < Math.abs(dy) * 2.0) return;
+        var selLen = (window.getSelection && window.getSelection().toString()) ? window.getSelection().toString().trim().length : 0;
+        /* Metin dışındaysa rahat sürükleme (75px); metin üzerindeyse yalnızca hızlı fiske (flick: 115px / <320ms) geçiş yapar */
+        var trigger = onText
+          ? (Math.abs(dx) >= 115 && dt <= 320 && Math.abs(dx) >= Math.abs(dy) * 2.4)
+          : (Math.abs(dx) >= 75 && dt <= 680 && selLen === 0);
+        if (!trigger) return;
+        try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (err) {}
+        stepFn(dx < 0 ? 1 : -1);
+      });
+    }
+
     /* 1) Ana Ekranda Sağa-Sola Kaydırarak Modül Değiştirme */
     var stageEl = document.getElementById('main-stage');
-    if (stageEl) {
-      var stTouch = null;
-      stageEl.addEventListener('touchstart', function (e) {
-        if (!MR.isSwipeNavOn() || !e.touches || e.touches.length !== 1) { stTouch = null; return; }
-        var bdEl = document.getElementById('modal-backdrop');
-        if (bdEl && bdEl.classList.contains('open')) { stTouch = null; return; }
-        var ctxEl = document.getElementById('ctx-menu');
-        if (ctxEl && ctxEl.classList.contains('open')) { stTouch = null; return; }
-        if (document.querySelector('.sidebar-pane.mobile-open')) { stTouch = null; return; }
-        if (MR.isExamActive && MR.isExamActive()) { stTouch = null; return; }
-        var t = e.touches[0];
-        if (t.clientX < 24 || t.clientX > (window.innerWidth - 24)) { stTouch = null; return; }
-        if (isHorizScrollableTarget(e.target, stageEl)) { stTouch = null; return; }
-        stTouch = { x: t.clientX, y: t.clientY, ts: Date.now() };
-      }, { passive: true });
-      stageEl.addEventListener('touchend', function (e) {
-        if (!stTouch || !e.changedTouches || !e.changedTouches.length) return;
-        var t = e.changedTouches[0];
-        var dx = t.clientX - stTouch.x, dy = t.clientY - stTouch.y, dt = Date.now() - stTouch.ts;
-        stTouch = null;
-        if (dt > 650 || Math.abs(dx) < 62 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
-        var ci = NAV_ORDER.indexOf(APP.view);
-        if (ci === -1) return;
-        var dir = dx < 0 ? 1 : -1;
-        var ni = ci + dir;
-        if (ni >= 0 && ni < NAV_ORDER.length) navigate(NAV_ORDER[ni], { slideDir: dir });
-      }, { passive: true });
-    }
+    attachHorizontalSwipeSuite(stageEl, function () {
+      var bdEl = document.getElementById('modal-backdrop');
+      if (bdEl && bdEl.classList.contains('open')) return false;
+      var ctxEl = document.getElementById('ctx-menu');
+      if (ctxEl && ctxEl.classList.contains('open')) return false;
+      if (document.querySelector('.sidebar-pane.mobile-open')) return false;
+      if (MR.isExamActive && MR.isExamActive()) return false;
+      return true;
+    }, function (dir) {
+      var ci = NAV_ORDER.indexOf(APP.view);
+      if (ci === -1) return;
+      var ni = ci + dir;
+      if (ni >= 0 && ni < NAV_ORDER.length) navigate(NAV_ORDER[ni], { slideDir: dir });
+    });
 
     /* 2) Pencere (Modal) İçinde Sağa-Sola Kaydırarak Araçlar Arası Geçiş */
     var mBox = document.getElementById('modal-box');
-    if (mBox) {
-      var mTouch = null;
-      mBox.addEventListener('touchstart', function (e) {
-        if (!MR.isSwipeNavOn() || !e.touches || e.touches.length !== 1) { mTouch = null; return; }
-        if (!document.getElementById('tools-tabs')) { mTouch = null; return; }
-        if (!e.target || !e.target.closest('.modal-body')) { mTouch = null; return; }
-        var t = e.touches[0];
-        if (t.clientX < 20 || t.clientX > (window.innerWidth - 20)) { mTouch = null; return; }
-        if (isHorizScrollableTarget(e.target, mBox)) { mTouch = null; return; }
-        mTouch = { x: t.clientX, y: t.clientY, ts: Date.now() };
-      }, { passive: true });
-      mBox.addEventListener('touchend', function (e) {
-        if (!mTouch || !e.changedTouches || !e.changedTouches.length) return;
-        var t = e.changedTouches[0];
-        var dx = t.clientX - mTouch.x, dy = t.clientY - mTouch.y, dt = Date.now() - mTouch.ts;
-        mTouch = null;
-        if (dt > 650 || Math.abs(dx) < 62 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
-        var ci = HUB_ORDER.indexOf(activeHubKey);
-        if (ci === -1) return;
-        var dir = dx < 0 ? 1 : -1;
-        var ni = ci + dir;
-        if (ni >= 0 && ni < HUB_ORDER.length) openHubByKey(HUB_ORDER[ni], dir);
-      }, { passive: true });
-    }
+    attachHorizontalSwipeSuite(mBox, function (tgt) {
+      if (!document.getElementById('tools-tabs')) return false;
+      if (!tgt || !tgt.closest('.modal-body')) return false;
+      return true;
+    }, function (dir) {
+      var ci = HUB_ORDER.indexOf(activeHubKey);
+      if (ci === -1) return;
+      var ni = ci + dir;
+      if (ni >= 0 && ni < HUB_ORDER.length) openHubByKey(HUB_ORDER[ni], dir);
+    });
 
     setInterval(updateBottomStrip, 1000);
     var sess = MR.loadSession();
